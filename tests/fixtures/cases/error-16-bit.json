@@ -1,0 +1,19 @@
+{
+    "name": "error-16-bit",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/deep.png",
+            1,
+            1,
+            5,
+            5
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

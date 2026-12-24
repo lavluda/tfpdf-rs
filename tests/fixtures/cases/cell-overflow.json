@@ -1,0 +1,139 @@
+{
+    "name": "cell-overflow",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "",
+            12
+        ],
+        [
+            "Cell",
+            15,
+            6,
+            "wider than its cell",
+            1,
+            1,
+            "L"
+        ],
+        [
+            "Cell",
+            15,
+            6,
+            "wider than its cell",
+            1,
+            1,
+            "C"
+        ],
+        [
+            "Cell",
+            15,
+            6,
+            "wider than its cell",
+            1,
+            1,
+            "R"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n28.35 813.54 42.52 -17.01 re S BT 31.19 801.44 Td (\u0000w\u0000i\u0000d\u0000e\u0000r\u0000 \u0000t\u0000h\u0000a\u0000n\u0000 \u0000i\u0000t\u0000s\u0000 \u0000c\u0000e\u0000l\u0000l) Tj ET\n28.35 796.53 42.52 -17.01 re S BT -3.77 784.43 Td (\u0000w\u0000i\u0000d\u0000e\u0000r\u0000 \u0000t\u0000h\u0000a\u0000n\u0000 \u0000i\u0000t\u0000s\u0000 \u0000c\u0000e\u0000l\u0000l) Tj ET\n28.35 779.52 42.52 -17.01 re S BT -38.72 767.42 Td (\u0000w\u0000i\u0000d\u0000e\u0000r\u0000 \u0000t\u0000h\u0000a\u0000n\u0000 \u0000i\u0000t\u0000s\u0000 \u0000c\u0000e\u0000l\u0000l) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSans",
+                "encoding": "/Identity-H",
+                "default_width": 600,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSans",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 4,
+                    "FontBBox": [
+                        -1021,
+                        -463,
+                        1793,
+                        1232
+                    ],
+                    "ItalicAngle": 0,
+                    "StemV": 87,
+                    "MissingWidth": 600
+                },
+                "widths_of_embedded_characters": {
+                    "32": 318,
+                    "97": 613,
+                    "99": 550,
+                    "100": 635,
+                    "101": 615,
+                    "104": 634,
+                    "105": 278,
+                    "108": 278,
+                    "110": 634,
+                    "114": 411,
+                    "115": 521,
+                    "116": 392,
+                    "119": 818
+                },
+                "font_program_starts_with": "00010000"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

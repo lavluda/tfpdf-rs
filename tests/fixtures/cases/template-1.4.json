@@ -1,0 +1,259 @@
+{
+    "name": "template-1.4",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "Text",
+            20,
+            20,
+            "on top"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            2
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "Text",
+            20,
+            20,
+            "on top"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "Text",
+            20,
+            20,
+            "again"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 2,
+                "page": 0
+            },
+            {
+                "returns": 1,
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 2,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 2,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": 1,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL1 Do Q\nQ\nBT /F1 12.00 Tf ET\nBT 56.69 785.20 Td (on top) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    841.89,
+                    595.28
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL2 Do Q\nQ\nBT 56.69 538.58 Td (on top) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL1 Do Q\nQ\nBT 56.69 785.20 Td (again) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "templates": {
+            "TPL1": {
+                "bbox": [
+                    0.0,
+                    0.0,
+                    595.28,
+                    841.89
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    },
+                    "XObject": {
+                        "Im1": {
+                            "Type": "/XObject",
+                            "Subtype": "/Image",
+                            "Width": 2,
+                            "Height": 2,
+                            "ColorSpace": "/DeviceRGB",
+                            "BitsPerComponent": 8,
+                            "Filter": "/FlateDecode",
+                            "stream": {
+                                "sha256": "78212aa072b447f9d7ab30f343c190ea28ec9f5e50727565c12b6d6a9c0565a7"
+                            }
+                        }
+                    },
+                    "ExtGState": {
+                        "GS1": {
+                            "ca": 0.5,
+                            "Type": "/ExtGState"
+                        }
+                    },
+                    "Properties": {
+                        "Note": {
+                            "S": {
+                                "string": "a)b"
+                            },
+                            "H": {
+                                "string": "ABC"
+                            },
+                            "B": true,
+                            "N": null
+                        }
+                    }
+                },
+                "content": "q 0.9 0.95 1 rg 20 20 555 801 re f Q\n /GS1 gs q 100 0 0 100 50 650 cm /Im1 Do Q\nBT /F1 18 Tf 60 600 Td (Template one) Tj ET "
+            },
+            "TPL2": {
+                "bbox": [
+                    0.0,
+                    0.0,
+                    841.89,
+                    595.28
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 500 Td (Template two) Tj ET "
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

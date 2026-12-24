@@ -1,0 +1,24 @@
+{
+    "name": "error-missing-style",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "B",
+            12
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2
+    }
+}

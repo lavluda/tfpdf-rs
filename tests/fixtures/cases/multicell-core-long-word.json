@@ -1,0 +1,96 @@
+{
+    "name": "multicell-core-long-word",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            11
+        ],
+        [
+            "MultiCell",
+            30,
+            5,
+            "Donaudampfschifffahrtsgesellschaftskapit\u00e4n"
+        ],
+        [
+            "MultiCell",
+            30,
+            5,
+            "a Donaudampfschifffahrtsgesellschaft b c d e f g"
+        ],
+        [
+            "MultiCell",
+            1,
+            5,
+            "abc"
+        ],
+        [
+            "MultiCell",
+            2.2,
+            5,
+            "a b"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 25.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 45.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 65.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 85.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 11.00 Tf ET\nBT 31.19 803.15 Td (Donaudampfsc) Tj ET\nBT 31.19 788.98 Td (hifffahrtsgesells) Tj ET\nBT 31.19 774.81 Td (chaftskapit\u00c3\u00a4n) Tj ET\n0.000 Tw\nBT 31.19 760.63 Td (a) Tj ET\nBT 31.19 746.46 Td (Donaudampfsc) Tj ET\nBT 31.19 732.29 Td (hifffahrtsgesells) Tj ET\nBT 31.19 718.11 Td (chaft b c d e f g) Tj ET\nBT 31.19 703.94 Td (a) Tj ET\nBT 31.19 689.77 Td (b) Tj ET\nBT 31.19 675.59 Td (c) Tj ET\nBT 31.19 647.25 Td (a) Tj ET\n0.000 Tw\nBT 31.19 618.90 Td (b) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

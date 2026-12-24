@@ -1,0 +1,24 @@
+{
+    "name": "error-template-without-page",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "useTemplate",
+            1,
+            0,
+            0,
+            10,
+            10
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2
+    }
+}

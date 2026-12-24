@@ -1,0 +1,71 @@
+{
+    "name": "image-palette-transparent-png",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/palette-transparent.png",
+            20,
+            30.5,
+            45,
+            25,
+            "png"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 127.56 0 0 70.87 56.69 684.57 cm /I1 Do Q\n"
+            }
+        ],
+        "images": {
+            "I1": {
+                "width": 8,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 1,
+                    "BitsPerComponent": 8,
+                    "Columns": 8
+                },
+                "color_space": "/Indexed",
+                "mask": [
+                    2,
+                    2
+                ],
+                "data_base64": "AAABAgMAAQIDAQEBAf0BAQH9AgEB/QEBAf0BAAMAAQIDAAECAQABAQH9AQEBAgEBAf0BAQH9AAIDAAECAwABAQP9AQEB/QEB",
+                "palette_base": "/DeviceRGB",
+                "palette_last_index": 3,
+                "palette_hex": "ff000000ff000000ffffff00"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

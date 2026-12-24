@@ -1,0 +1,109 @@
+{
+    "name": "write-core-page-break",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Times",
+            "",
+            12
+        ],
+        [
+            "SetXY",
+            50,
+            265
+        ],
+        [
+            "Write",
+            6,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. "
+        ],
+        [
+            "PageNo"
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "GetY"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 50,
+                "y": 265,
+                "page": 1
+            },
+            {
+                "x": 75.12684999999998,
+                "y": 34.00125,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 75.12684999999998,
+                "y": 34.00125,
+                "page": 2
+            },
+            {
+                "returns": 75.12684999999998,
+                "x": 75.12684999999998,
+                "y": 34.00125,
+                "page": 2
+            },
+            {
+                "returns": 34.00125,
+                "x": 75.12684999999998,
+                "y": 34.00125,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 144.57 78.60 Td (The quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near the) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 31.19 801.44 Td (river\\\\bank. The quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near the river\\\\bank. The) Tj ET\nBT 31.19 784.43 Td (quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near the river\\\\bank. The quick brown fox) Tj ET\nBT 31.19 767.42 Td (jumps over the lazy dog, then it rests \\(for a while\\) near the river\\\\bank. The quick brown fox jumps over the) Tj ET\nBT 31.19 750.41 Td (lazy dog, then it rests \\(for a while\\) near the river\\\\bank. The quick brown fox jumps over the lazy dog, then it) Tj ET\nBT 31.19 733.40 Td (rests \\(for a while\\) near the river\\\\bank. ) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Roman",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

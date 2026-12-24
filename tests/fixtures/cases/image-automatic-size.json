@@ -1,0 +1,101 @@
+{
+    "name": "image-automatic-size",
+    "optional": true,
+    "note": "No size: 96 dots per inch. One size: the other keeps the ratio.",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            30,
+            24
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            60,
+            0,
+            24
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            90,
+            -72
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 9.00 0 0 6.00 28.35 807.54 cm /I1 Do Q\nq 68.03 0 0 45.35 28.35 711.50 cm /I1 Do Q\nq 102.05 0 0 68.03 28.35 603.78 cm /I1 Do Q\nq 12.00 0 0 8.00 28.35 578.77 cm /I1 Do Q\n"
+            }
+        ],
+        "images": {
+            "I1": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY="
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

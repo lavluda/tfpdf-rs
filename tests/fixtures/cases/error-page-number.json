@@ -1,0 +1,16 @@
+{
+    "name": "error-page-number",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            3
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

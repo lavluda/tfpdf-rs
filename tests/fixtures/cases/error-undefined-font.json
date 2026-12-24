@@ -1,0 +1,17 @@
+{
+    "name": "error-undefined-font",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Unknown",
+            "",
+            12
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

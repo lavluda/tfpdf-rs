@@ -1,0 +1,19 @@
+{
+    "name": "error-not-an-image",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/not-an-image.png",
+            1,
+            1,
+            5,
+            5
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

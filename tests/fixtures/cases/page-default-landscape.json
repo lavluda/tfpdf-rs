@@ -1,0 +1,142 @@
+{
+    "name": "page-default-landscape",
+    "document": [
+        "L",
+        "mm",
+        "A5"
+    ],
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Text",
+            10,
+            10,
+            "mark"
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "to the margin",
+            1,
+            1,
+            "R"
+        ],
+        [
+            "PageNo"
+        ],
+        [
+            "AddPage",
+            "P"
+        ],
+        [
+            "Text",
+            10,
+            10,
+            "mark"
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "to the margin",
+            1,
+            1,
+            "R"
+        ],
+        [
+            "PageNo"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "returns": 1,
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    420.94
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 28.35 392.59 Td (mark) Tj ET\n28.35 392.59 538.58 -22.68 re S BT 494.06 377.65 Td (to the margin) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    420.94,
+                    595.28
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 28.35 566.93 Td (mark) Tj ET\n28.35 566.93 364.24 -22.68 re S BT 319.72 551.99 Td (to the margin) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

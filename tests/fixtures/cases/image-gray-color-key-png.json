@@ -1,0 +1,68 @@
+{
+    "name": "image-gray-color-key-png",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/gray-color-key.png",
+            20,
+            30.5,
+            47,
+            25,
+            "png"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 133.23 0 0 70.87 56.69 684.57 cm /I1 Do Q\n"
+            }
+        ],
+        "images": {
+            "I1": {
+                "width": 9,
+                "height": 6,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 1,
+                    "BitsPerComponent": 8,
+                    "Columns": 9
+                },
+                "color_space": "/DeviceGray",
+                "mask": [
+                    25,
+                    25
+                ],
+                "data_base64": "AAAZMktkfZavyAEBGRkZGRkZGRkCAQEBAQEBAQEBAAMcNU5ngJmyywEEGRkZGRkZGRkCAQEBAQEBAQEB"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

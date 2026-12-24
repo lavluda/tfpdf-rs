@@ -1,0 +1,84 @@
+{
+    "name": "page-unit-points",
+    "optional": true,
+    "document": [
+        "P",
+        "pt",
+        [
+            300,
+            400
+        ]
+    ],
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Text",
+            30,
+            30,
+            "mark"
+        ],
+        [
+            "Cell",
+            0,
+            20,
+            "cell",
+            1,
+            1,
+            "R"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 28.35,
+                "y": 28.35,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 28.35,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 48.35,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    300.0,
+                    400.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 30.00 370.00 Td (mark) Tj ET\n28.35 371.65 243.30 -20.00 re S BT 250.81 358.05 Td (cell) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

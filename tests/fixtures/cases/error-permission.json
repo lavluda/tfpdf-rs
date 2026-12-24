@@ -1,0 +1,19 @@
+{
+    "name": "error-permission",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetProtection",
+            [
+                "fly"
+            ],
+            "",
+            "x"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "name": "error-interlaced",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/interlaced.png",
+            1,
+            1,
+            5,
+            5
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

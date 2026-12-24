@@ -1,0 +1,245 @@
+{
+    "name": "cell-page-break",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "SetLeftMargin",
+            20
+        ],
+        [
+            "SetXY",
+            60,
+            269
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "Cell",
+            40,
+            7,
+            "fits",
+            1,
+            2
+        ],
+        [
+            "PageNo"
+        ],
+        [
+            "Cell",
+            40,
+            7,
+            "breaks",
+            1,
+            2
+        ],
+        [
+            "PageNo"
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "GetY"
+        ],
+        [
+            "SetAutoPageBreak",
+            false
+        ],
+        [
+            "SetXY",
+            20,
+            294
+        ],
+        [
+            "Cell",
+            40,
+            7,
+            "no break",
+            1,
+            1
+        ],
+        [
+            "PageNo"
+        ],
+        [
+            "SetAutoPageBreak",
+            true,
+            30
+        ],
+        [
+            "SetXY",
+            20,
+            260.5
+        ],
+        [
+            "Cell",
+            40,
+            7,
+            "margin 30",
+            1,
+            1
+        ],
+        [
+            "PageNo"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 20,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 60,
+                "y": 269,
+                "page": 1
+            },
+            {
+                "returns": 60,
+                "x": 60,
+                "y": 269,
+                "page": 1
+            },
+            {
+                "x": 60,
+                "y": 276,
+                "page": 1
+            },
+            {
+                "returns": 1,
+                "x": 60,
+                "y": 276,
+                "page": 1
+            },
+            {
+                "x": 60,
+                "y": 17.00125,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 60,
+                "y": 17.00125,
+                "page": 2
+            },
+            {
+                "returns": 60,
+                "x": 60,
+                "y": 17.00125,
+                "page": 2
+            },
+            {
+                "returns": 17.00125,
+                "x": 60,
+                "y": 17.00125,
+                "page": 2
+            },
+            {
+                "x": 60,
+                "y": 17.00125,
+                "page": 2
+            },
+            {
+                "x": 20,
+                "y": 294,
+                "page": 2
+            },
+            {
+                "x": 20,
+                "y": 301,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 20,
+                "y": 301,
+                "page": 2
+            },
+            {
+                "x": 20,
+                "y": 301,
+                "page": 2
+            },
+            {
+                "x": 20,
+                "y": 260.5,
+                "page": 2
+            },
+            {
+                "x": 20,
+                "y": 17.00125,
+                "page": 3
+            },
+            {
+                "returns": 3,
+                "x": 20,
+                "y": 17.00125,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n170.08 79.37 113.39 -19.84 re S BT 172.91 65.85 Td (fits) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n170.08 813.54 113.39 -19.84 re S BT 172.91 800.02 Td (breaks) Tj ET\n56.69 8.50 113.39 -19.84 re S BT 59.53 -5.02 Td (no break) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n56.69 813.54 113.39 -19.84 re S BT 59.53 800.02 Td (margin 30) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

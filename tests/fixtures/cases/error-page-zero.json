@@ -1,0 +1,16 @@
+{
+    "name": "error-page-zero",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.4.pdf"
+        ],
+        [
+            "importPage",
+            0
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1
+    }
+}

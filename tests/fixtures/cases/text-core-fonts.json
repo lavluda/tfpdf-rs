@@ -1,0 +1,480 @@
+{
+    "name": "text-core-fonts",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "",
+            9
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            20,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "BI",
+            9.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            28,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            10
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            36,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "B",
+            10.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            44,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "helvetica",
+            "I",
+            11
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            52,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Arial",
+            "IB",
+            11.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            60,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Times",
+            "",
+            12
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            68,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Times",
+            "B",
+            12.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            76,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Times",
+            "I",
+            13
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            84,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Times",
+            "BI",
+            13.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            92,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "B",
+            14
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            100,
+            "Sample 123"
+        ],
+        [
+            "SetFont",
+            "ZapfDingbats",
+            "",
+            14.5
+        ],
+        [
+            "GetStringWidth",
+            "Sample 123"
+        ],
+        [
+            "Text",
+            15,
+            108,
+            "Sample 123"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 19.05,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 20.10833333333333,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 18.824222222222218,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 20.384029166666664,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 20.706644444444443,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 22.325365277777777,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 20.108333333333327,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 21.682604166666664,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 21.527205555555554,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 22.888574999999996,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 25.119188888888885,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 38.93749444444444,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 9.00 Tf ET\nBT 42.52 785.20 Td (Sample 123) Tj ET\nBT /F2 9.50 Tf ET\nBT 42.52 762.52 Td (Sample 123) Tj ET\nBT /F3 10.00 Tf ET\nBT 42.52 739.84 Td (Sample 123) Tj ET\nBT /F4 10.50 Tf ET\nBT 42.52 717.17 Td (Sample 123) Tj ET\nBT /F5 11.00 Tf ET\nBT 42.52 694.49 Td (Sample 123) Tj ET\nBT /F6 11.50 Tf ET\nBT 42.52 671.81 Td (Sample 123) Tj ET\nBT /F7 12.00 Tf ET\nBT 42.52 649.13 Td (Sample 123) Tj ET\nBT /F8 12.50 Tf ET\nBT 42.52 626.46 Td (Sample 123) Tj ET\nBT /F9 13.00 Tf ET\nBT 42.52 603.78 Td (Sample 123) Tj ET\nBT /F10 13.50 Tf ET\nBT 42.52 581.10 Td (Sample 123) Tj ET\nBT /F11 14.00 Tf ET\nBT 42.52 558.43 Td (Sample 123) Tj ET\nBT /F12 14.50 Tf ET\nBT 42.52 535.75 Td (Sample 123) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Courier",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F2": {
+                "subtype": "/Type1",
+                "base_font": "/Courier-BoldOblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F3": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F4": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-Bold",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F5": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-Oblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F6": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-BoldOblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F7": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Roman",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F8": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Bold",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F9": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Italic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F10": {
+                "subtype": "/Type1",
+                "base_font": "/Times-BoldItalic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F11": {
+                "subtype": "/Type1",
+                "base_font": "/Symbol",
+                "encoding": null
+            },
+            "F12": {
+                "subtype": "/Type1",
+                "base_font": "/ZapfDingbats",
+                "encoding": null
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

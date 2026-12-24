@@ -1,0 +1,215 @@
+{
+    "name": "protection-print",
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            40,
+            10,
+            "secret (text)",
+            1,
+            1,
+            "L",
+            false,
+            "https://example.org/secret"
+        ],
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "",
+            12
+        ],
+        [
+            "Cell",
+            40,
+            10,
+            "\u017c\u00f3\u0142\u0107"
+        ],
+        [
+            "Image",
+            "files/rgba.png",
+            20,
+            50,
+            30,
+            20
+        ],
+        [
+            "SetTitle",
+            "Locked"
+        ],
+        [
+            "SetProtection",
+            [
+                "print"
+            ],
+            "",
+            "owner-secret"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 50.00125,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 50.00125,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 50.00125,
+                "y": 20.00125,
+                "page": 1
+            },
+            {
+                "x": 50.00125,
+                "y": 20.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            31.19,
+                            805.37,
+                            94.53,
+                            793.37
+                        ],
+                        "uri": "https://example.org/secret"
+                    }
+                ],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n28.35 813.54 113.39 -28.35 re S BT 31.19 795.77 Td (secret \\(text\\)) Tj ET\nBT /F2 12.00 Tf ET\nBT 31.19 767.42 Td (\u0001|\u0000\u00f3\u0001B\u0001\u0007) Tj ET\nq 85.04 0 0 56.69 56.69 643.46 cm /I1 Do Q\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F2": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSans",
+                "encoding": "/Identity-H",
+                "default_width": 600,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSans",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 4,
+                    "FontBBox": [
+                        -1021,
+                        -463,
+                        1793,
+                        1232
+                    ],
+                    "ItalicAngle": 0,
+                    "StemV": 87,
+                    "MissingWidth": 600
+                },
+                "widths_of_embedded_characters": {
+                    "32": 318,
+                    "243": 612,
+                    "263": 550,
+                    "322": 284,
+                    "380": 525
+                },
+                "font_program_starts_with": "00010000"
+            }
+        },
+        "images": {
+            "I1": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY=",
+                "soft_mask": {
+                    "width": 12,
+                    "height": 8,
+                    "bits": 8,
+                    "filter": "/FlateDecode",
+                    "decode_parms": {
+                        "Predictor": 15,
+                        "Colors": 1,
+                        "BitsPerComponent": 8,
+                        "Columns": 12
+                    },
+                    "color_space": "/DeviceGray",
+                    "mask": null,
+                    "data_base64": "AAAVKj9UaX6TqL3S5wEAFRUVFRUVFRUVFRUCAAAAAAAAAAAAAAAAAAAVKj9UaX6TqL3S5wEAFRUVFRUVFRUVFRUCAAAAAAAAAAAAAAAAAAAVKj9UaX6TqL3S5wEAFRUVFRUVFRUVFRU="
+                }
+            }
+        },
+        "metadata": {
+            "Producer": "1.7",
+            "Title": "Locked"
+        },
+        "encryption": {
+            "V": 1,
+            "R": 2,
+            "P": -252,
+            "O_hex": "d46a06caacdbc6c7c2633e0b2b94e0edeb0062ff28d83ff8b89e130ce35de0e4",
+            "U_hex": "c82c7c8cfec9c99137160b7f0614a8b4b194fa111efe30b450af1a355f07e7ad"
+        }
+    }
+}

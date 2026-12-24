@@ -1,0 +1,227 @@
+{
+    "name": "multicell-core-borders",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            11
+        ],
+        [
+            "SetFillColor",
+            230,
+            230,
+            200
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            0,
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            1,
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "LTRB",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "T",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "B",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "LR",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "TB",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. ",
+            "",
+            "J",
+            true
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "one line",
+            1,
+            "L"
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "one line",
+            "T",
+            "L"
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "one line",
+            "B",
+            "L"
+        ],
+        [
+            "MultiCell",
+            60,
+            5,
+            "one line",
+            "LTRB",
+            "L"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 25.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 55.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 85.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 100.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 115.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 130.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 135.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 140.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 145.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 150.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 11.00 Tf ET\n0.902 0.902 0.784 rg\n1.827 Tw\n28.35 813.54 170.08 -14.17 re f q 0 g BT 31.19 803.15 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 799.37 170.08 -14.17 re f q 0 g BT 31.19 788.98 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 785.19 170.08 -14.17 re f q 0 g BT 31.19 774.81 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 771.02 170.08 -14.17 re f 28.35 771.02 m 28.35 756.85 l S 28.35 771.02 m 198.43 771.02 l S 198.43 771.02 m 198.43 756.85 l S q 0 g BT 31.19 760.63 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 756.85 170.08 -14.17 re f 28.35 756.85 m 28.35 742.67 l S 198.43 756.85 m 198.43 742.67 l S q 0 g BT 31.19 746.46 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 742.67 170.08 -14.17 re f 28.35 742.67 m 28.35 728.50 l S 198.43 742.67 m 198.43 728.50 l S 28.35 728.50 m 198.43 728.50 l S q 0 g BT 31.19 732.29 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 728.50 170.08 -14.17 re f 28.35 728.50 m 28.35 714.33 l S 28.35 728.50 m 198.43 728.50 l S 198.43 728.50 m 198.43 714.33 l S q 0 g BT 31.19 718.11 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 714.33 170.08 -14.17 re f 28.35 714.33 m 28.35 700.15 l S 198.43 714.33 m 198.43 700.15 l S q 0 g BT 31.19 703.94 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 700.15 170.08 -14.17 re f 28.35 700.15 m 28.35 685.98 l S 198.43 700.15 m 198.43 685.98 l S 28.35 685.98 m 198.43 685.98 l S q 0 g BT 31.19 689.77 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 685.98 170.08 -14.17 re f 28.35 685.98 m 198.43 685.98 l S q 0 g BT 31.19 675.59 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 671.81 170.08 -14.17 re f q 0 g BT 31.19 661.42 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 657.63 170.08 -14.17 re f q 0 g BT 31.19 647.25 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 643.46 170.08 -14.17 re f q 0 g BT 31.19 633.07 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 629.29 170.08 -14.17 re f q 0 g BT 31.19 618.90 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 615.11 170.08 -14.17 re f 28.35 600.94 m 198.43 600.94 l S q 0 g BT 31.19 604.73 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 600.94 170.08 -14.17 re f 28.35 600.94 m 28.35 586.77 l S 198.43 600.94 m 198.43 586.77 l S q 0 g BT 31.19 590.55 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 586.77 170.08 -14.17 re f 28.35 586.77 m 28.35 572.60 l S 198.43 586.77 m 198.43 572.60 l S q 0 g BT 31.19 576.38 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 572.60 170.08 -14.17 re f 28.35 572.60 m 28.35 558.42 l S 198.43 572.60 m 198.43 558.42 l S q 0 g BT 31.19 562.21 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 558.42 170.08 -14.17 re f 28.35 558.42 m 198.43 558.42 l S q 0 g BT 31.19 548.04 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 544.25 170.08 -14.17 re f q 0 g BT 31.19 533.86 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 530.08 170.08 -14.17 re f 28.35 515.90 m 198.43 515.90 l S q 0 g BT 31.19 519.69 Td (while\\) near the river\\\\bank. ) Tj ET Q\n1.827 Tw\n28.35 515.90 170.08 -14.17 re f q 0 g BT 31.19 505.52 Td (The quick brown fox jumps over) Tj ET Q\n1.913 Tw\n28.35 501.73 170.08 -14.17 re f q 0 g BT 31.19 491.34 Td (the lazy dog, then it rests \\(for a) Tj ET Q\n0 Tw\n28.35 487.56 170.08 -14.17 re f q 0 g BT 31.19 477.17 Td (while\\) near the river\\\\bank. ) Tj ET Q\n28.35 473.38 m 28.35 459.21 l S 28.35 473.38 m 198.43 473.38 l S 198.43 473.38 m 198.43 459.21 l S 28.35 459.21 m 198.43 459.21 l S q 0 g BT 31.19 463.00 Td (one line) Tj ET Q\n28.35 459.21 m 198.43 459.21 l S q 0 g BT 31.19 448.82 Td (one line) Tj ET Q\n28.35 430.86 m 198.43 430.86 l S q 0 g BT 31.19 434.65 Td (one line) Tj ET Q\n28.35 430.86 m 28.35 416.69 l S 28.35 430.86 m 198.43 430.86 l S 198.43 430.86 m 198.43 416.69 l S 28.35 416.69 m 198.43 416.69 l S q 0 g BT 31.19 420.48 Td (one line) Tj ET Q\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

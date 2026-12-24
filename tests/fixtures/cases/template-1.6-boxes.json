@@ -1,0 +1,360 @@
+{
+    "name": "template-1.6-boxes",
+    "note": "Page 1 has a crop box, pages 2 to 4 are rotated by 90, 180 and 270, page 5 has both.",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.6.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.6.pdf"
+        ],
+        [
+            "importPage",
+            2
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.6.pdf"
+        ],
+        [
+            "importPage",
+            3
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.6.pdf"
+        ],
+        [
+            "importPage",
+            4
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "setSourceFile",
+            "files/template-1.6.pdf"
+        ],
+        [
+            "importPage",
+            5
+        ],
+        [
+            "UseImportedPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 5,
+                "page": 0
+            },
+            {
+                "returns": 1,
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 2,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": 3,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "returns": 4,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 5
+            }
+        ],
+        "pdf_version": "1.6",
+        "page_count": 5,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    340.0,
+                    520.5
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL1 Do Q\nQ\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    600.0,
+                    400.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL2 Do Q\nQ\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL3 Do Q\nQ\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    600.0,
+                    400.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL4 Do Q\nQ\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    520.5,
+                    340.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g\nq 1.0000 0 0 1.0000 0.0000 0.0000 cm\n/TPL5 Do Q\nQ\n"
+            }
+        ],
+        "templates": {
+            "TPL1": {
+                "bbox": [
+                    30.5,
+                    40.25,
+                    370.5,
+                    560.75
+                ],
+                "matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    -30.5,
+                    -40.25
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 24 Tf 50 300 Td (Boxes) Tj ET "
+            },
+            "TPL2": {
+                "bbox": [
+                    0.0,
+                    0.0,
+                    400.0,
+                    600.0
+                ],
+                "matrix": [
+                    0.0,
+                    -1.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    400.0
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 24 Tf 50 300 Td (Boxes) Tj ET "
+            },
+            "TPL3": {
+                "bbox": [
+                    0.0,
+                    0.0,
+                    400.0,
+                    600.0
+                ],
+                "matrix": [
+                    -1.0,
+                    0.0,
+                    0.0,
+                    -1.0,
+                    400.0,
+                    600.0
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 24 Tf 50 300 Td (Boxes) Tj ET "
+            },
+            "TPL4": {
+                "bbox": [
+                    0.0,
+                    0.0,
+                    400.0,
+                    600.0
+                ],
+                "matrix": [
+                    0.0,
+                    1.0,
+                    -1.0,
+                    0.0,
+                    600.0,
+                    0.0
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 24 Tf 50 300 Td (Boxes) Tj ET "
+            },
+            "TPL5": {
+                "bbox": [
+                    30.5,
+                    40.25,
+                    370.5,
+                    560.75
+                ],
+                "matrix": [
+                    0.0,
+                    -1.0,
+                    1.0,
+                    0.0,
+                    -40.25,
+                    370.5
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 24 Tf 50 300 Td (Boxes) Tj ET "
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}

@@ -1,0 +1,495 @@
+{
+    "name": "random-06",
+    "calls": [
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "AddPage",
+            "P",
+            [
+                100.264,
+                95.922
+            ]
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "I",
+            20.75
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            19.75
+        ],
+        [
+            "SetTextColor",
+            75,
+            77,
+            185
+        ],
+        [
+            "MultiCell",
+            49.552,
+            6.122,
+            "eebergreeeee eeeeeeee eeeeeeee 0 over eeeeeeee eebergreeeee over (x) eeeeeeeeee 12.5% eeeeeeee eeeeeeee eee jumps fox eeeeeeeeee fox 0 responsibility responsibility eeeeeeee responsibility eebergreeeee 12.5% eeeeeeee 0 eebergreeeee (x)",
+            1,
+            "J",
+            false
+        ],
+        [
+            "Cell",
+            40.599,
+            13.348,
+            "eebergreeeee\neebergreeeee\n\\",
+            "R",
+            2,
+            "R",
+            false
+        ],
+        [
+            "Rect",
+            24.327,
+            23.203,
+            25.205,
+            47.918,
+            "F"
+        ],
+        [
+            "Rect",
+            3.465,
+            45.332,
+            33.01,
+            6.268,
+            "F"
+        ],
+        [
+            "Write",
+            8.02,
+            "over I eebergreeeee jumps (x) I 0 jumps 0 (x) over"
+        ],
+        [
+            "Cell",
+            21.04,
+            14.225,
+            "eeeeeeee fox eeeeeeee a",
+            "TB",
+            1,
+            "L",
+            true
+        ],
+        [
+            "SetFillColor",
+            63,
+            210,
+            66
+        ],
+        [
+            "Cell",
+            75.923,
+            1.117,
+            "jumps I eeeeeeee",
+            1,
+            0,
+            "C",
+            true
+        ],
+        [
+            "SetFillColor",
+            152,
+            60,
+            206
+        ],
+        [
+            "SetDrawColor",
+            186,
+            148,
+            102
+        ],
+        [
+            "SetDrawColor",
+            121,
+            198,
+            156
+        ],
+        [
+            "SetXY",
+            34.61,
+            7.855
+        ],
+        [
+            "Cell",
+            39.028,
+            18.191,
+            "(x)",
+            "L",
+            0,
+            "C",
+            true
+        ],
+        [
+            "SetDrawColor",
+            172
+        ],
+        [
+            "Cell",
+            12.578,
+            10.69,
+            "responsibility\nI\n12.5%\nfox",
+            1,
+            1,
+            "L",
+            true
+        ],
+        [
+            "SetXY",
+            0.737,
+            4.91
+        ],
+        [
+            "MultiCell",
+            56.676,
+            8.44,
+            "0",
+            "L",
+            "L",
+            false
+        ],
+        [
+            "Cell",
+            9.971,
+            16.841,
+            "fox over eeeeeeee over",
+            "TB",
+            0,
+            "R",
+            false
+        ],
+        [
+            "SetFillColor",
+            155,
+            218,
+            22
+        ],
+        [
+            "SetFont",
+            "Times",
+            "BI",
+            8.25
+        ],
+        [
+            "Rect",
+            70.293,
+            3.133,
+            36.387,
+            34.307,
+            "F"
+        ],
+        [
+            "Text",
+            114.229,
+            145.317,
+            "12.5% eee"
+        ],
+        [
+            "MultiCell",
+            44.331,
+            6.2,
+            "over eeeeeeee eeeeeeee 12.5% over over",
+            "LTRB",
+            "R",
+            false
+        ],
+        [
+            "SetFillColor",
+            29,
+            185,
+            128
+        ],
+        [
+            "Cell",
+            12.247,
+            18.245,
+            "over eeeeeeeeee \\ over",
+            "TB",
+            0,
+            "R",
+            false
+        ],
+        [
+            "Cell",
+            44.126,
+            2.826,
+            "fox\njumps",
+            "LTRB",
+            1,
+            "C",
+            true
+        ],
+        [
+            "SetTextColor",
+            108,
+            193,
+            114
+        ],
+        [
+            "SetTextColor",
+            165,
+            219,
+            214
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 77.34325,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 23.349249999999998,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 23.349249999999998,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 23.349249999999998,
+                "page": 3
+            },
+            {
+                "x": 33.61363680555555,
+                "y": 39.38925,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 85.92425,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 85.92425,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 85.92425,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 85.92425,
+                "y": 53.61425,
+                "page": 3
+            },
+            {
+                "x": 34.61,
+                "y": 7.855,
+                "page": 3
+            },
+            {
+                "x": 73.638,
+                "y": 7.855,
+                "page": 3
+            },
+            {
+                "x": 73.638,
+                "y": 7.855,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.545,
+                "page": 3
+            },
+            {
+                "x": 0.737,
+                "y": 4.91,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 19.97225,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 19.97225,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 19.97225,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 19.97225,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 19.97225,
+                "y": 13.35,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 25.75,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 25.75,
+                "page": 3
+            },
+            {
+                "x": 22.24825,
+                "y": 25.75,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.576,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.576,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.576,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    271.9,
+                    284.21
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F2 20.75 Tf ET\nBT /F3 19.75 Tf ET\n0.000 Tw\n28.35 255.86 m 28.35 238.51 l S 28.35 255.86 m 168.81 255.86 l S 168.81 255.86 m 168.81 238.51 l S q 0.294 0.302 0.725 rg BT 31.19 241.26 Td (eebergreeeee) Tj ET Q\n0.000 Tw\n28.35 238.51 m 28.35 221.16 l S 168.81 238.51 m 168.81 221.16 l S q 0.294 0.302 0.725 rg BT 31.19 223.91 Td (eeeeeeee) Tj ET Q\n30.473 Tw\n28.35 221.16 m 28.35 203.80 l S 168.81 221.16 m 168.81 203.80 l S q 0.294 0.302 0.725 rg BT 31.19 206.55 Td (eeeeeeee 0) Tj ET Q\n3.040 Tw\n28.35 203.80 m 28.35 186.45 l S 168.81 203.80 m 168.81 186.45 l S q 0.294 0.302 0.725 rg BT 31.19 189.20 Td (over eeeeeeee) Tj ET Q\n0.000 Tw\n28.35 186.45 m 28.35 169.09 l S 168.81 186.45 m 168.81 169.09 l S q 0.294 0.302 0.725 rg BT 31.19 171.85 Td (eebergreeeee) Tj ET Q\n67.860 Tw\n28.35 169.09 m 28.35 151.74 l S 168.81 169.09 m 168.81 151.74 l S q 0.294 0.302 0.725 rg BT 31.19 154.49 Td (over \\(x\\)) Tj ET Q\n0.000 Tw\n28.35 151.74 m 28.35 134.39 l S 168.81 151.74 m 168.81 134.39 l S q 0.294 0.302 0.725 rg BT 31.19 137.14 Td (eeeeeeeeee) Tj ET Q\n0.000 Tw\n28.35 134.39 m 28.35 117.03 l S 168.81 134.39 m 168.81 117.03 l S q 0.294 0.302 0.725 rg BT 31.19 119.79 Td (12.5%) Tj ET Q\n0.000 Tw\n28.35 117.03 m 28.35 99.68 l S 168.81 117.03 m 168.81 99.68 l S q 0.294 0.302 0.725 rg BT 31.19 102.43 Td (eeeeeeee) Tj ET Q\n8.511 Tw\n28.35 99.68 m 28.35 82.33 l S 168.81 99.68 m 168.81 82.33 l S q 0.294 0.302 0.725 rg BT 31.19 85.08 Td (eeeeeeee eee) Tj ET Q\n50.282 Tw\n28.35 82.33 m 28.35 64.97 l S 168.81 82.33 m 168.81 64.97 l S q 0.294 0.302 0.725 rg BT 31.19 67.72 Td (jumps fox) Tj ET Q\n0.000 Tw\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    271.9,
+                    284.21
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F3 19.75 Tf ET\n28.35 255.86 m 28.35 238.51 l S 168.81 255.86 m 168.81 238.51 l S q 0.294 0.302 0.725 rg BT 31.19 241.26 Td (eeeeeeeeee) Tj ET Q\n91.974 Tw\n28.35 238.51 m 28.35 221.16 l S 168.81 238.51 m 168.81 221.16 l S q 0.294 0.302 0.725 rg BT 31.19 223.91 Td (fox 0) Tj ET Q\n0.000 Tw\n28.35 221.16 m 28.35 203.80 l S 168.81 221.16 m 168.81 203.80 l S q 0.294 0.302 0.725 rg BT 31.19 206.55 Td (responsibility) Tj ET Q\n0.000 Tw\n28.35 203.80 m 28.35 186.45 l S 168.81 203.80 m 168.81 186.45 l S q 0.294 0.302 0.725 rg BT 31.19 189.20 Td (responsibility) Tj ET Q\n0.000 Tw\n28.35 186.45 m 28.35 169.09 l S 168.81 186.45 m 168.81 169.09 l S q 0.294 0.302 0.725 rg BT 31.19 171.85 Td (eeeeeeee) Tj ET Q\n0.000 Tw\n28.35 169.09 m 28.35 151.74 l S 168.81 169.09 m 168.81 151.74 l S q 0.294 0.302 0.725 rg BT 31.19 154.49 Td (responsibility) Tj ET Q\n0.000 Tw\n28.35 151.74 m 28.35 134.39 l S 168.81 151.74 m 168.81 134.39 l S q 0.294 0.302 0.725 rg BT 31.19 137.14 Td (eebergreeeee) Tj ET Q\n0.000 Tw\n28.35 134.39 m 28.35 117.03 l S 168.81 134.39 m 168.81 117.03 l S q 0.294 0.302 0.725 rg BT 31.19 119.79 Td (12.5%) Tj ET Q\n30.473 Tw\n28.35 117.03 m 28.35 99.68 l S 168.81 117.03 m 168.81 99.68 l S q 0.294 0.302 0.725 rg BT 31.19 102.43 Td (eeeeeeee 0) Tj ET Q\n0.000 Tw\n28.35 99.68 m 28.35 82.33 l S 168.81 99.68 m 168.81 82.33 l S q 0.294 0.302 0.725 rg BT 31.19 85.08 Td (eebergreeeee) Tj ET Q\n28.35 82.33 m 28.35 64.97 l S 168.81 82.33 m 168.81 64.97 l S 28.35 64.97 m 168.81 64.97 l S q 0.294 0.302 0.725 rg BT 31.19 67.72 Td (\\(x\\)) Tj ET Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    271.9,
+                    284.21
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F3 19.75 Tf ET\n143.43 255.86 m 143.43 218.03 l S q 0.294 0.302 0.725 rg BT -121.80 231.02 Td (eebergreeeee\neebergreeeee\n\\\\) Tj ET Q\n68.96 218.44 71.45 -135.83 re f\n9.82 155.71 93.57 -17.77 re f\nq 0.294 0.302 0.725 rg BT 31.19 200.73 Td (over I eebergreeeee) Tj ET Q\nq 0.294 0.302 0.725 rg BT 31.19 178.00 Td (jumps \\(x\\) I 0 jumps 0) Tj ET Q\nq 0.294 0.302 0.725 rg BT 31.19 155.27 Td (\\(x\\) over) Tj ET Q\n95.28 172.56 59.64 -40.32 re f 95.28 172.56 m 154.92 172.56 l S 95.28 132.24 m 154.92 132.24 l S q 0.294 0.302 0.725 rg BT 98.12 146.47 Td (eeeeeeee fox eeeeeeee a) Tj ET Q\n0.247 0.824 0.259 rg\n28.35 132.24 215.21 -3.17 re B q 0.294 0.302 0.725 rg BT 57.46 124.73 Td (jumps I eeeeeeee) Tj ET Q\n0.596 0.235 0.808 rg\n0.729 0.580 0.400 RG\n0.475 0.776 0.612 RG\n98.11 261.95 110.63 -51.57 re f 98.11 261.95 m 98.11 210.38 l S q 0.294 0.302 0.725 rg BT 141.91 230.24 Td (\\(x\\)) Tj ET Q\n0.675 G\n208.74 261.95 35.65 -30.30 re B q 0.294 0.302 0.725 rg BT 211.57 240.87 Td (responsibility\nI\n12.5%\nfox) Tj ET Q\n2.09 270.29 m 2.09 246.37 l S q 0.294 0.302 0.725 rg BT 4.92 252.41 Td (0) Tj ET Q\n28.35 246.37 m 56.61 246.37 l S 28.35 198.63 m 56.61 198.63 l S q 0.294 0.302 0.725 rg BT -153.71 216.58 Td (fox over eeeeeeee over) Tj ET Q\n0.608 0.855 0.086 rg\nBT /F4 8.25 Tf ET\n199.26 275.33 103.14 -97.25 re f\nq 0.294 0.302 0.725 rg BT 323.80 -127.71 Td (12.5% eee) Tj ET Q\n56.61 246.37 m 56.61 228.80 l S 56.61 246.37 m 182.28 246.37 l S 182.28 246.37 m 182.28 228.80 l S q 0.294 0.302 0.725 rg BT 61.95 235.11 Td (over eeeeeeee eeeeeeee 12.5% over) Tj ET Q\n56.61 228.80 m 56.61 211.22 l S 182.28 228.80 m 182.28 211.22 l S 56.61 211.22 m 182.28 211.22 l S q 0.294 0.302 0.725 rg BT 164.78 217.53 Td (over) Tj ET Q\n0.114 0.725 0.502 rg\n28.35 211.22 m 63.07 211.22 l S 28.35 159.50 m 63.07 159.50 l S q 0.294 0.302 0.725 rg BT -14.20 182.89 Td (over eeeeeeeeee \\\\ over) Tj ET Q\n63.07 211.22 125.08 -8.01 re f 63.07 211.22 m 63.07 203.21 l S 63.07 211.22 m 188.15 211.22 l S 188.15 211.22 m 188.15 203.21 l S 63.07 203.21 m 188.15 203.21 l S q 0.294 0.302 0.725 rg BT 108.76 204.74 Td (fox\njumps) Tj ET Q\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSans",
+                "encoding": "/Identity-H",
+                "default_width": 600,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSans",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 4,
+                    "FontBBox": [
+                        -1021,
+                        -463,
+                        1793,
+                        1232
+                    ],
+                    "ItalicAngle": 0,
+                    "StemV": 87,
+                    "MissingWidth": 600
+                },
+                "widths_of_embedded_characters": {
+                    "32": 318
+                },
+                "font_program_starts_with": "00010000"
+            },
+            "F2": {
+                "subtype": "/Type1",
+                "base_font": "/Courier-Oblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F3": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F4": {
+                "subtype": "/Type1",
+                "base_font": "/Times-BoldItalic",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "1.7"
+        }
+    }
+}
