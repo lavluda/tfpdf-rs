@@ -1,6 +1,6 @@
 [package]
 name = "tfpdf-rs"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Create PDF reports: text, cells, images, Unicode fonts and pages of existing PDF files"
@@ -22,8 +22,10 @@ md-5 = "0.10"
 subsetter = { version = "0.2", default-features = false }
 thiserror = "2"
 ttf-parser = "0.25"
+weezl = "0.1"
 
 [dev-dependencies]
+cap = { version = "0.1", features = ["stats"] }
 base64 = "0.22"
 serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "0.10"
@@ -36,3 +38,10 @@ unwrap_used = "warn"
 expect_used = "warn"
 panic = "warn"
 indexing_slicing = "warn"
+
+# The tests unpack much data and check the time.
+[profile.test]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

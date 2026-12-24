@@ -1,4 +1,5 @@
 use crate::hooks::Hooks;
+use crate::limits::Budget;
 use crate::link::{Area, Destination};
 use crate::number::dec2;
 use crate::output::Metadata;
@@ -7,7 +8,7 @@ use crate::template::{OpenTemplate, StoredTemplate};
 use crate::text::DocumentFont;
 use crate::{
     Color, CreationDate, Error, Image, Layout, Orientation, PageSize, Paint, Permission, Result,
-    Rules, Setup, Zoom,
+    Rules, Setup, SourcePdf, Zoom,
 };
 
 /// A PDF file that is being written, one page after the other.
@@ -39,6 +40,8 @@ pub struct Document {
     pub(crate) fonts: Vec<DocumentFont>,
     pub(crate) images: Vec<Image>,
     pub(crate) templates: Vec<StoredTemplate>,
+    /// What is left of the limits of each source file.
+    pub(crate) budgets: Vec<(SourcePdf, Budget)>,
     /// Templates that are being drawn, the innermost last.
     pub(crate) open_templates: Vec<OpenTemplate>,
     pub(crate) destinations: Vec<Option<Destination>>,
@@ -142,6 +145,7 @@ impl Document {
             fonts: Vec::new(),
             images: Vec::new(),
             templates: Vec::new(),
+            budgets: Vec::new(),
             open_templates: Vec::new(),
             destinations: Vec::new(),
             page_count_alias: None,

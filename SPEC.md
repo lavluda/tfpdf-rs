@@ -49,6 +49,7 @@ Regenerate with `TFPDF_PHP_DIR=<folder> php tests/php/generate.php` (PHP 8.4, gd
 
 Sections 2 to 11 describe these recordings of the old classes. `tests/fixtures/tfpdf-1.33/` holds
 recordings of the official tFPDF 1.33 with FPDI 2.6.8. Sections 12, 14 and 15 describe them.
+FPDI 2.6.9 to 2.6.12 change limits and errors, not the output for valid files.
 
 ## 2. Units and numbers
 

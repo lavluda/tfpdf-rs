@@ -7,7 +7,7 @@ use crate::source::Version;
 use crate::template::StoredTemplate;
 use crate::xobject::{add_image, add_template};
 use crate::{Document, Error, InfoText, Result, Rules};
-use lopdf::{Dictionary, Object, ObjectId, Stream, dictionary};
+use lopdf::{Dictionary, Object, ObjectId, Stream, StringFormat, dictionary};
 
 /// Document information in bytes, in the order of the calls.
 #[derive(Default)]
@@ -255,6 +255,18 @@ impl Document {
 
 pub(crate) fn integer(value: usize) -> Result<i64> {
     i64::try_from(value).map_err(|_| Error::InvalidNumber)
+}
+
+/// A text for the output. For each byte, lopdf searches all bytes that need a backslash, so a text with
+/// many of them is written in hexadecimal digits.
+pub(crate) fn string(text: Vec<u8>) -> Object {
+    let escapes = text.iter().filter(|byte| b"()\\\r".contains(byte)).count();
+    let format = if escapes.saturating_mul(text.len()) > 1 << 16 {
+        StringFormat::Hexadecimal
+    } else {
+        StringFormat::Literal
+    };
+    Object::String(text, format)
 }
 
 pub(crate) fn compressed(mut dictionary: Dictionary, content: &[u8]) -> Result<Stream> {

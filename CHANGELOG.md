@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.2.1
+
+**Security.** All earlier versions are affected when a program reads PDF or PNG files from people it
+does not trust. A PDF of 2 KB could take 1 GB of memory, others had no limit, and a PDF below 1 KB could
+end the program with a stack overflow. FPDI fixed the same kind of fault in 2.6.11 (GHSA-63p4-h685-pcv4 and
+GHSA-xpmm-53f7-7x9j).
+
+- An unpacked stream of a source PDF has a limit of 32 MiB, as in FPDI. This covers page contents,
+  object streams and cross-reference streams, with all filters, predictors and filters in a row.
+- The objects of a source PDF have a limit of 512 MiB. The pages that a document imports from it have
+  the same limit. The error is `Error::LimitExceeded`.
+- All bytes that are read, unpacked or copied count, also when they are damaged. The limit is 2 GiB for a
+  file, and 2 GiB for all pages that one document imports from it. A packed byte counts 16 times.
+- A long text with many backslashes or brackets is written in hexadecimal digits. In a file of 1 KB it
+  could take minutes before.
+- `SourcePdf::with_limits` changes the limits: `Limits::default().with_stream(bytes).with_total(bytes)`.
+- Arrays and dictionaries can be 100 levels deep, and a stream can have 8 filters.
+- An object is read once, also when many table entries name its place. Loops of references end.
+- The unpacked rows of a PNG have a limit of 256 MiB, and one row of 16 MiB. They are no longer in memory
+  together. The limit for a GIF stays 50 MB. JPEG data is copied and never unpacked.
+
+### Changes for programs that use 0.2.0
+
+- The minimum Rust version is 1.88. It was 1.85.
+- The TIFF predictor, the average filter of PNG predictors and values below 8 bits are read right. They
+  gave wrong contents before, when a page had more than one stream.
+- A stream with a missing or wrong length ends at the keyword `endstream`. It was empty or an error before.
+
+The library now reads the structure of a source PDF itself, because lopdf has no limits.
+
 ## 0.2.0
 
 New: headers, internal links and link areas, the alias for the number of pages, the view at the start,

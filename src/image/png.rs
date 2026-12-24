@@ -1,10 +1,18 @@
 use super::{ColorSpace, Encoding, ImageData};
-use crate::deflate::{compress, inflate};
 use crate::{Error, Result};
+use flate2::Compression;
+use flate2::read::ZlibDecoder;
+use flate2::write::ZlibEncoder;
+use std::io::{Read, Write};
 
 pub(super) const SIGNATURE: &[u8] = b"\x89PNG\r\n\x1a\n";
 
 const TRUNCATED: Error = Error::InvalidImage("the PNG is cut off");
+
+/// Bytes of all unpacked rows. A page of A4 with 600 dots per inch and alpha needs 140 MB.
+const MAX_SIZE: usize = 256 * 1024 * 1024;
+/// Bytes of one row, which is in memory three times: four million pixels with alpha.
+const MAX_ROW: usize = 16 * 1024 * 1024;
 
 struct Header {
     width: u32,
@@ -38,15 +46,17 @@ pub(super) fn read(file: &[u8]) -> Result<ImageData> {
         _ => return Err(Error::InvalidImage("the PNG has no header")),
     };
     let chunks = Chunks::read(rest)?;
-    let rows = header.rows(&chunks.data)?;
     let color_key = match &chunks.transparency {
         Some(content) => header.color_key(content)?,
         None => None,
     };
     let (data, alpha) = match header.kind {
-        Kind::GrayAlpha => split_alpha(&rows, header.row_length()?, 1)?,
-        Kind::RgbAlpha => split_alpha(&rows, header.row_length()?, 3)?,
-        _ => (chunks.data, None),
+        Kind::GrayAlpha => split_alpha(&header, &chunks.data, 1)?,
+        Kind::RgbAlpha => split_alpha(&header, &chunks.data, 3)?,
+        _ => {
+            header.rows(&chunks.data, |_| Ok(()))?;
+            (chunks.data, None)
+        }
     };
     let color = match header.kind {
         Kind::Gray | Kind::GrayAlpha => ColorSpace::Gray,
@@ -155,20 +165,34 @@ impl Header {
         usize::try_from(bits.div_ceil(8) + 1).map_err(|_| Error::InvalidImage("too wide"))
     }
 
-    /// Unpacks the rows, so that damaged data fails here and not in the viewer.
-    fn rows(&self, data: &[u8]) -> Result<Vec<u8>> {
+    /// Unpacks one row after the other, so that damaged data fails here and not in the viewer.
+    fn rows(&self, data: &[u8], mut take: impl FnMut(&[u8]) -> Result<()>) -> Result<()> {
         const DAMAGED: Error = Error::InvalidImage("the PNG data is damaged");
-        let row = self.row_length()?;
-        let length = u64::try_from(row)
-            .ok()
-            .and_then(|row| row.checked_mul(u64::from(self.height)))
-            .ok_or(DAMAGED)?;
-        let rows = inflate(data, length).map_err(|_| DAMAGED)?;
-        let complete = u64::try_from(rows.len()).is_ok_and(|found| found == length);
-        if !complete || rows.iter().step_by(row).any(|filter| *filter > 4) {
-            return Err(DAMAGED);
+        let length = self.row_length()?;
+        let height = usize::try_from(self.height).map_err(|_| DAMAGED)?;
+        if length
+            .checked_mul(height)
+            .is_none_or(|size| size > MAX_SIZE)
+        {
+            return Err(Error::InvalidImage("the image is too large"));
         }
-        Ok(rows)
+        if length > MAX_ROW {
+            return Err(Error::InvalidImage("the image is too wide"));
+        }
+        let mut row = vec![0; length];
+        let mut rows = ZlibDecoder::new(data);
+        for _ in 0..height {
+            rows.read_exact(&mut row).map_err(|_| DAMAGED)?;
+            if row.first().is_none_or(|filter| *filter > 4) {
+                return Err(DAMAGED);
+            }
+            take(&row)?;
+        }
+        // Reading to the end also checks the sum.
+        match rows.read(&mut [0]) {
+            Ok(0) => Ok(()),
+            _ => Err(DAMAGED),
+        }
     }
 
     fn color_key(&self, content: &[u8]) -> Result<Option<Vec<u8>>> {
@@ -197,18 +221,23 @@ fn palette(colors: Vec<u8>) -> Result<ColorSpace> {
 }
 
 /// PNG filters work on each channel alone, so the filtered bytes can be separated without decoding.
-fn split_alpha(rows: &[u8], row: usize, colors: usize) -> Result<(Vec<u8>, Option<Vec<u8>>)> {
-    let mut color = Vec::with_capacity(rows.len());
-    let mut alpha = Vec::with_capacity(rows.len() / (colors + 1));
-    for row in rows.chunks_exact(row) {
+fn split_alpha(header: &Header, data: &[u8], colors: usize) -> Result<(Vec<u8>, Option<Vec<u8>>)> {
+    let encoder = || ZlibEncoder::new(Vec::new(), Compression::default());
+    let (mut color, mut alpha) = (encoder(), encoder());
+    let (mut color_row, mut alpha_row) = (Vec::new(), Vec::new());
+    header.rows(data, |row| {
         let (filter, pixels) = row.split_at(1);
-        color.extend_from_slice(filter);
-        alpha.extend_from_slice(filter);
+        color_row.clear();
+        alpha_row.clear();
+        color_row.extend_from_slice(filter);
+        alpha_row.extend_from_slice(filter);
         for pixel in pixels.chunks_exact(colors + 1) {
             let (channels, opacity) = pixel.split_at(colors);
-            color.extend_from_slice(channels);
-            alpha.extend_from_slice(opacity);
+            color_row.extend_from_slice(channels);
+            alpha_row.extend_from_slice(opacity);
         }
-    }
-    Ok((compress(&color)?, Some(compress(&alpha)?)))
+        color.write_all(&color_row)?;
+        Ok(alpha.write_all(&alpha_row)?)
+    })?;
+    Ok((color.finish()?, Some(alpha.finish()?)))
 }

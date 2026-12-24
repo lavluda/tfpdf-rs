@@ -1,7 +1,7 @@
 use crate::document::Page;
 use crate::link::{Area, Destination, Opens};
 use crate::number::dec2;
-use crate::output::numbers;
+use crate::output::{numbers, string};
 use crate::rules::plain_or_utf16;
 use crate::{Document, Error, Result};
 use lopdf::{Dictionary, Object, ObjectId, dictionary};
@@ -66,5 +66,5 @@ impl Document {
 }
 
 fn open_address(address: Vec<u8>) -> Dictionary {
-    dictionary! { "S" => "URI", "URI" => Object::string_literal(address) }
+    dictionary! { "S" => "URI", "URI" => string(address) }
 }

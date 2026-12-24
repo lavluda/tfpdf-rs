@@ -1,14 +1,15 @@
-use crate::deflate::inflate;
-use crate::{Error, Result, Rules, guard};
+use crate::limits::{Budget, Limits, array_memory, dictionary_memory, memory, text_memory};
+use crate::reader::{self, Damage, is_known, unpack};
+use crate::{Error, Result, Rules};
 use lopdf::{Dictionary, Object, ObjectId, Stream};
 use std::sync::Arc;
 
 /// Deeper page trees are damaged.
 const MAX_TREE_DEPTH: usize = 100;
+/// The template and the output have their own copies of links and resources.
+const COPIES: usize = 4;
 /// Border and color of a link are nested less than this.
 const MAX_ENTRY_DEPTH: usize = 8;
-/// Limit for one content stream, against files that unpack to fill the memory.
-const MAX_CONTENT: u64 = 256 * 1024 * 1024;
 
 /// A PDF whose pages become templates. A clone is cheap. Read a file once: two copies of the same
 /// file in one document are stored twice.
@@ -20,6 +21,7 @@ struct SourceData {
     pdf: lopdf::Document,
     pages: Vec<ObjectId>,
     version: Version,
+    limits: Limits,
 }
 
 /// Major and minor PDF version.
@@ -70,11 +72,14 @@ impl Default for Import {
     }
 }
 
+/// What tells a viewer how to unpack a stream.
+pub(crate) const PACKING: [&[u8]; 2] = [b"Filter", b"DecodeParms"];
+
 /// The drawing of a page.
 #[derive(Debug)]
 pub(crate) enum Content {
     Plain(Vec<u8>),
-    /// A stream of the source with its filter.
+    /// A stream of the source, with the entries of `PACKING` alone.
     Packed(Stream),
 }
 
@@ -106,7 +111,32 @@ pub(crate) enum Rotation {
     ThreeQuarters,
 }
 
+impl SourceLink {
+    fn memory(&self) -> usize {
+        let entries = self.entries.iter();
+        let entries = entries.map(|(key, value)| text_memory(key.len()) + memory(value));
+        size_of::<Self>()
+            + self.address.len()
+            + size_of_val(self.quads.as_slice())
+            + dictionary_memory(self.entries.len())
+            + entries.sum::<usize>()
+    }
+}
+
 impl SourcePage {
+    fn memory(&self) -> usize {
+        let content = match &self.content {
+            Content::Plain(content) => content.len(),
+            Content::Packed(stream) => {
+                let entries = stream.dict.iter().map(|(_, value)| memory(value));
+                stream.content.len() + COPIES * entries.sum::<usize>()
+            }
+        };
+        content
+            + COPIES * memory(&self.resources)
+            + COPIES * self.links.iter().map(SourceLink::memory).sum::<usize>()
+    }
+
     /// Width and height in points, after the rotation.
     pub(crate) fn size(&self) -> (f64, f64) {
         let [left, bottom, right, top] = self.bbox;
@@ -130,12 +160,14 @@ impl SourcePage {
 }
 
 impl SourcePdf {
-    /// Reads a PDF file. Encrypted files are refused.
+    /// Reads a PDF file with the default [`Limits`]. Encrypted files are refused.
     pub fn from_bytes(file: &[u8]) -> Result<Self> {
-        let pdf = guard::load(file)?;
-        if pdf.is_encrypted() || pdf.was_encrypted() {
-            return Err(Error::InvalidSource("the file is encrypted"));
-        }
+        Self::with_limits(file, Limits::default())
+    }
+
+    /// Reads a PDF file that may need more memory, or less.
+    pub fn with_limits(file: &[u8], limits: Limits) -> Result<Self> {
+        let pdf = reader::load(file, limits)?;
         let pages: Vec<ObjectId> = pdf.page_iter().collect();
         if pages.is_empty() {
             return Err(Error::InvalidSource("the file has no pages"));
@@ -146,6 +178,7 @@ impl SourcePdf {
             pdf,
             pages,
             version,
+            limits,
         })))
     }
 
@@ -166,8 +199,31 @@ impl SourcePdf {
         Arc::ptr_eq(&self.0, &other.0)
     }
 
-    /// `number` starts at 1.
-    pub(crate) fn page(&self, number: u32, options: Import, rules: Rules) -> Result<SourcePage> {
+    pub(crate) fn budget(&self) -> Budget {
+        Budget::new(self.0.limits)
+    }
+
+    /// `number` starts at 1. The budget is for all pages of this file in one document.
+    pub(crate) fn page(
+        &self,
+        number: u32,
+        options: Import,
+        rules: Rules,
+        budget: &mut Budget,
+    ) -> Result<SourcePage> {
+        let before = budget.memory();
+        let page = self.read_page(number, options, rules, budget);
+        budget.reset_memory(before, page.as_ref().map_or(0, SourcePage::memory));
+        page
+    }
+
+    fn read_page(
+        &self,
+        number: u32,
+        options: Import,
+        rules: Rules,
+        budget: &mut Budget,
+    ) -> Result<SourcePage> {
         let id = usize::try_from(number)
             .ok()
             .and_then(|number| number.checked_sub(1))
@@ -178,7 +234,7 @@ impl SourcePdf {
         for name in options.page_box.names() {
             // Only these two pass from a parent to its pages.
             bbox = if matches!(*name, b"MediaBox" | b"CropBox") {
-                self.inherited(page, name)?
+                self.inherited(page, name, budget)?
             } else {
                 self.entry(page, name)
             };
@@ -187,32 +243,47 @@ impl SourcePdf {
             }
         }
         let bbox = bbox.ok_or(Error::InvalidSource("a page has no size"))?;
-        let resources = self.inherited(page, b"Resources")?;
+        let resources = self.inherited(page, b"Resources", budget)?;
+        let size = resources.map_or(0, memory);
+        budget.work(size)?;
+        keep_copies(budget, size)?;
+        let resources = resources.map_or_else(|| Dictionary::new().into(), Object::clone);
+        let content = self.content(page, rules, budget)?;
+        let links = if options.links {
+            self.links(page, budget)?
+        } else {
+            Vec::new()
+        };
         Ok(SourcePage {
             bbox: self.rectangle(bbox)?,
-            rotation: self.rotation(page)?,
-            resources: resources.map_or_else(|| Dictionary::new().into(), Object::clone),
-            content: self.content(page, rules)?,
-            links: if options.links {
-                self.links(page)
-            } else {
-                Vec::new()
-            },
+            rotation: self.rotation(page, budget)?,
+            resources,
+            content,
+            links,
         })
     }
 
     /// Value of the page or of the nearest parent that has it.
-    fn inherited<'a>(&'a self, page: &'a Dictionary, key: &[u8]) -> Result<Option<&'a Object>> {
+    fn inherited<'a>(
+        &'a self,
+        page: &'a Dictionary,
+        key: &[u8],
+        budget: &mut Budget,
+    ) -> Result<Option<&'a Object>> {
         let mut node = page;
         for _ in 0..MAX_TREE_DEPTH {
             if let Ok(value) = node.get(key) {
+                budget.work(steps(value))?;
                 let value = self.pdf().dereference(value)?.1;
                 if !value.is_null() {
                     return Ok(Some(value));
                 }
             }
             match node.get(b"Parent") {
-                Ok(parent) => node = self.pdf().dereference(parent)?.1.as_dict()?,
+                Ok(parent) => {
+                    budget.work(steps(parent))?;
+                    node = self.pdf().dereference(parent)?.1.as_dict()?;
+                }
                 Err(_) => return Ok(None),
             }
         }
@@ -247,8 +318,8 @@ impl SourcePdf {
             .map_err(|_| Error::InvalidSource("a page has an invalid number"))
     }
 
-    fn rotation(&self, page: &Dictionary) -> Result<Rotation> {
-        let degrees = match self.inherited(page, b"Rotate")? {
+    fn rotation(&self, page: &Dictionary, budget: &mut Budget) -> Result<Rotation> {
+        let degrees = match self.inherited(page, b"Rotate", budget)? {
             Some(object) => object.as_i64()?,
             None => 0,
         };
@@ -261,7 +332,7 @@ impl SourcePdf {
     }
 
     /// The content streams of the page.
-    fn content(&self, page: &Dictionary, rules: Rules) -> Result<Content> {
+    fn content(&self, page: &Dictionary, rules: Rules, budget: &mut Budget) -> Result<Content> {
         let mut parts = Vec::new();
         let mut contents = self.entry(page, b"Contents");
         if let Some(Object::Array(streams)) = contents
@@ -273,9 +344,11 @@ impl SourcePdf {
             None => {}
             Some(Object::Array(streams)) => {
                 for part in streams {
+                    budget.work(steps(part))?;
                     let stream = self.pdf().dereference(part)?.1.as_stream()?;
-                    if has_known_filters(stream) {
-                        parts.push(unpack(stream)?);
+                    if is_known(stream)? {
+                        parts.push(unpack(stream, Damage::Refuse, budget)?);
+                        budget.keep(parts.last().map_or(0, Vec::len))?;
                     }
                 }
             }
@@ -283,14 +356,31 @@ impl SourcePdf {
                 let stream = object.as_stream()?;
                 if rules.copies_single_stream() && stream.dict.has(b"Filter") {
                     // Damaged data fails here and not in the viewer.
-                    if has_known_filters(stream) {
-                        unpack(stream)?;
+                    if is_known(stream)? {
+                        unpack(stream, Damage::Refuse, budget)?;
                     }
-                    return Ok(Content::Packed(stream.clone()));
+                    budget.work(stream.content.len())?;
+                    budget.keep(stream.content.len())?;
+                    let mut entries = Dictionary::new();
+                    for key in PACKING {
+                        if let Ok(value) = stream.dict.get(key) {
+                            let size = memory(value);
+                            budget.work(size)?;
+                            keep_copies(budget, size)?;
+                            entries.set(key, value.clone());
+                        }
+                    }
+                    let content = stream.content.clone();
+                    return Ok(Content::Packed(Stream::new(entries, content)));
                 }
-                parts.push(unpack(stream)?);
+                parts.push(unpack(stream, Damage::Refuse, budget)?);
+                budget.keep(parts.last().map_or(0, Vec::len))?;
             }
         }
+        // The parts and the result are in memory together.
+        let size = parts.iter().map(Vec::len).sum();
+        budget.work(size)?;
+        budget.keep(size)?;
         Ok(Content::Plain(rules.join(&parts)))
     }
 
@@ -301,14 +391,25 @@ impl SourcePdf {
     }
 
     /// Links to web addresses. Damaged ones are left out.
-    fn links(&self, page: &Dictionary) -> Vec<SourceLink> {
+    fn links(&self, page: &Dictionary, budget: &mut Budget) -> Result<Vec<SourceLink>> {
         let annotations = self.entry(page, b"Annots");
         let annotations = annotations.and_then(|annotations| annotations.as_array().ok());
         let annotations = annotations.into_iter().flatten();
-        annotations.filter_map(|link| self.link(link)).collect()
+        let links = annotations.map(|link| self.link(link, budget).transpose());
+        links.flatten().collect()
     }
 
-    fn link(&self, annotation: &Object) -> Option<SourceLink> {
+    fn link(&self, annotation: &Object, budget: &mut Budget) -> Result<Option<SourceLink>> {
+        budget.work(steps(annotation))?;
+        keep_copies(budget, size_of::<SourceLink>())?;
+        let link = self.annotated(annotation, budget);
+        // Damaged links are left out, but an empty budget is an error.
+        budget.work(1)?;
+        budget.keep(1)?;
+        Ok(link)
+    }
+
+    fn annotated(&self, annotation: &Object, budget: &mut Budget) -> Option<SourceLink> {
         let annotation = self.pdf().dereference(annotation).ok()?.1.as_dict().ok()?;
         let action = self.entry(annotation, b"A")?.as_dict().ok()?;
         if self.entry(annotation, b"Subtype")?.as_name().ok()? != b"Link"
@@ -319,109 +420,77 @@ impl SourcePdf {
         let mut entries = Dictionary::new();
         for key in [b"Border".as_slice(), b"BS", b"C", b"H", b"F"] {
             if let Ok(value) = annotation.get(key) {
-                entries.set(key, self.resolved(value, 0)?);
+                entries.set(key, self.resolved(value, 0, budget)?);
             }
         }
         let quads = match self.entry(annotation, b"QuadPoints") {
-            Some(points) => points
-                .as_array()
-                .ok()?
-                .iter()
-                .map(|point| self.number(point).ok())
-                .collect::<Option<Vec<_>>>()?,
+            Some(points) => {
+                let points = points.as_array().ok()?;
+                budget.work(points.iter().map(steps).sum()).ok()?;
+                keep_copies(budget, size_of::<f64>() * points.len()).ok()?;
+                let numbers = points.iter().map(|point| self.number(point).ok());
+                numbers.collect::<Option<Vec<_>>>()?
+            }
             None => Vec::new(),
         };
         if quads.len() % 8 != 0 {
             return None;
         }
+        let address = self.entry(action, b"URI")?.as_str().ok()?;
+        budget.work(address.len()).ok()?;
+        keep_copies(budget, address.len()).ok()?;
         Some(SourceLink {
             rectangle: self.rectangle(self.entry(annotation, b"Rect")?).ok()?,
-            address: self.entry(action, b"URI")?.as_str().ok()?.to_vec(),
+            address: address.to_vec(),
             quads,
             entries,
         })
     }
 
     /// A copy without references, because their numbers mean nothing in another file.
-    fn resolved(&self, object: &Object, depth: usize) -> Option<Object> {
+    fn resolved(&self, object: &Object, depth: usize, budget: &mut Budget) -> Option<Object> {
         if depth > MAX_ENTRY_DEPTH {
             return None;
         }
+        budget.work(steps(object)).ok()?;
         Some(match self.pdf().dereference(object).ok()?.1 {
             Object::Array(items) => {
-                let items = items.iter().map(|item| self.resolved(item, depth + 1));
+                keep_copies(budget, array_memory(items.len())).ok()?;
+                let items = items
+                    .iter()
+                    .map(|item| self.resolved(item, depth + 1, budget));
                 items.collect::<Option<Vec<_>>>()?.into()
             }
             Object::Dictionary(entries) => {
+                keep_copies(budget, dictionary_memory(entries.len())).ok()?;
                 let mut copy = Dictionary::new();
                 for (key, value) in entries {
-                    copy.set(key.as_slice(), self.resolved(value, depth + 1)?);
+                    budget.work(key.len()).ok()?;
+                    keep_copies(budget, text_memory(key.len())).ok()?;
+                    copy.set(key.as_slice(), self.resolved(value, depth + 1, budget)?);
                 }
                 copy.into()
             }
             Object::Stream(_) => return None,
-            value => value.clone(),
+            value => {
+                budget.work(memory(value)).ok()?;
+                keep_copies(budget, memory(value)).ok()?;
+                value.clone()
+            }
         })
     }
 }
 
-fn has_known_filters(stream: &Stream) -> bool {
-    let known: [&[u8]; 4] = [
-        b"FlateDecode",
-        b"LZWDecode",
-        b"ASCII85Decode",
-        b"ASCIIHexDecode",
-    ];
-    match stream.filters() {
-        Ok(filters) => filters.iter().all(|filter| known.contains(filter)),
-        Err(_) => !stream.dict.has(b"Filter"),
+/// Work to look at a value. A reference can lead over many others.
+fn steps(object: &Object) -> usize {
+    match object {
+        Object::Reference(_) => 1024,
+        _ => size_of::<Object>(),
     }
 }
 
-fn unpack(stream: &Stream) -> Result<Vec<u8>> {
-    let filters = match stream.dict.get(b"Filter") {
-        Ok(_) => stream.filters()?,
-        Err(_) => return Ok(stream.content.clone()),
-    };
-    // lopdf does not know this filter. It can only stand in front of the compression.
-    if let [b"ASCIIHexDecode", rest @ ..] = filters.as_slice() {
-        let mut inner = stream.clone();
-        inner.set_content(decode_hex(&stream.content)?);
-        let rest: Vec<Object> = rest
-            .iter()
-            .map(|name| Object::Name(name.to_vec()))
-            .collect();
-        if rest.is_empty() {
-            return Ok(inner.content);
-        }
-        inner.dict.set("Filter", rest);
-        return unpack(&inner);
-    }
-    // lopdf only logs damaged data. The usual filter gets a strict check.
-    if filters == [b"FlateDecode"] && stream.dict.get(b"DecodeParms").is_err() {
-        return inflate(&stream.content, MAX_CONTENT)
-            .map_err(|_| Error::InvalidSource("a content stream is damaged"));
-    }
-    guard::no_panic(|| stream.decompressed_content())
-}
-
-/// Digits up to `>`. A missing last digit is 0.
-fn decode_hex(text: &[u8]) -> Result<Vec<u8>> {
-    let end = text.iter().position(|byte| *byte == b'>');
-    let digits = text.get(..end.unwrap_or(text.len())).unwrap_or(text).iter();
-    let digits: Vec<u8> = digits
-        .filter(|byte| !byte.is_ascii_whitespace())
-        .map(|byte| {
-            char::from(*byte)
-                .to_digit(16)
-                .and_then(|digit| u8::try_from(digit).ok())
-        })
-        .collect::<Option<_>>()
-        .ok_or(Error::InvalidSource("a content stream is damaged"))?;
-    let bytes = digits.chunks(2);
-    Ok(bytes
-        .map(|pair| pair.iter().fold(0, |byte, digit| byte << 4 | digit) << (4 * (2 - pair.len())))
-        .collect())
+fn keep_copies(budget: &mut Budget, bytes: usize) -> Result<()> {
+    budget.keep(bytes.saturating_mul(COPIES))
 }
 
 fn parse_version(text: &[u8]) -> Version {

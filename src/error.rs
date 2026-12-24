@@ -38,6 +38,8 @@ pub enum Error {
     InvalidImage(&'static str),
     #[error("the PDF cannot be imported: {0}")]
     InvalidSource(&'static str),
+    #[error("the source PDF needs more memory than its limit, see `Limits`")]
+    LimitExceeded,
     #[error("the source PDF has no page {0}")]
     NoSuchPage(u32),
     #[error("the template belongs to another document")]

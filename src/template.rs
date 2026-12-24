@@ -119,7 +119,15 @@ impl Document {
         let index = match known {
             Some(index) => index,
             None => {
-                let page = source.page(number, options, self.rules)?;
+                let mut known = self.budgets.iter();
+                let known = known.position(|(known, _)| known.is_same(source));
+                let mut budget = known.map_or_else(
+                    || source.budget(),
+                    |index| self.budgets.swap_remove(index).1,
+                );
+                let page = source.page(number, options, self.rules, &mut budget);
+                self.budgets.push((source.clone(), budget));
+                let page = page?;
                 let imported = Box::new(ImportedPage {
                     source: source.clone(),
                     number,

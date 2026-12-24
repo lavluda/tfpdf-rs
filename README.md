@@ -15,7 +15,7 @@ input always gives the same page.
 
 ```toml
 [dependencies]
-tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.2.0" }
+tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.2.1" }
 ```
 
 ```rust,no_run
@@ -80,6 +80,20 @@ page follows.
 - Document information, the view at the start, RC4 protection with 40 bits
 
 `set_y` moves x to the left margin, and `set_y_only` does not.
+
+A small PDF can unpack to many gigabytes, so a source PDF has limits, and a file above them gives
+`Error::LimitExceeded`:
+
+- 32 MiB for one unpacked stream
+- 512 MiB of memory for its objects, and the same again for the pages that one document imports
+- 2 GiB of data that is read and unpacked, for the file and again for each document. A packed byte
+  counts 16 times, because it can take much time and give no data.
+
+The new document has its own copies, so a file within the limits can need more than twice this
+memory. For other limits, use for example
+`SourcePdf::with_limits(&file, Limits::default().with_total(128 * 1024 * 1024))`. The third limit is
+always four times the second. A server that reads files of strangers should also limit how many it
+reads together.
 
 RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a secret.
 

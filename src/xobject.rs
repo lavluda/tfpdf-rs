@@ -4,7 +4,7 @@ use crate::copy::Copies;
 use crate::image::{ColorSpace, Encoding, ImageData};
 use crate::number::{dec2, fixed};
 use crate::output::{Output, integer, numbers};
-use crate::source::{Content, Rotation};
+use crate::source::{Content, PACKING, Rotation};
 use crate::template::{Drawing, ImportedPage, StoredTemplate};
 use crate::{Error, Result};
 use lopdf::{Dictionary, Object, ObjectId, Stream, dictionary};
@@ -128,7 +128,7 @@ fn add_imported(
     match &page.content {
         Content::Plain(content) => output.add_stream(entries, content),
         Content::Packed(stream) => {
-            for key in [b"Filter".as_slice(), b"DecodeParms"] {
+            for key in PACKING {
                 if let Ok(value) = stream.dict.get(key) {
                     let value = copies.copy(&mut output.pdf, &imported.source, value);
                     entries.set(key, value);
