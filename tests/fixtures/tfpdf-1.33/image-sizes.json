@@ -1,0 +1,152 @@
+{
+    "name": "image-sizes",
+    "note": "Negative values are a resolution. One of them alone keeps the ratio.",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            -72
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            0,
+            -72
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            -300,
+            -150
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            20,
+            -72
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            -72,
+            20
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            20
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            10,
+            10,
+            0,
+            20
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 9.00 0 0 6.00 28.35 807.54 cm /I1 Do Q\nq 12.00 0 0 8.00 28.35 805.54 cm /I1 Do Q\nq 12.00 0 0 8.00 28.35 805.54 cm /I1 Do Q\nq 2.88 0 0 3.84 28.35 809.70 cm /I1 Do Q\nq 56.69 0 0 8.00 28.35 805.54 cm /I1 Do Q\nq 12.00 0 0 56.69 28.35 756.85 cm /I1 Do Q\nq 56.69 0 0 37.80 28.35 775.75 cm /I1 Do Q\nq 85.04 0 0 56.69 28.35 756.85 cm /I1 Do Q\n"
+            }
+        ],
+        "images": {
+            "I1": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY="
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

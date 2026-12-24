@@ -1,0 +1,11 @@
+{
+    "name": "error-orientation",
+    "document": [
+        "X"
+    ],
+    "calls": [],
+    "expected": {
+        "fails_at_call": -1,
+        "error": "tFPDF error: Incorrect orientation: x"
+    }
+}

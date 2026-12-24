@@ -1,0 +1,13 @@
+{
+    "name": "error-zoom-number-as-text",
+    "calls": [
+        [
+            "SetDisplayMode",
+            "50"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Incorrect zoom display mode: 50"
+    }
+}

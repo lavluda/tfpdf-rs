@@ -1,0 +1,19 @@
+{
+    "name": "error-image-interlaced",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/adam7.png",
+            20,
+            30,
+            40
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Interlacing not supported: files/adam7.png"
+    }
+}

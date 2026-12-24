@@ -1,0 +1,17 @@
+{
+    "name": "error-format-orientation",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "setPageFormat",
+            "A4",
+            "portrait"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Invalid page orientation \"portrait\"! Only \"P\" and \"L\" are allowed!"
+    }
+}

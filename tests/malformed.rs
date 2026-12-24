@@ -1,7 +1,13 @@
 //! Damaged input must give an error or a document, never a panic or an endless loop.
 
 use std::time::{Duration, Instant};
-use tfpdf::{Cell, CreationDate, Document, Font, FontStyle, Image, SourcePdf};
+use tfpdf::{Cell, CreationDate, Document, Font, FontStyle, Image, Import, PageBox, SourcePdf};
+
+const WITH_LINKS: Import = Import {
+    page_box: PageBox::Art,
+    group: false,
+    links: true,
+};
 
 fn read(file: &str) -> Vec<u8> {
     let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/files/");
@@ -60,6 +66,10 @@ fn damaged_images() {
             "gray-alpha.png",
             "palette-transparent.png",
             "rgb.jpg",
+            "cmyk.jpg",
+            "plain.gif",
+            "interlaced.gif",
+            "transparent.gif",
         ] {
             for file in damaged(&read(name), 5000) {
                 if let Ok(image) = Image::from_bytes(&file) {
@@ -79,6 +89,9 @@ fn damaged_sources() {
             "template-1.4.pdf",
             "template-1.5-object-streams.pdf",
             "template-1.6.pdf",
+            "source-links.pdf",
+            "source-filters.pdf",
+            "source-page-tree.pdf",
         ] {
             for file in damaged(&read(name), 5000) {
                 let Ok(source) = SourcePdf::from_bytes(&file) else {
@@ -86,8 +99,8 @@ fn damaged_sources() {
                 };
                 let mut pdf = document();
                 for number in 1..=u32::try_from(source.page_count()).unwrap() {
-                    if let Ok(template) = pdf.import_page(&source, number) {
-                        let _ = pdf.use_template(&template, 0.0, 0.0, 0.0, 0.0);
+                    if let Ok(template) = pdf.import_page_with(&source, number, WITH_LINKS) {
+                        let _ = pdf.use_template(&template, 0.0, 0.0, None, None);
                     }
                 }
                 let _ = pdf.finish();
@@ -151,7 +164,7 @@ fn import(file: &[u8]) -> tfpdf::Result<Vec<u8>> {
     let source = SourcePdf::from_bytes(file)?;
     let mut pdf = document();
     let template = pdf.import_page(&source, 1)?;
-    pdf.use_template(&template, 0.0, 0.0, 0.0, 0.0)?;
+    pdf.use_template(&template, 0.0, 0.0, None, None)?;
     pdf.finish()
 }
 
@@ -207,4 +220,42 @@ fn hostile_cross_reference_streams() {
             assert!(SourcePdf::from_bytes(file.as_bytes()).is_err(), "{entries}");
         }
     });
+}
+
+#[test]
+fn hostile_links() {
+    let import = |annotations: &str, objects: &[&str]| {
+        let page = format!("/MediaBox[0 0 100 100]/Annots {annotations}");
+        let source = SourcePdf::from_bytes(&hostile(&page, objects)).unwrap();
+        let mut pdf = document();
+        let template = pdf.import_page_with(&source, 1, WITH_LINKS).unwrap();
+        pdf.use_template(&template, 0.0, 0.0, None, None).unwrap();
+        let file = lopdf::Document::load_mem(&pdf.finish().unwrap()).unwrap();
+        let page = file.page_iter().next().unwrap();
+        let links = file.get_dictionary(page).unwrap().get(b"Annots");
+        links.map_or(0, |links| links.as_array().unwrap().len())
+    };
+    let link = |entries: &str| {
+        let action = "/A<</S/URI/URI(https://example.org)>>";
+        format!("[<</Subtype/Link{action}{entries}>>]")
+    };
+    let rectangle = "/Rect[10 10 20 20]";
+    assert_eq!(import(&link(rectangle), &[]), 1);
+    for entries in [
+        "",
+        "/Rect 7",
+        "/Rect[10 10 20]",
+        "/Rect[10 10 (a) 20]",
+        "/Rect[10 10 10 20]",
+        "/Rect 9 0 R",
+        "/Rect[10 10 20 20]/QuadPoints[1 2 3]",
+        "/Rect[10 10 20 20]/QuadPoints(text)",
+        "/Rect[10 10 20 20]/Border 4 0 R",
+    ] {
+        // Object 4 refers to itself.
+        assert_eq!(import(&link(entries), &["[4 0 R]"]), 0, "{entries}");
+    }
+    for annotations in ["7", "[7 null 9 0 R]", "4 0 R", "9 0 R"] {
+        assert_eq!(import(annotations, &["[4 0 R]"]), 0, "{annotations}");
+    }
 }

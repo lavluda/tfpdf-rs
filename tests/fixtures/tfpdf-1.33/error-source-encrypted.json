@@ -1,0 +1,13 @@
+{
+    "name": "error-source-encrypted",
+    "calls": [
+        [
+            "setSourceFile",
+            "protected/protection-print.pdf"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "This PDF document is encrypted and cannot be processed with FPDI."
+    }
+}

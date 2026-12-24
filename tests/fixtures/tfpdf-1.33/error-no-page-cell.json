@@ -1,0 +1,21 @@
+{
+    "name": "error-no-page-cell",
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "Cell",
+            10,
+            10,
+            "x"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: No page has been added yet"
+    }
+}

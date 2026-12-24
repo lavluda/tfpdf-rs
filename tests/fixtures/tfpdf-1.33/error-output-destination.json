@@ -1,0 +1,16 @@
+{
+    "name": "error-output-destination",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Output",
+            "X"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Incorrect output destination: X"
+    }
+}

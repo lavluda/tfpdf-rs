@@ -1,0 +1,178 @@
+{
+    "creation_date": {
+        "UTC": "D:YYYYMMDDHHMMSS+00'00'",
+        "Asia/Dhaka": "D:YYYYMMDDHHMMSS+06'00'",
+        "America/New_York": "D:YYYYMMDDHHMMSS-05'00'"
+    },
+    "default_page_filter": "/FlateDecode",
+    "output": [
+        {
+            "arguments": [],
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "inline; filename=\"doc.pdf\"",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "S"
+            ],
+            "returns": "pdf",
+            "sends_pdf": false,
+            "writes_file": false,
+            "headers": {
+                "Content-type": "text/html; charset=UTF-8"
+            }
+        },
+        {
+            "arguments": [
+                "s"
+            ],
+            "returns": "pdf",
+            "sends_pdf": false,
+            "writes_file": false,
+            "headers": {
+                "Content-type": "text/html; charset=UTF-8"
+            }
+        },
+        {
+            "arguments": [
+                "I",
+                "report.pdf"
+            ],
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "inline; filename=\"report.pdf\"",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "D",
+                "report.pdf"
+            ],
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "attachment; filename=\"report.pdf\"",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "D",
+                {
+                    "bytes_hex": "636166e92e706466"
+                }
+            ],
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "attachment; filename*=UTF-8''caf%C3%A9.pdf",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "D",
+                "\u017c\u00f3\u0142\u0107 (1).pdf",
+                true
+            ],
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "attachment; filename*=UTF-8''%C5%BC%C3%B3%C5%82%C4%87%20%281%29.pdf",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "F",
+                "out.pdf"
+            ],
+            "returns": "empty string",
+            "sends_pdf": false,
+            "writes_file": true,
+            "headers": {
+                "Content-type": "text/html; charset=UTF-8"
+            }
+        },
+        {
+            "arguments": [
+                "out.pdf",
+                "F"
+            ],
+            "returns": "empty string",
+            "sends_pdf": false,
+            "writes_file": true,
+            "headers": {
+                "Content-type": "text/html; charset=UTF-8"
+            }
+        },
+        {
+            "arguments": [
+                "F",
+                "missing/out.pdf"
+            ],
+            "error": "tFPDF error: Unable to create output file: missing/out.pdf"
+        },
+        {
+            "arguments": [
+                "X"
+            ],
+            "error": "tFPDF error: Incorrect output destination: X"
+        },
+        {
+            "arguments": [
+                "I"
+            ],
+            "already_sent": " \n",
+            "returns": "empty string",
+            "sends_pdf": true,
+            "writes_file": false,
+            "headers": {
+                "Content-Type": "application/pdf",
+                "Content-Disposition": "inline; filename=\"doc.pdf\"",
+                "Cache-Control": "private, max-age=0, must-revalidate",
+                "Pragma": "public"
+            }
+        },
+        {
+            "arguments": [
+                "I"
+            ],
+            "already_sent": "text",
+            "error": "tFPDF error: Some data has already been output, can't send PDF file"
+        },
+        {
+            "arguments": [
+                "S"
+            ],
+            "already_sent": "text",
+            "returns": "pdf",
+            "sends_pdf": false,
+            "writes_file": false,
+            "headers": {
+                "Content-type": "text/html; charset=UTF-8"
+            }
+        }
+    ]
+}

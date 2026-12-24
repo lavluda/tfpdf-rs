@@ -1,0 +1,15 @@
+{
+    "name": "error-font-family",
+    "calls": [
+        [
+            "SetFont",
+            "Unknown",
+            "BU",
+            12
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Undefined font: unknown B"
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "error-source-damaged",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-damaged.pdf"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "Unable to find pointer to xref table"
+    }
+}

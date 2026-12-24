@@ -1,0 +1,13 @@
+{
+    "name": "error-zoom",
+    "calls": [
+        [
+            "SetDisplayMode",
+            "huge"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Incorrect zoom display mode: huge"
+    }
+}

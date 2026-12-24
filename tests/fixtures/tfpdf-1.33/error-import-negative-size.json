@@ -1,0 +1,24 @@
+{
+    "name": "error-import-negative-size",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "getImportedPageSize",
+            {
+                "result_of": 1
+            },
+            -5
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "Width or height parameter needs to be larger than zero."
+    }
+}

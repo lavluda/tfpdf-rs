@@ -1,0 +1,17 @@
+{
+    "name": "error-no-font-write",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Write",
+            10,
+            ""
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: No font has been set"
+    }
+}

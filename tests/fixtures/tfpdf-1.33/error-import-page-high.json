@@ -1,0 +1,17 @@
+{
+    "name": "error-import-page-high",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            15
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Page number \"15\" out of available page range (1 - 14)"
+    }
+}

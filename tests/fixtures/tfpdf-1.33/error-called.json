@@ -1,0 +1,13 @@
+{
+    "name": "error-called",
+    "calls": [
+        [
+            "Error",
+            "my text"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: my text"
+    }
+}

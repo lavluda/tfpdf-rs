@@ -1,0 +1,14 @@
+{
+    "name": "error-source-object-streams",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/template-1.5-object-streams.pdf"
+        ]
+    ],
+    "note": "The free parser cannot read this file. A port should.",
+    "expected": {
+        "fails_at_call": 0,
+        "error": "This PDF document probably uses a compression technique which is not supported by the free parser shipped with FPDI. (See https://www.setasign.com/fpdi-pdf-parser for more details)"
+    }
+}

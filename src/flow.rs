@@ -1,6 +1,6 @@
 use crate::number::fixed;
 use crate::text::FontKind;
-use crate::{Align, Border, Cell, Document, Error, Next, Result, Sides};
+use crate::{Align, Border, Cell, Document, Link, Next, Result, Rules, Sides};
 
 /// Where a line ends.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -29,11 +29,12 @@ struct Line {
 struct Ruler<'a> {
     font: &'a FontKind,
     font_height: f64,
+    rules: Rules,
 }
 
 impl Ruler<'_> {
     fn width(&self, character: char) -> f64 {
-        self.font.width(character) * self.font_height / 1000.0
+        self.font.width(character, self.rules) * self.font_height / 1000.0
     }
 }
 
@@ -166,7 +167,7 @@ impl Document {
         &mut self,
         height: f64,
         text: impl AsRef<[u8]>,
-        link: Option<&str>,
+        link: Option<Link<'_>>,
     ) -> Result<()> {
         let characters = self.flow_characters(text.as_ref())?;
         if characters == [' '] && self.font()?.is_unicode() {
@@ -214,9 +215,7 @@ impl Document {
     }
 
     fn flow_characters(&self, text: &[u8]) -> Result<Vec<char>> {
-        if self.pages.is_empty() {
-            return Err(Error::NoPage);
-        }
+        self.need_page()?;
         let mut characters = self.font()?.characters(text)?;
         characters.retain(|character| *character != '\r');
         Ok(characters)
@@ -226,6 +225,7 @@ impl Document {
         Ok(Ruler {
             font: self.font()?,
             font_height: self.font_height(),
+            rules: self.rules,
         })
     }
 

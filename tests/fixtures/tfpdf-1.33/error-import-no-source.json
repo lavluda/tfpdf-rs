@@ -1,0 +1,13 @@
+{
+    "name": "error-import-no-source",
+    "calls": [
+        [
+            "importPage",
+            1
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "No reader initiated. Call setSourceFile() first."
+    }
+}

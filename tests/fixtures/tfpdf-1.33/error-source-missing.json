@@ -1,0 +1,13 @@
+{
+    "name": "error-source-missing",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/missing.pdf"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "No stream given."
+    }
+}

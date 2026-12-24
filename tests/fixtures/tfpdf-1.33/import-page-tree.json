@@ -1,0 +1,194 @@
+{
+    "name": "import-page-tree",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-page-tree.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            2
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            3
+        ],
+        [
+            "UseImportedPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 3,
+                "page": 0
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 1
+                },
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 3
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 5
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    380.0,
+                    280.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL0 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    280.0,
+                    380.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL1 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    300.0,
+                    400.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL2 Do Q\n"
+            }
+        ],
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    10,
+                    10,
+                    290,
+                    390
+                ],
+                "matrix": [
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -10,
+                    290
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Tree) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL1": {
+                "bbox": [
+                    10,
+                    10,
+                    290,
+                    390
+                ],
+                "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    -10,
+                    -10
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": [],
+                "content": "0 0 50 50 re f",
+                "filter": "/FlateDecode"
+            },
+            "TPL2": {
+                "bbox": [
+                    0,
+                    0,
+                    300,
+                    400
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Tree) Tj ET",
+                "filter": "/FlateDecode"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

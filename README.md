@@ -8,7 +8,7 @@ input always gives the same page.
 
 ```toml
 [dependencies]
-tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.1.0" }
+tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.2.0" }
 ```
 
 ```rust,no_run
@@ -40,7 +40,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     pdf.add_page(None, None)?;
     let template = pdf.import_page(&design, 1)?;
-    pdf.use_template(&template, 0.0, 0.0, 0.0, 0.0)?;
+    pdf.use_template(&template, 0.0, 0.0, None, None)?;
 
     pdf.set_text_color(Color::rgb(90, 0, 0));
     pdf.cell(0.0, 10.0, "Zażółć gęślą jaźń", Cell { next: Next::Line, ..Cell::default() })?;
@@ -52,7 +52,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`on_footer` takes a function that draws at the end of each page. `on_page_break` takes a function
+`on_header` and `on_footer` take a function that draws at the start or the end of each page. `on_page_break` takes a function
 that runs when a cell does not fit: it moves the position or adds a page, and says if the usual new
 page follows.
 
@@ -60,39 +60,52 @@ page follows.
 
 ## Supported
 
-- Pages of any size in millimetres or points, margins, automatic page breaks
-- `Text`, `Cell`, `MultiCell` with justified lines, `Write`, `Ln`, lines, rectangles, colors
+- Pages of any size and rotation, in millimetres, centimetres, inches or points, with margins,
+  headers, footers and automatic page breaks
+- Text, cells, text blocks with justified lines, underline, lines, rectangles, colors
+- The number of pages in the text, before it is known
 - Unicode text with embedded parts of TrueType fonts, and the 14 standard fonts
-- PNG with transparency (at most 8 bits, not interlaced) and JPEG
-- Pages of other PDF files as templates, also from files with cross-reference streams
-- Web links, document information, RC4 protection with 40 bits
+- PNG with transparency (at most 8 bits, not interlaced), JPEG, and the first frame of a GIF
+- Pages of other PDF files as templates, with a choice of the box and with their web links, also
+  from files with cross-reference streams
+- Templates that the program draws once and repeats
+- Web links and links inside the document
+- Document information, the view at the start, RC4 protection with 40 bits
 
-The names follow Rust. `write_text` is `Write`, and `finish` is `Output`. `set_y` moves x to the
-left margin, and `set_y_only` does not.
+`set_y` moves x to the left margin, and `set_y_only` does not.
 
 RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a secret.
 
 ## Not supported
 
-- Headers, internal links, an alias for the number of pages, GIF images, Type1 font files
+- Type1 fonts and other font definition files
+- HTTP headers and file names: `finish` returns the bytes, and the program sends or stores them
 - Fonts with PostScript outlines, font collections, and fonts whose licence bits forbid embedding
 - Encrypted PDF files as a source
 - Characters above U+FFFF, such as emoji: they take a place in the text but show no glyph
 - Right-to-left text, ligatures and other text shaping
-- Form fields, comments and links of a source page
+- Form fields, comments and links to pages of a source page
 
 ## Compatible with tFPDF
 
-The pages are the same, byte for byte, as those of the PHP library tFPDF with FPDI. A program that
-moves from PHP to Rust keeps its reports unchanged.
+A program that moves from the PHP library tFPDF to Rust keeps its reports: the page content is the
+same, byte for byte. `Rules` chooses the version:
 
-`tests/fixtures/cases` holds 141 recorded cases, with random ones, and `SPEC.md` describes the
-behaviour. All 141 give the same page content byte for byte, the same positions after each call, and
-the same page sizes, fonts, images, templates, links and document information. Object numbers, the
-glyph order inside a font and the compression differ.
+- `Rules::Tfpdf133`, the default, follows tFPDF 1.33 with FPDI 2.6.
+- `Rules::Tfpdf124` follows tFPDF 1.24 with FPDI 1.
 
-Faults of the PHP library that change the page content are kept: for example, the text `0` alone
-measures 0 in a standard font.
+`write_text` is `Write`, and `finish` is `Output`. The other names are the PHP names in the form of
+Rust.
+
+`tests/fixtures` holds 365 recorded cases, 141 of the old version and 224 of the new one, and
+`SPEC.md` describes the behaviour. A case compares the page content, the positions after each call,
+the page sizes, fonts, images, templates, links and document information. Object numbers, the glyph
+order inside a font and the compression differ. All 141 old cases are the same, and 208 of the new
+ones.
+
+The other 16 differ on purpose. `KNOWN_DIFFERENCES` in `tests/cases/main.rs` names each with its
+reason. Most are faults that this library does not copy, such as a font that gets lost when a
+template selects it, or input that it refuses, such as a link without a target.
 
 This is an independent implementation of the recorded behaviour, not a translation. It is not an
 official tFPDF, FPDF or FPDI project.
@@ -100,5 +113,6 @@ The rules for cells and line breaks come from [FPDF](http://www.fpdf.org) by Oli
 
 ## Licence
 
-MIT. The font `tests/fixtures/files/DejaVuSans.ttf` is only for the tests and has its own free
-licence, see `tests/fixtures/files/DejaVuSans.LICENSE.txt`.
+MIT. The fonts `DejaVuSans.ttf`, `DejaVuSansMono-Oblique.ttf` and `DejaVuSansMono-BoldOblique.ttf` in
+`tests/fixtures/files` are only for the tests and have their own free licence, see
+`tests/fixtures/files/DejaVuSans.LICENSE.txt`.

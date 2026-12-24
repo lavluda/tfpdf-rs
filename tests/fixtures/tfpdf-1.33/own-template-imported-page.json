@@ -1,0 +1,172 @@
+{
+    "name": "own-template-imported-page",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "beginTemplate",
+            100,
+            100
+        ],
+        [
+            "useTemplate",
+            {
+                "result_of": 2
+            },
+            5,
+            5,
+            50
+        ],
+        [
+            "endTemplate"
+        ],
+        [
+            "useTemplate",
+            1
+        ],
+        [
+            "useTemplate",
+            1,
+            100,
+            100,
+            50
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 14,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 2
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 1,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 50,
+                    "height": 75.0,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 1,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 100,
+                    "height": 100,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 50,
+                    "height": 50,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 558.4254 cm /TPL1 Do Q\nq 0 J 1 w 0 j 0 G 0 g 0.5000 0 0 0.5000 283.4646 416.6931 cm /TPL1 Do Q\n"
+            }
+        ],
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    20,
+                    30,
+                    380,
+                    570
+                ],
+                "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    -20,
+                    -30
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL1": {
+                "bbox": [
+                    0,
+                    0,
+                    283.46,
+                    283.46
+                ],
+                "matrix": null,
+                "group": null,
+                "resources": "shared",
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 0.3937 0 0 0.3937 14.1732 56.6929 cm /TPL0 Do Q\n"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

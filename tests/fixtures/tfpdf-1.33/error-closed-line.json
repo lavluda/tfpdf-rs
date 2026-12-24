@@ -1,0 +1,23 @@
+{
+    "name": "error-closed-line",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Output",
+            "S"
+        ],
+        [
+            "Line",
+            1,
+            1,
+            2,
+            2
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "tFPDF error: The document is closed"
+    }
+}

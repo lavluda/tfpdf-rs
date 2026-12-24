@@ -1,0 +1,25 @@
+{
+    "name": "error-template-zero-size",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "beginTemplate",
+            10,
+            10
+        ],
+        [
+            "endTemplate"
+        ],
+        [
+            "getTemplateSize",
+            0,
+            0
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 3,
+        "error": "Width or height parameter needs to be larger than zero."
+    }
+}

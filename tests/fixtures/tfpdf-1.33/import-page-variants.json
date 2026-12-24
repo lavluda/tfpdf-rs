@@ -1,0 +1,610 @@
+{
+    "name": "import-page-variants",
+    "note": "Rotation above 360, reversed and negative boxes, a crop box larger than the page, no content, an empty list of contents, and a user unit that is ignored.",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            7
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 1
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            8
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 4
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            9
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 7
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            10
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 10
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            11
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 13
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            12
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 16
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            13
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 19
+            }
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            14
+        ],
+        [
+            "getTemplateSize",
+            {
+                "result_of": 22
+            }
+        ],
+        [
+            "UseImportedPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 14,
+                "page": 0
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 1
+                },
+                "page": 0
+            },
+            {
+                "returns": {
+                    "width": 211.66666666666666,
+                    "height": 141.1111111111111,
+                    "orientation": "L"
+                },
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 4
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 141.1111111111111,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 7
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": {
+                    "width": 141.1111111111111,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 10
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "returns": {
+                    "width": 352.7777777777777,
+                    "height": 352.7777777777777,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 13
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "returns": {
+                    "width": 141.1111111111111,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 5
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 16
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 5
+            },
+            {
+                "returns": {
+                    "width": 141.1111111111111,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 5
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 6
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 19
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 6
+            },
+            {
+                "returns": {
+                    "width": 141.1111111111111,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 6
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 7
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 22
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 7
+            },
+            {
+                "returns": {
+                    "width": 35.27777777777777,
+                    "height": 211.66666666666666,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 7
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 8
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 8,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    600.0,
+                    400.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL0 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL1 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL2 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    1000.0,
+                    1000.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL3 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL4 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL5 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL6 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    100.0,
+                    600.0
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL7 Do Q\n"
+            }
+        ],
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": [
+                    0,
+                    -1,
+                    1,
+                    0,
+                    0,
+                    400
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL1": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL2": {
+                "bbox": [
+                    -50,
+                    -20,
+                    350,
+                    580
+                ],
+                "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    50,
+                    20
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL3": {
+                "bbox": [
+                    -100,
+                    -100,
+                    900,
+                    900
+                ],
+                "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    100,
+                    100
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL4": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": ""
+            },
+            "TPL5": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": ""
+            },
+            "TPL6": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL7": {
+                "bbox": [
+                    0,
+                    0,
+                    100,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Boxes) Tj ET",
+                "filter": "/FlateDecode"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

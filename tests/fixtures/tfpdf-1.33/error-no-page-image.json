@@ -1,0 +1,15 @@
+{
+    "name": "error-no-page-image",
+    "calls": [
+        [
+            "Image",
+            "files/rgb.png",
+            1,
+            1
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: No page has been added yet"
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "name": "error-image-empty-name",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            ""
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Image file name is empty"
+    }
+}

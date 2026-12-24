@@ -2,82 +2,113 @@ use crate::copy::Copies;
 use crate::deflate::compress;
 use crate::document::Page;
 use crate::embed::add_font;
-use crate::image::{ColorSpace, Encoding, ImageData};
-use crate::number::{dec2, fixed};
-use crate::picture::ImportedPage;
-use crate::source::{Rotation, Version};
-use crate::{Document, Error, Result};
+use crate::number::dec2;
+use crate::source::Version;
+use crate::template::StoredTemplate;
+use crate::xobject::{add_image, add_template};
+use crate::{Document, Error, InfoText, Result, Rules};
 use lopdf::{Dictionary, Object, ObjectId, Stream, dictionary};
 
-/// Document information in bytes, ready for the file. An empty value is left out.
+/// Document information in bytes, in the order of the calls.
 #[derive(Default)]
-pub(crate) struct Metadata {
-    title: Vec<u8>,
-    author: Vec<u8>,
-    subject: Vec<u8>,
-    keywords: Vec<u8>,
-    creator: Vec<u8>,
+pub(crate) struct Metadata(Vec<(&'static str, Vec<u8>)>);
+
+/// The file that is being put together.
+pub(crate) struct Output {
+    pub(crate) pdf: lopdf::Document,
+    pub(crate) rules: Rules,
+    compression: bool,
 }
 
-/// UTF-16 with a byte order mark, or the bytes as they are.
-fn metadata_value(text: &str, utf8: bool) -> Vec<u8> {
-    if utf8 && !text.is_empty() {
-        let units = text.encode_utf16().flat_map(u16::to_be_bytes);
-        [0xFE, 0xFF].into_iter().chain(units).collect()
-    } else {
-        text.as_bytes().to_vec()
+impl Output {
+    /// Adds a stream that follows the compression setting.
+    pub(crate) fn add_stream(&mut self, entries: Dictionary, content: &[u8]) -> Result<ObjectId> {
+        let stream = if self.compression {
+            compressed(entries, content)?
+        } else {
+            Stream::new(entries, content.to_vec())
+        };
+        Ok(self.pdf.add_object(stream))
     }
 }
 
 impl Document {
-    /// With `utf8` a viewer shows the text right. Without it the bytes go to the file unchanged,
-    /// which is right only for ASCII. This holds for all metadata.
-    pub fn set_title(&mut self, text: &str, utf8: bool) {
-        self.metadata.title = metadata_value(text, utf8);
+    /// Shown by a viewer as the title of the document.
+    pub fn set_title<'a>(&mut self, text: impl Into<InfoText<'a>>) {
+        self.set_information("Title", text.into());
     }
 
-    pub fn set_author(&mut self, text: &str, utf8: bool) {
-        self.metadata.author = metadata_value(text, utf8);
+    pub fn set_author<'a>(&mut self, text: impl Into<InfoText<'a>>) {
+        self.set_information("Author", text.into());
     }
 
-    pub fn set_subject(&mut self, text: &str, utf8: bool) {
-        self.metadata.subject = metadata_value(text, utf8);
+    pub fn set_subject<'a>(&mut self, text: impl Into<InfoText<'a>>) {
+        self.set_information("Subject", text.into());
     }
 
-    pub fn set_keywords(&mut self, text: &str, utf8: bool) {
-        self.metadata.keywords = metadata_value(text, utf8);
+    pub fn set_keywords<'a>(&mut self, text: impl Into<InfoText<'a>>) {
+        self.set_information("Keywords", text.into());
     }
 
-    pub fn set_creator(&mut self, text: &str, utf8: bool) {
-        self.metadata.creator = metadata_value(text, utf8);
+    pub fn set_creator<'a>(&mut self, text: impl Into<InfoText<'a>>) {
+        self.set_information("Creator", text.into());
+    }
+
+    fn set_information(&mut self, key: &'static str, text: InfoText<'_>) {
+        let values = &mut self.metadata.0;
+        let known = values.iter().position(|(known, _)| *known == key);
+        match (known, self.rules.information(text)) {
+            (Some(index), Some(value)) => {
+                if let Some(slot) = values.get_mut(index) {
+                    slot.1 = value;
+                }
+            }
+            (Some(index), None) => drop(values.remove(index)),
+            (None, Some(value)) => values.push((key, value)),
+            (None, None) => {}
+        }
     }
 
     /// Runs the last footer and returns the file. A document without a page gets one.
     pub fn finish(mut self) -> Result<Vec<u8>> {
+        if self.in_template() {
+            return Err(Error::TemplatePair);
+        }
         if self.pages.is_empty() {
             self.add_page(None, None)?;
         }
         self.end_word_spacing()?;
         self.run_footer()?;
+        self.replace_page_count_alias();
 
         let (major, minor) = self.version();
-        let mut pdf = lopdf::Document::with_version(format!("{major}.{minor}"));
-        let resources = self.add_resources(&mut pdf)?;
-        let transparent = self.images.iter().any(|image| image.data().alpha.is_some());
-        let tree = pdf.new_object_id();
-        let mut kids = Vec::with_capacity(self.pages.len());
-        for page in &self.pages {
-            let page = add_page(&mut pdf, page, tree, transparent)?;
-            kids.push(Object::Reference(page));
+        let mut output = Output {
+            pdf: lopdf::Document::with_version(format!("{major}.{minor}")),
+            rules: self.rules,
+            compression: self.compression,
+        };
+        let resources = self.add_resources(&mut output)?;
+        let tree = output.pdf.new_object_id();
+        let ids: Vec<ObjectId> = self
+            .pages
+            .iter()
+            .map(|_| output.pdf.new_object_id())
+            .collect();
+        for (page, id) in self.pages.iter().zip(&ids) {
+            let entries = self.page_entries(&mut output, page, tree, &ids)?;
+            output.pdf.set_object(*id, entries);
         }
-        let count = integer(kids.len())?;
-        pdf.set_object(
+        let count = integer(ids.len())?;
+        let kids: Vec<Object> = ids.iter().copied().map(Object::from).collect();
+        output.pdf.set_object(
             tree,
             dictionary! {
                 "Type" => "Pages", "Kids" => kids, "Count" => count, "Resources" => resources,
             },
         );
-        let catalog = pdf.add_object(dictionary! { "Type" => "Catalog", "Pages" => tree });
+        let catalog = self.catalog(tree, &ids)?;
+        let mut pdf = output.pdf;
+        let catalog = pdf.add_object(catalog);
         let information = pdf.add_object(self.information());
         pdf.trailer.set("Root", catalog);
         pdf.trailer.set("Info", information);
@@ -87,52 +118,125 @@ impl Document {
         Ok(file)
     }
 
+    fn catalog(&self, tree: ObjectId, pages: &[ObjectId]) -> Result<Dictionary> {
+        let mut catalog = dictionary! { "Type" => "Catalog", "Pages" => tree };
+        let (zoom, layout) = self.view;
+        let first = pages.first().copied().ok_or(Error::NoPage)?;
+        if let Some(action) = zoom.action(first)? {
+            catalog.set("OpenAction", action);
+        }
+        if let Some(layout) = layout.name() {
+            catalog.set("PageLayout", layout);
+        }
+        Ok(catalog)
+    }
+
+    fn replace_page_count_alias(&mut self) {
+        let Some(alias) = &self.page_count_alias else {
+            return;
+        };
+        let count = self.pages.len().to_string();
+        let utf16 = |text: &str| -> Vec<u8> {
+            let units = text.encode_utf16();
+            units.flat_map(u16::to_be_bytes).collect()
+        };
+        for page in &mut self.pages {
+            // The longer form first, because it can hold the bytes of the shorter one.
+            replace(&mut page.content, &utf16(alias), &utf16(&count));
+            replace(&mut page.content, alias.as_bytes(), count.as_bytes());
+        }
+        for font in &mut self.fonts {
+            font.kind.use_digits();
+        }
+    }
+
+    fn is_transparent(&self) -> bool {
+        self.images.iter().any(|image| image.data().alpha.is_some())
+    }
+
     fn version(&self) -> Version {
-        let transparent = self.images.iter().any(|image| image.data().alpha.is_some());
-        let own = if transparent || !self.templates.is_empty() {
+        let mut version = if self.is_transparent() {
             (1, 4)
         } else {
             (1, 3)
         };
-        let sources = self.templates.iter().map(|page| page.source.version());
-        sources.fold(own, Version::max)
+        for template in &self.templates {
+            let (group, source) = match template {
+                StoredTemplate::Imported(page) => (page.options.group, page.source.version()),
+                StoredTemplate::Drawn(drawing) => (drawing.group, version),
+                StoredTemplate::Open => continue,
+            };
+            version = version.max(source);
+            if group {
+                version = version.max((1, 4));
+            }
+        }
+        version
     }
 
-    fn add_resources(&mut self, pdf: &mut lopdf::Document) -> Result<ObjectId> {
+    fn add_resources(&self, output: &mut Output) -> Result<ObjectId> {
+        let resources = output.pdf.new_object_id();
         let mut fonts = Dictionary::new();
         for (index, font) in self.fonts.iter().enumerate() {
-            fonts.set(format!("F{}", index + 1), add_font(pdf, &font.kind)?);
+            let font = add_font(&mut output.pdf, &font.kind)?;
+            fonts.set(format!("F{}", index + 1), font);
         }
         let mut objects = Dictionary::new();
         for (index, image) in self.images.iter().enumerate() {
-            objects.set(format!("I{}", index + 1), add_image(pdf, image.data())?);
+            let image = add_image(output, image.data())?;
+            objects.set(format!("I{}", index + 1), image);
         }
         let mut copies = Copies::default();
-        for (index, imported) in self.templates.iter().enumerate() {
-            let template = add_template(pdf, imported, &mut copies)?;
-            objects.set(format!("TPL{}", index + 1), template);
+        for (index, template) in self.templates.iter().enumerate() {
+            let template = add_template(output, template, &mut copies, resources)?;
+            objects.set(self.rules.template_name(index), template);
         }
-        Ok(pdf.add_object(dictionary! { "Font" => fonts, "XObject" => objects }))
+        output.pdf.set_object(
+            resources,
+            dictionary! { "Font" => fonts, "XObject" => objects },
+        );
+        Ok(resources)
     }
 
     fn information(&self) -> Dictionary {
-        let mut information = dictionary! {
-            "Producer" => Object::string_literal("1.7"),
-            "CreationDate" => Object::string_literal(self.created.pdf()),
-        };
-        let metadata = &self.metadata;
-        for (key, value) in [
-            ("Title", &metadata.title),
-            ("Author", &metadata.author),
-            ("Subject", &metadata.subject),
-            ("Keywords", &metadata.keywords),
-            ("Creator", &metadata.creator),
-        ] {
-            if !value.is_empty() {
-                information.set(key, Object::string_literal(value.clone()));
-            }
+        let producer = Object::string_literal(self.rules.producer());
+        let mut information = dictionary! { "Producer" => producer };
+        for (key, value) in &self.metadata.0 {
+            information.set(*key, Object::string_literal(value.clone()));
         }
+        let created = Object::string_literal(self.created.pdf());
+        information.set("CreationDate", created);
         information
+    }
+
+    fn page_entries(
+        &self,
+        output: &mut Output,
+        page: &Page,
+        tree: ObjectId,
+        ids: &[ObjectId],
+    ) -> Result<Dictionary> {
+        let content = output.add_stream(Dictionary::new(), &page.content)?;
+        let (width, height) = page.size;
+        let mut entries = dictionary! {
+            "Type" => "Page",
+            "Parent" => tree,
+            "MediaBox" => numbers([0.0, 0.0, width, height].map(dec2))?,
+            "Contents" => content,
+        };
+        if page.rotation != 0 {
+            entries.set("Rotate", i64::from(page.rotation));
+        }
+        if self.is_transparent() {
+            let group = dictionary! {
+                "Type" => "Group", "S" => "Transparency", "CS" => "DeviceRGB",
+            };
+            entries.set("Group", group);
+        }
+        if !page.areas.is_empty() {
+            entries.set("Annots", self.annotations(page, ids)?);
+        }
+        Ok(entries)
     }
 
     fn protect(&self, pdf: &mut lopdf::Document) {
@@ -159,7 +263,7 @@ pub(crate) fn compressed(mut dictionary: Dictionary, content: &[u8]) -> Result<S
 }
 
 /// lopdf keeps 32 bits, enough for the sizes that a page can have.
-fn numbers(texts: impl IntoIterator<Item = String>) -> Result<Object> {
+pub(crate) fn numbers(texts: impl IntoIterator<Item = String>) -> Result<Object> {
     let reals = texts
         .into_iter()
         .map(|text| text.parse().map(Object::Real))
@@ -167,125 +271,18 @@ fn numbers(texts: impl IntoIterator<Item = String>) -> Result<Object> {
     reals.map(Object::Array).map_err(|_| Error::InvalidNumber)
 }
 
-fn add_page(
-    pdf: &mut lopdf::Document,
-    page: &Page,
-    tree: ObjectId,
-    transparent: bool,
-) -> Result<ObjectId> {
-    let content = pdf.add_object(compressed(Dictionary::new(), &page.content)?);
-    let (width, height) = page.size;
-    let mut entries = dictionary! {
-        "Type" => "Page",
-        "Parent" => tree,
-        "MediaBox" => numbers([0.0, 0.0, width, height].map(dec2))?,
-        "Contents" => content,
-    };
-    if transparent {
-        let group = dictionary! {
-            "Type" => "Group", "S" => "Transparency", "CS" => "DeviceRGB",
-        };
-        entries.set("Group", group);
-    }
-    if !page.links.is_empty() {
-        let mut links = Vec::with_capacity(page.links.len());
-        for link in &page.links {
-            let action = dictionary! {
-                "S" => "URI", "URI" => Object::string_literal(link.address.as_bytes()),
-            };
-            links.push(Object::Dictionary(dictionary! {
-                "Type" => "Annot",
-                "Subtype" => "Link",
-                "Rect" => numbers(link.rectangle.map(dec2))?,
-                "Border" => vec![0.into(), 0.into(), 0.into()],
-                "A" => action,
-            }));
-        }
-        entries.set("Annots", links);
-    }
-    Ok(pdf.add_object(entries))
-}
-
-fn add_image(pdf: &mut lopdf::Document, image: &ImageData) -> Result<ObjectId> {
-    let color: Object = match &image.color {
-        ColorSpace::Gray => "DeviceGray".into(),
-        ColorSpace::Rgb => "DeviceRGB".into(),
-        ColorSpace::Cmyk => "DeviceCMYK".into(),
-        ColorSpace::Indexed(palette) => {
-            let last = integer(palette.len() / 3)? - 1;
-            let palette = pdf.add_object(compressed(Dictionary::new(), palette)?);
-            vec![
-                "Indexed".into(),
-                "DeviceRGB".into(),
-                last.into(),
-                palette.into(),
-            ]
-            .into()
-        }
-    };
-    let mut entries = image_entries(image, color, image.color.channels());
-    if image.color == ColorSpace::Cmyk {
-        // Programs that write such files store the inverse values.
-        let inverted = [1, 0, 1, 0, 1, 0, 1, 0].map(Object::from);
-        entries.set("Decode", inverted.to_vec());
-    }
-    if let Some(key) = &image.color_key {
-        let range = key.iter().flat_map(|value| [*value, *value]);
-        let range: Vec<Object> = range.map(|value| i64::from(value).into()).collect();
-        entries.set("Mask", range);
-    }
-    if let Some(alpha) = &image.alpha {
-        let mask = image_entries(image, "DeviceGray".into(), 1);
-        entries.set("SMask", pdf.add_object(Stream::new(mask, alpha.clone())));
-    }
-    Ok(pdf.add_object(Stream::new(entries, image.data.clone())))
-}
-
-fn image_entries(image: &ImageData, color: Object, channels: u8) -> Dictionary {
-    let mut entries = dictionary! {
-        "Type" => "XObject",
-        "Subtype" => "Image",
-        "Width" => image.width,
-        "Height" => image.height,
-        "ColorSpace" => color,
-        "BitsPerComponent" => i64::from(image.bits),
-    };
-    match image.encoding {
-        Encoding::Jpeg => entries.set("Filter", "DCTDecode"),
-        Encoding::Png => {
-            entries.set("Filter", "FlateDecode");
-            let parameters = dictionary! {
-                "Predictor" => 15,
-                "Colors" => i64::from(channels),
-                "BitsPerComponent" => i64::from(image.bits),
-                "Columns" => image.width,
-            };
-            entries.set("DecodeParms", parameters);
+/// Replaces every occurrence, from the start on.
+fn replace(content: &mut Vec<u8>, old: &[u8], new: &[u8]) {
+    let mut result = Vec::with_capacity(content.len());
+    let mut rest = content.as_slice();
+    while let Some((byte, after)) = rest.split_first() {
+        if let Some(after) = rest.strip_prefix(old) {
+            result.extend_from_slice(new);
+            rest = after;
+        } else {
+            result.push(*byte);
+            rest = after;
         }
     }
-    entries
-}
-
-fn add_template(
-    pdf: &mut lopdf::Document,
-    imported: &ImportedPage,
-    copies: &mut Copies,
-) -> Result<ObjectId> {
-    let page = &imported.page;
-    let mut entries = dictionary! {
-        "Type" => "XObject",
-        "Subtype" => "Form",
-        "FormType" => 1,
-        "BBox" => numbers(page.bbox.map(dec2))?,
-        "Group" => dictionary! { "Type" => "Group", "S" => "Transparency" },
-        "Resources" => copies.copy(pdf, &imported.source, &page.resources),
-    };
-    let [left, bottom, ..] = page.bbox;
-    if page.rotation != Rotation::None || left != 0.0 || bottom != 0.0 {
-        entries.set(
-            "Matrix",
-            numbers(page.matrix().map(|value| fixed(value, 5)))?,
-        );
-    }
-    Ok(pdf.add_object(compressed(entries, &page.content)?))
+    *content = result;
 }

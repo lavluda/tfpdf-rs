@@ -1,0 +1,16 @@
+{
+    "name": "error-template-unknown",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "useTemplate",
+            3
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Template does not exist!"
+    }
+}

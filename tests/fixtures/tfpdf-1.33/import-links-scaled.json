@@ -1,0 +1,250 @@
+{
+    "name": "import-links-scaled",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "setSourceFile",
+            "files/source-links.pdf"
+        ],
+        [
+            "importPage",
+            1,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "useTemplate",
+            {
+                "result_of": 2
+            },
+            20,
+            30,
+            50,
+            100
+        ],
+        [
+            "useImportedPage",
+            {
+                "result_of": 2
+            },
+            100,
+            30,
+            50
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 5,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 2
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 50,
+                    "height": 100,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 50,
+                    "height": 75.0,
+                    "orientation": "P"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            77.95,
+                            530.08,
+                            113.39,
+                            515.91
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            92.13,
+                            615.12,
+                            127.56,
+                            591.5
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                92.13,
+                                615.12,
+                                127.56,
+                                615.12,
+                                92.13,
+                                591.5,
+                                127.56,
+                                591.5
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            60.24,
+                            497.01,
+                            74.41,
+                            478.11
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    },
+                    {
+                        "rect": [
+                            304.72,
+                            586.77,
+                            340.16,
+                            576.14
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            318.9,
+                            650.55,
+                            354.33,
+                            632.83
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                318.9,
+                                650.55,
+                                354.33,
+                                650.55,
+                                318.9,
+                                632.83,
+                                354.33,
+                                632.83
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            287.01,
+                            561.97,
+                            301.18,
+                            547.8
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 0.3543 0 0 0.4724 56.6929 473.3861 cm /TPL0 Do Q\nq 0 J 1 w 0 j 0 G 0 g 0.3543 0 0 0.3543 283.4646 544.2522 cm /TPL0 Do Q\n"
+            }
+        ],
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

@@ -1,5 +1,5 @@
 use crate::number::fixed;
-use crate::{Error, Result};
+use crate::{Error, Link, Result, Rules};
 use std::ops::BitOr;
 
 /// Direction of a page.
@@ -15,6 +15,8 @@ pub enum Orientation {
 pub enum Unit {
     #[default]
     Millimetre,
+    Centimetre,
+    Inch,
     Point,
 }
 
@@ -22,6 +24,8 @@ impl Unit {
     pub(crate) fn points(self) -> f64 {
         match self {
             Self::Millimetre => 72.0 / 25.4,
+            Self::Centimetre => 72.0 / 2.54,
+            Self::Inch => 72.0,
             Self::Point => 1.0,
         }
     }
@@ -200,8 +204,8 @@ pub struct Cell<'a> {
     pub next: Next,
     pub align: Align,
     pub fill: bool,
-    /// Address that opens on a click on the text.
-    pub link: Option<&'a str>,
+    /// What a click on the text opens.
+    pub link: Option<Link<'a>>,
 }
 
 /// Answer of the page break hook.
@@ -233,11 +237,36 @@ impl Permission {
     }
 }
 
-/// The creation date of the file, without a time zone.
+/// What a new document starts with.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Setup {
+    pub orientation: Orientation,
+    pub unit: Unit,
+    pub size: PageSize,
+    pub rules: Rules,
+}
+
+/// A value in the document information.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum InfoText<'a> {
+    Unicode(&'a str),
+    /// Bytes in ISO 8859-1. The rules of tFPDF 1.24 write them unchanged.
+    Latin1(&'a [u8]),
+}
+
+impl<'a> From<&'a str> for InfoText<'a> {
+    fn from(text: &'a str) -> Self {
+        Self::Unicode(text)
+    }
+}
+
+/// The creation date of the file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct CreationDate {
     year: u16,
     fields: [u8; 5],
+    /// Minutes east of UTC.
+    offset: Option<i16>,
 }
 
 impl CreationDate {
@@ -257,6 +286,18 @@ impl CreationDate {
         Ok(Self {
             year,
             fields: [month, day, hour, minute, second],
+            offset: None,
+        })
+    }
+
+    /// Adds the time zone, in minutes east of UTC.
+    pub fn with_offset(self, minutes: i16) -> Result<Self> {
+        if minutes.unsigned_abs() >= 24 * 60 {
+            return Err(Error::InvalidDate);
+        }
+        Ok(Self {
+            offset: Some(minutes),
+            ..self
         })
     }
 
@@ -266,6 +307,11 @@ impl CreationDate {
             .iter()
             .map(|part| format!("{part:02}"))
             .collect();
-        format!("D:{:04}{fields}", self.year)
+        let zone = self.offset.map_or_else(String::new, |minutes| {
+            let sign = if minutes < 0 { '-' } else { '+' };
+            let minutes = minutes.unsigned_abs();
+            format!("{sign}{:02}'{:02}'", minutes / 60, minutes % 60)
+        });
+        format!("D:{:04}{fields}{zone}", self.year)
     }
 }

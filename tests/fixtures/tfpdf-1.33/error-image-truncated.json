@@ -1,0 +1,19 @@
+{
+    "name": "error-image-truncated",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/truncated.png",
+            20,
+            30,
+            40
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Unexpected end of stream"
+    }
+}

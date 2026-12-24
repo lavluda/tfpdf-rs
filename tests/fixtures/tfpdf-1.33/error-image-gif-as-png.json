@@ -1,0 +1,21 @@
+{
+    "name": "error-image-gif-as-png",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/plain.gif",
+            1,
+            1,
+            1,
+            1,
+            "png"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Not a PNG file: files/plain.gif"
+    }
+}

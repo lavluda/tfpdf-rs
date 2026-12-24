@@ -1,0 +1,166 @@
+{
+    "name": "link-in-hooks",
+    "header": [
+        [
+            "Link",
+            1,
+            1,
+            5,
+            5,
+            1
+        ]
+    ],
+    "footer": [
+        [
+            "Link",
+            1,
+            290,
+            5,
+            5,
+            "https://example.org/footer"
+        ]
+    ],
+    "calls": [
+        [
+            "AddLink"
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "SetLink",
+            1
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 1,
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            2.83,
+                            839.06,
+                            17.01,
+                            824.88
+                        ],
+                        "page": 1,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            841.89,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            2.83,
+                            19.84,
+                            17.01,
+                            5.67
+                        ],
+                        "uri": "https://example.org/footer",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                ],
+                "content": "2 J\n0.57 w\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            2.83,
+                            839.06,
+                            17.01,
+                            824.88
+                        ],
+                        "page": 1,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            841.89,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            2.83,
+                            19.84,
+                            17.01,
+                            5.67
+                        ],
+                        "uri": "https://example.org/footer",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                ],
+                "content": "2 J\n0.57 w\n"
+            }
+        ],
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "name": "import-version",
+    "note": "The version in the catalog wins over the file header. Opening the file is enough.",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "setSourceFile",
+            "files/source-version.pdf"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 1,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.7",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\n"
+            }
+        ],
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

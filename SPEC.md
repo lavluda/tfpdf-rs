@@ -47,6 +47,9 @@ Other files:
 
 Regenerate with `TFPDF_PHP_DIR=<folder> php tests/php/generate.php` (PHP 8.4, gd, mbstring, zlib).
 
+Sections 2 to 11 describe these recordings of the old classes. `tests/fixtures/tfpdf-1.33/` holds
+recordings of the official tFPDF 1.33 with FPDI 2.6.8. Sections 12, 14 and 15 describe them.
+
 ## 2. Units and numbers
 
 - Default unit is the millimetre. One unit is `72 / 25.4` points. The origin is top left, and
@@ -248,23 +251,35 @@ Q
 - Glyph numbers in the subset are free. The fixtures record the widths by character.
 - Fonts with outlines in PostScript format, collections, and fonts whose licence bits forbid embedding (`fsType` 2) or subsetting (0x100, 0x200) are refused. Reserved bits, such as 1, forbid nothing.
 
-## 12. Differences from public versions
+## 12. Differences between the old classes and tFPDF 1.33 with FPDI 2.6
 
-From general knowledge of those versions, not measured.
+Measured: the 141 inputs of `cases/` ran through both. `generate-1.33.php --compare` repeats the
+comparison and hides the known kinds. No rule here says which behaviour wins.
 
-FPDF 1.8x:
+Everything else is equal: positions, line and page breaks, borders, colors, widths of normal text, fonts and
+images. Changed page content exists only in rows 1, 2, 3 and 5.
 
-- It has no Unicode fonts. Its Cell escapes control characters in the same way as Text.
-- It has no fault for the text `0`.
-- It writes the producer name and, in later versions, a time zone in the date.
-- AddPage there has a rotation argument.
+| # | Kind | Old classes | 1.33 | Cases |
+| --- | --- | --- | --- | --- |
+| 1 | Line feed and tab in text | `\n` and `\t` with a backslash, in Text and in Unicode fonts. Half a UTF-16 unit counts too | The byte itself | `text-core-escapes`, `text-unicode-escapes`, random cases such as `random-04` |
+| 2 | Carriage return in Cell with a standard font | The byte itself | `\r` with a backslash | `text-core-escapes` |
+| 3 | The text `0` alone in a standard font | Measures 0 | Measures its real width | `text-core-zero-string`, random cases such as `random-26` |
+| 4 | Character with an advance width of zero, such as U+0301 or U+200B | Measures 0 | Measures 65535 units. Lines break in wrong places | `text-unicode-zero-width` |
+| 5 | Drawing a template | Four lines, name from `/TPL1` | One line, `q 0 J 1 w 0 j 0 G 0 g <matrix> cm /TPL0 Do Q`, name from `/TPL0` | all with templates |
+| 6 | Character from U+10000 to U+1FFFF without a glyph | Measures 0 | Measures the default width | `text-unicode-missing` |
+| 7 | Box of an imported page | 2 decimals | Up to 5 decimals, zeros at the end removed | `template-1.4` |
+| 8 | Content of an imported page | Always decoded, each stream followed by a space | One stream: copied with its filter. Several: joined with a line feed | `template-1.4`, `template-1.6-boxes` |
+| 9 | Page id of importPage | Number from 1 | A text. Do not read it | all with templates |
+| 10 | Template size as a result | `w`, `h` | `width`, `height`, `orientation` (`L` only when wider than high) | `template-scaled` |
+| 11 | No size given | 0 | null. The value 0 is an error | `template-scaled` |
+| 12 | Metadata without the UTF-8 flag | Bytes as they are | Read as ISO 8859-1, written as UTF-16 when not ASCII | `metadata-raw-utf8` |
+| 13 | Empty metadata | Left out | Stays, as an empty text | `metadata-empty` |
+| 14 | Producer | `1.7` | `tFPDF 1.33` | all |
+| 15 | Creation date | No time zone | With one: `D:YYYYMMDDHHMMSS+06'00'` | `tfpdf-1.33-facts.json` |
+| 16 | Protection | RC4 | Does not exist | the 8 `protection-*` cases and `error-permission` |
 
-FPDI 2.x:
-
-- It writes the drawing of a template as one combined line. The recorded library uses separate lines and a second `q ... Q` pair.
-- Template names start at 0 there and at 1 here. Page ids are strings there and numbers here.
-- `getTemplateSize` returns `width`, `height` and `orientation` there, and `w` and `h` here.
-- The free parser has the same limit for cross-reference streams.
+The protection cases ran without SetProtection. Their pages are equal. The comparison does not cover the error
+texts, the border of links and the page group, because the old recordings do not hold them.
 
 ## 13. What the known callers need
 
@@ -295,3 +310,151 @@ templates drawn by the program, switching compression off, the units other than 
 
 Known fault above the library: when a caller-made page break falls inside a justified text, the spacing on the new page becomes
 zero and PHP raises a warning. Do not copy it.
+
+## 14. tFPDF 1.33: what the old recordings do not cover
+
+`tests/fixtures/tfpdf-1.33/<name>.json` has the format of section 1, with these additions:
+
+- `header`: calls that run at the start of each page, like `footer`.
+- `{"result_of": 2}` as an argument is the return value of call 2, counted from zero.
+- `{"page_id_of_call": 2}` as a return value: the same page id that call 2 returned first.
+- `{"pdf": true}` as a return value: the finished file.
+- `fails_at_call` is -1 for the constructor and the number of calls for the final output. `error` is the message.
+- `php_warning`: PHP gave a warning. Take the result with care.
+- A link has `uri`, or `page` (from 1, null when there is no such page) and `destination`. `entries` holds
+  the other keys of the annotation.
+- Pages can have `rotate`, `group` and `compressed`. Documents can have `open_action` and `page_layout`.
+- A template with a `filter` other than `/FlateDecode` has its raw data as `content`. `resources: "shared"` means the resources of the pages.
+
+The recorder calls SetCompression(false) after the constructor. The library default is on (Flate).
+`tfpdf-1.33-facts.json` holds the date format and the Output variants.
+Regenerate with `TFPDF_DIR=<setasign/tfpdf> FPDI_DIR=<setasign/fpdi> php tests/php/generate-1.33.php`.
+
+**Out of scope:** font definition files (`.php` with `.z`, for Type1 or 8-bit TrueType fonts), and the parser
+parameters for the commercial FPDI parser. No case covers them. AddFont without the Unicode flag is recorded only for standard fonts.
+
+### Page start, header and footer
+
+- Order of a new page: footer of the old page, `2 J`, line width, font, stroke color, fill color, header, then
+  whatever the header changed: line width, font, stroke color, fill color. An unchanged value writes nothing.
+  The colors at the start are written only when they differ from the initial `0 G` and `0 g`.
+- The page continues where the header leaves x and y. An automatic page break restores x, but not y.
+- Margins that a header changes stay changed. A new top margin counts from the next page.
+- When no font was active, the font of the header stays active.
+- In a header or footer, neither Cell nor Image breaks the page.
+- A cell higher than the page breaks once and is then drawn.
+
+### Pages
+
+- Units: `pt` 1, `mm` 72/25.4, `cm` 72/2.54, `in` 72 points. The default margins and line width are fixed in points (28.35 and 0.567).
+- Orientation in the constructor: `P`, `L`, `portrait`, `landscape` in any case. AddPage reads only the first letter,
+  and takes any letter other than P as landscape.
+- A named size is A3, A4, A5, Letter or Legal, in any case. Other names fail.
+- AddPage has a third argument, the rotation. It must be a multiple of 90, also negative or above 360, and goes to the file unchanged. 0 writes nothing.
+  It does not change the coordinates.
+- An automatic page keeps orientation, size and rotation. AddPage without arguments goes back to the document defaults and rotation 0.
+- SetMargins(left, top, right): without `right`, it is equal to `left`. It never moves x. SetLeftMargin does, see section 3.
+- Rect draws an outline for every style other than `F`, `DF` and `FD`, also for `f`.
+- SetY(y, resetX): with false, x stays. GetPageWidth and GetPageHeight give the current page in units.
+- setPageFormat(size, orientation) comes from FPDI. It changes the open page and the bottom limit. Content on the page stays at
+  its place from the lower left corner. Only `P` and `L` are allowed.
+
+### Fonts and underline
+
+- SetFont with size 0, or without a size, keeps the size. A document starts with 12. The style letters B, I and U work in any order and case.
+- `U` is not part of the font. A Unicode font needs its own file for B, I and BI, or SetFont fails.
+- SetFont with the same font but another `U` writes nothing. SetFontSize writes the font again, unless the size is equal.
+- The underline is a filled rectangle on the same line as the text: ` x y w -h re f`. It works in Text, Cell, MultiCell and Write.
+  x is the start of the text. y is the baseline plus the underline position. w is the text width, plus the word spacing for
+  each space of a justified line. The height is the underline thickness, downwards.
+  Standard fonts use position -100 and thickness 50. Unicode fonts use the `post` table, scaled to 1000 and rounded.
+- The underline is inside the `q ... Q` of the text color. Text with an empty string draws none.
+
+### Links
+
+- AddLink returns 1, 2 and so on. SetLink(link, y, page): y 0 is the top, -1 the current y. Page -1 is the current page. The last
+  call wins, also for areas that exist already.
+- A number as the link argument is an internal link. A text is an address. Cell, Write, Image and Link take both.
+- Internal link: `/Dest [page /XYZ 0 y null]`, with y from the height of the target page. A target page that does not exist gives an
+  invalid object 0. A port should refuse it.
+- The rectangle is written as left, top, right, bottom, with 2 decimals. The border is `0 0 0`.
+- Write gives one area for each line. Cell uses the width of the text.
+- An address with a character above ASCII is written as UTF-16 with a byte order mark. Viewers may not open it.
+
+### Alias for the number of pages
+
+- AliasNbPages(alias), default `{nb}`. Without this call nothing is replaced.
+- The replacement happens in the finished page content, as UTF-16 and as plain bytes. So it works in both font kinds, and in justified text.
+- The position and the underline use the width of the alias, not of the number.
+- An alias with a bracket or a backslash is never found, because the content holds the escaped form.
+- A Unicode font embeds the digits only when AliasNbPages comes before AddFont. Else digits that the text does not use have no glyph
+  (`alias-after-font`). A port can always embed them.
+- Templates, metadata and addresses are not replaced.
+
+### Images
+
+- Width or height below zero is a resolution in dots per inch. No size means 96. One size alone keeps the ratio, also when it is a resolution.
+- Without y, the image goes to the current y, breaks the page when needed, and moves y down. x does not move. Ln does not know the image height.
+- The type is the extension or the argument, in any case. `jpeg` and `jpg` are equal.
+- JPEG: one, three or four channels, copied. Four channels get `/Decode [1 0 1 0 1 0 1 0]`.
+- PNG: 1, 2, 4 and 8 bits. 16 bits and interlaced files fail. The files `adam7.png`, `gray-16-bit.png` and `rgba-16-bit.png` are valid
+  images, so a port may go further.
+- GIF: becomes a palette PNG. Only the first frame counts, at its own size, without its offset. Transparency becomes a color key.
+  An image library makes this PNG, so the order of the palette and the row filters are its choice. Compare the decoded pixels, not `data_base64`.
+- One image with alpha gives every page of the document a transparency group.
+
+### Document
+
+- SetDisplayMode(zoom, layout). `fullpage`: `/Fit`. `fullwidth`: `/FitH null`. `real`: `/XYZ null null 1`. A number is a percentage with
+  2 decimals after the division by 100. `default` writes nothing. The action always opens page 1. A number as text fails.
+- Layout: `single` SinglePage, `continuous` OneColumn, `two` TwoColumnLeft, `default` nothing. A second call replaces both values.
+- SetCompression covers pages, templates and palettes. Images and font files are always compressed.
+- Metadata: ASCII stays plain, everything else is UTF-16 with a byte order mark. The order is Producer, the values in the order of the calls, the date.
+- Output(destination, name, utf8): `S` returns the bytes, `F` writes a file, `I` and `D` send HTTP headers and the bytes. No destination means `I`,
+  no name `doc.pdf`. Lower case works. When only the name has one letter, the two are swapped. A name above ASCII is sent in the
+  `filename*=UTF-8''` form. The name is ISO 8859-1 unless the flag is set.
+- Close ends the document and adds a page if there is none. A second Close or Output changes nothing. Pages and drawing after it fail.
+- Error(text) always throws. The text starts with `tFPDF error: `. The FPDI errors have no such prefix.
+- A font that cannot be read ends the PHP process instead of an exception. No case covers this. A port should return an error.
+- Bytes that are not UTF-8 in a Unicode font become `?` in the text. The measured width does not match that (`text-invalid-utf8`). A port may refuse them.
+
+## 15. FPDI 2.6
+
+### Imported pages
+
+- importPage(number, box, group, external links): defaults `CropBox`, true, false. Boxes: MediaBox, CropBox, BleedBox, TrimBox, ArtBox, also with a slash in front.
+- A missing bleed, trim or art box falls back to the crop box, and that to the media box. Only the media and crop box are inherited.
+  Reversed corners are sorted. A crop box larger than the media box is not cut. `UserUnit` is ignored.
+- The page rotation counts modulo 360, also when negative.
+- The same page of the same file with the same options gives the same id. Another option gives a new template.
+- With `group` true the form is a transparency group and the file is at least PDF 1.4.
+- setSourceFile alone raises the PDF version. A `Version` in the catalog wins over the file header.
+- No contents, or an empty list, gives an empty template. In a list, a stream with an unknown filter is left out. A single one is copied.
+- With `external links` true, link annotations with a web address are copied each time the page is drawn. They are moved, scaled and rotated
+  with the page. `QuadPoints` move too. Border, color, highlight, flags and border style stay. Links to pages, other annotations, and links without
+  a width or height are not copied. Links outside the box are copied too.
+
+### Size and drawing
+
+- useTemplate and useImportedPage(id, x, y, width, height, adjust page) return the size. The first also takes own templates.
+- getImportedPageSize and getTemplateSize(id, width, height): one size alone keeps the ratio. An unknown id returns false. A size of zero or
+  less fails.
+- `adjust page` gives the open page the size and orientation of the drawn template. x and y still count.
+- x can also be a list with the names of the arguments (`import-sizes`).
+
+### Templates that the program draws
+
+- beginTemplate(width, height, group) returns 0, 1 and so on. The numbers are shared with imported pages. Default size: the page. endTemplate returns the
+  number, or false without a begin.
+- The content starts like a page: `2 J`, line width, font, and the colors that are not the initial ones. The box is `0 0 w h` with 2 decimals.
+- Inside, the page is as large as the template, with the same margins, and never breaks. The position starts at the margins.
+- After it, position, margins, size, page break setting, font, colors and underline come back. The line width does not.
+- Templates can hold images, other templates and imported pages. They can be drawn before the first page.
+- Pages, link areas, SetLink and setPageFormat fail inside a template.
+- Fault: a template that selects another font destroys the entry of that font (`own-template-font-change`, `own-template` and
+  `own-template-before-page`). A change between
+  a Unicode and a standard font leaves the wrong text encoding (`own-template-font-kind`). A port should not copy this.
+
+### Source files that fail
+
+Encrypted files, files without a cross-reference table, and files with cross-reference streams (`error-source-*`). The last kind is a limit of the free parser.

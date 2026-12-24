@@ -1,0 +1,17 @@
+{
+    "name": "error-import-page-zero",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            0
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Page number \"0\" out of available page range (1 - 14)"
+    }
+}

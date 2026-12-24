@@ -1,0 +1,21 @@
+{
+    "name": "error-image-type",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            1,
+            1,
+            1,
+            1,
+            "bmp"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Unsupported image type: bmp"
+    }
+}

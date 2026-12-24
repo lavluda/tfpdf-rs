@@ -1,0 +1,16 @@
+{
+    "name": "error-import-unknown",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "useImportedPage",
+            "unknown"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Imported page does not exist!"
+    }
+}

@@ -1,0 +1,157 @@
+{
+    "name": "image-flow-break-refused",
+    "page_break": {
+        "columns": [
+            10,
+            110
+        ],
+        "top": 40
+    },
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetY",
+            260
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            null,
+            0,
+            40
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "GetY"
+        ],
+        [
+            "SetY",
+            260
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            null,
+            0,
+            40
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "GetY"
+        ],
+        [
+            "PageNo"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 260,
+                "page": 1
+            },
+            {
+                "x": 110,
+                "y": 80,
+                "page": 1
+            },
+            {
+                "returns": 110,
+                "x": 110,
+                "y": 80,
+                "page": 1
+            },
+            {
+                "returns": 80,
+                "x": 110,
+                "y": 80,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 260,
+                "page": 1
+            },
+            {
+                "x": 10,
+                "y": 50.00125,
+                "page": 2
+            },
+            {
+                "returns": 10,
+                "x": 10,
+                "y": 50.00125,
+                "page": 2
+            },
+            {
+                "returns": 50.00125,
+                "x": 10,
+                "y": 50.00125,
+                "page": 2
+            },
+            {
+                "returns": 2,
+                "x": 10,
+                "y": 50.00125,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 170.08 0 0 113.39 311.81 615.12 cm /I1 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nq 170.08 0 0 113.39 28.35 700.15 cm /I1 Do Q\n"
+            }
+        ],
+        "images": {
+            "I1": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY="
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

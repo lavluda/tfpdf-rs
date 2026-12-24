@@ -1,0 +1,223 @@
+{
+    "name": "header",
+    "header": [
+        [
+            "SetFont",
+            "Times",
+            "BI",
+            9
+        ],
+        [
+            "SetTextColor",
+            0,
+            0,
+            200
+        ],
+        [
+            "SetDrawColor",
+            200,
+            0,
+            0
+        ],
+        [
+            "SetFillColor",
+            240,
+            240,
+            200
+        ],
+        [
+            "SetLineWidth",
+            1
+        ],
+        [
+            "SetXY",
+            20,
+            5
+        ],
+        [
+            "Cell",
+            80,
+            7,
+            "Header {page}",
+            1,
+            1,
+            "C",
+            true
+        ],
+        [
+            "Ln",
+            4
+        ]
+    ],
+    "note": "The position after the header is where the page starts. Font, colors and line width come back.",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "SetTextColor",
+            9
+        ],
+        [
+            "SetDrawColor",
+            9
+        ],
+        [
+            "SetLineWidth",
+            0.4
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "one",
+            1,
+            1
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "two",
+            1,
+            1
+        ],
+        [
+            "SetFillColor",
+            1,
+            2,
+            3
+        ],
+        [
+            "AddPage",
+            "L"
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "three",
+            1,
+            1,
+            "",
+            true
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 24,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 24,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 24,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 24,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 9.00 Tf ET\n0.784 0.000 0.000 RG\n0.941 0.941 0.784 rg\n2.83 w\n56.69 827.72 226.77 -19.84 re B q 0.000 0.000 0.784 rg BT 152.96 815.10 Td (Header 1) Tj ET Q\n0.57 w\n0 G\n0 g\nBT /F2 12.00 Tf ET\n0.035 G\n1.13 w\n28.35 796.54 113.39 -22.68 re S q 0.035 g BT 31.19 781.60 Td (one) Tj ET Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n1.13 w\nBT /F2 12.00 Tf ET\n0.035 G\nBT /F1 9.00 Tf ET\n0.784 0.000 0.000 RG\n0.941 0.941 0.784 rg\n2.83 w\n56.69 827.72 226.77 -19.84 re B q 0.000 0.000 0.784 rg BT 152.96 815.10 Td (Header 2) Tj ET Q\n1.13 w\nBT /F2 12.00 Tf ET\n0.035 G\n0 g\n28.35 796.54 113.39 -22.68 re S q 0.035 g BT 31.19 781.60 Td (two) Tj ET Q\n0.004 0.008 0.012 rg\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    841.89,
+                    595.28
+                ],
+                "links": [],
+                "content": "2 J\n1.13 w\nBT /F2 12.00 Tf ET\n0.035 G\n0.004 0.008 0.012 rg\nBT /F1 9.00 Tf ET\n0.784 0.000 0.000 RG\n0.941 0.941 0.784 rg\n2.83 w\n56.69 581.11 226.77 -19.84 re B q 0.000 0.000 0.784 rg BT 152.96 568.49 Td (Header 3) Tj ET Q\n1.13 w\nBT /F2 12.00 Tf ET\n0.035 G\n0.004 0.008 0.012 rg\n28.35 549.93 113.39 -22.68 re B q 0.035 g BT 31.19 534.99 Td (three) Tj ET Q\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Times-BoldItalic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F2": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

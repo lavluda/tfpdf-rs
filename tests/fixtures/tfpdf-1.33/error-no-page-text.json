@@ -1,0 +1,21 @@
+{
+    "name": "error-no-page-text",
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "Text",
+            1,
+            1,
+            "x"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: No page has been added yet"
+    }
+}

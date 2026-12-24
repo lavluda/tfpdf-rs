@@ -1,11 +1,13 @@
 use crate::hooks::Hooks;
+use crate::link::{Area, Destination};
 use crate::number::dec2;
 use crate::output::Metadata;
-use crate::picture::ImportedPage;
 use crate::protection::Protection;
+use crate::template::{OpenTemplate, StoredTemplate};
 use crate::text::DocumentFont;
 use crate::{
-    Color, CreationDate, Error, Image, Orientation, PageSize, Paint, Permission, Result, Unit,
+    Color, CreationDate, Error, Image, Layout, Orientation, PageSize, Paint, Permission, Result,
+    Rules, Setup, Zoom,
 };
 
 /// A PDF file that is being written, one page after the other.
@@ -14,12 +16,15 @@ use crate::{
 /// document, only font sizes are in points.
 pub struct Document {
     pub(crate) created: CreationDate,
+    pub(crate) rules: Rules,
     /// Points in one unit.
     pub(crate) scale: f64,
     default_orientation: Orientation,
     default_size: PageSize,
-    orientation: Orientation,
-    size: PageSize,
+    pub(crate) orientation: Orientation,
+    pub(crate) size: PageSize,
+    /// Of the current page, in degrees.
+    pub(crate) rotation: i32,
     pub(crate) width: f64,
     pub(crate) height: f64,
     pub(crate) margins: Margins,
@@ -33,12 +38,19 @@ pub struct Document {
     pub(crate) pages: Vec<Page>,
     pub(crate) fonts: Vec<DocumentFont>,
     pub(crate) images: Vec<Image>,
-    pub(crate) templates: Vec<ImportedPage>,
+    pub(crate) templates: Vec<StoredTemplate>,
+    /// Templates that are being drawn, the innermost last.
+    pub(crate) open_templates: Vec<OpenTemplate>,
+    pub(crate) destinations: Vec<Option<Destination>>,
+    pub(crate) page_count_alias: Option<String>,
+    pub(crate) view: (Zoom, Layout),
+    pub(crate) compression: bool,
     pub(crate) metadata: Metadata,
     pub(crate) protection: Option<Protection>,
     pub(crate) hooks: Hooks,
 }
 
+#[derive(Clone, Copy)]
 pub(crate) struct Margins {
     pub(crate) left: f64,
     pub(crate) top: f64,
@@ -57,11 +69,11 @@ pub(crate) struct Style {
     pub(crate) underline: bool,
     pub(crate) text: Option<Color>,
     pub(crate) fill: Option<Color>,
-    stroke: Option<Color>,
-    line_width: f64,
+    pub(crate) stroke: Option<Color>,
+    pub(crate) line_width: f64,
 }
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq, Eq)]
 pub(crate) struct ActiveFont {
     /// Index in the fonts of the document.
     pub(crate) index: usize,
@@ -72,48 +84,39 @@ pub(crate) struct ActiveFont {
 pub(crate) struct Page {
     /// Width and height in points.
     pub(crate) size: (f64, f64),
+    pub(crate) rotation: i32,
     pub(crate) content: Vec<u8>,
-    pub(crate) links: Vec<Link>,
-}
-
-pub(crate) struct Link {
-    pub(crate) rectangle: [f64; 4],
-    pub(crate) address: String,
+    pub(crate) areas: Vec<Area>,
 }
 
 impl Document {
-    /// A document in millimetres with A4 pages in portrait.
+    /// A document in millimetres with A4 pages in portrait, with the rules of tFPDF 1.33.
     pub fn new(created: CreationDate) -> Self {
-        let (scale, size) = (Unit::Millimetre.points(), PageSize::A4);
-        Self::build(created, scale, size, (595.28 / scale, 841.89 / scale))
+        let setup = Setup::default();
+        let scale = setup.unit.points();
+        Self::build(created, setup, (595.28 / scale, 841.89 / scale))
     }
 
-    /// A document with another unit or default page.
-    pub fn with_page(
-        created: CreationDate,
-        orientation: Orientation,
-        unit: Unit,
-        size: PageSize,
-    ) -> Result<Self> {
-        let scale = unit.points();
-        let sides = size.sides(orientation, scale)?;
-        let mut document = Self::build(created, scale, size, sides);
-        document.default_orientation = orientation;
-        document.orientation = orientation;
-        Ok(document)
+    /// A document with another unit, default page or version of the rules.
+    pub fn with_setup(created: CreationDate, setup: Setup) -> Result<Self> {
+        let sides = setup.size.sides(setup.orientation, setup.unit.points())?;
+        Ok(Self::build(created, setup, sides))
     }
 
-    fn build(created: CreationDate, scale: f64, size: PageSize, sides: (f64, f64)) -> Self {
+    fn build(created: CreationDate, setup: Setup, sides: (f64, f64)) -> Self {
+        let scale = setup.unit.points();
         let margin = 28.35 / scale;
         Self {
             created,
+            rules: setup.rules,
             scale,
-            default_orientation: Orientation::Portrait,
-            default_size: size,
-            orientation: Orientation::Portrait,
-            size,
+            default_orientation: setup.orientation,
+            default_size: setup.size,
+            orientation: setup.orientation,
+            size: setup.size,
             width: sides.0,
             height: sides.1,
+            rotation: 0,
             margins: Margins {
                 left: margin,
                 top: margin,
@@ -139,6 +142,11 @@ impl Document {
             fonts: Vec::new(),
             images: Vec::new(),
             templates: Vec::new(),
+            open_templates: Vec::new(),
+            destinations: Vec::new(),
+            page_count_alias: None,
+            view: (Zoom::Default, Layout::Default),
+            compression: true,
             metadata: Metadata::default(),
             protection: None,
             hooks: Hooks::default(),
@@ -153,12 +161,49 @@ impl Document {
         size: impl Into<Option<PageSize>>,
     ) -> Result<()> {
         let orientation = orientation.into().unwrap_or(self.default_orientation);
-        self.start_page(orientation, size.into().unwrap_or(self.default_size))
+        self.start_page(orientation, size.into().unwrap_or(self.default_size), 0)
     }
 
-    pub(crate) fn start_page(&mut self, orientation: Orientation, size: PageSize) -> Result<()> {
-        if self.hooks.in_footer() {
-            return Err(Error::PageInFooter);
+    /// Like `add_page`, but a viewer turns the page clockwise. `degrees` must be a multiple of 90.
+    /// Positions do not turn. Pages after an automatic break keep the rotation.
+    pub fn add_rotated_page(
+        &mut self,
+        orientation: impl Into<Option<Orientation>>,
+        size: impl Into<Option<PageSize>>,
+        degrees: i32,
+    ) -> Result<()> {
+        if degrees % 90 != 0 {
+            return Err(Error::InvalidRotation(degrees));
+        }
+        let orientation = orientation.into().unwrap_or(self.default_orientation);
+        self.start_page(
+            orientation,
+            size.into().unwrap_or(self.default_size),
+            degrees,
+        )
+    }
+
+    /// Changes the size of the open page. What is on the page keeps its distance to the lower left
+    /// corner.
+    pub fn set_page_format(&mut self, size: PageSize, orientation: Orientation) -> Result<()> {
+        self.refuse_in_template()?;
+        let (width, height) = size.sides(orientation, self.scale)?;
+        let page = self.pages.last_mut().ok_or(Error::NoPage)?;
+        page.size = (width * self.scale, height * self.scale);
+        (self.orientation, self.size) = (orientation, size);
+        (self.width, self.height) = (width, height);
+        Ok(())
+    }
+
+    pub(crate) fn start_page(
+        &mut self,
+        orientation: Orientation,
+        size: PageSize,
+        rotation: i32,
+    ) -> Result<()> {
+        self.refuse_in_template()?;
+        if self.hooks.in_page_hook() {
+            return Err(Error::PageInHook);
         }
         let (width, height) = size.sides(orientation, self.scale)?;
         // Word spacing must not reach the footer or a template.
@@ -166,20 +211,50 @@ impl Document {
         let style = self.style.clone();
         self.run_footer()?;
 
-        (self.orientation, self.size) = (orientation, size);
+        (self.orientation, self.size, self.rotation) = (orientation, size, rotation);
         (self.width, self.height) = (width, height);
         self.pages.push(Page {
             size: (width * self.scale, height * self.scale),
+            rotation,
             content: Vec::new(),
-            links: Vec::new(),
+            areas: Vec::new(),
         });
         self.x = self.margins.left;
         self.y = self.margins.top;
         self.style = style;
-        self.begin_content()
+        self.begin_content()?;
+        self.run_header()
     }
 
-    fn begin_content(&mut self) -> Result<()> {
+    /// Goes back to an earlier style and writes what is different.
+    pub(crate) fn restore_style(&mut self, old: Style) -> Result<()> {
+        let new = std::mem::replace(&mut self.style, old);
+        #[expect(clippy::float_cmp, reason = "only the same value needs no operator")]
+        let (same_width, same_size) = (
+            new.line_width == self.style.line_width,
+            new.font_size == self.style.font_size,
+        );
+        if !same_width {
+            self.write(self.line_width_operator())?;
+        }
+        if self.style.font.is_none() {
+            // The font of the header stays when there was none.
+            self.style.font = new.font;
+            self.style.font_size = new.font_size;
+            self.style.underline = new.underline;
+        } else if !same_size || new.font != self.style.font {
+            self.write_font()?;
+        }
+        if new.stroke != self.style.stroke {
+            self.write(stroke_operator(self.style.stroke))?;
+        }
+        if new.fill != self.style.fill {
+            self.write(fill_operator(self.style.fill))?;
+        }
+        Ok(())
+    }
+
+    pub(crate) fn begin_content(&mut self) -> Result<()> {
         self.write("2 J")?;
         self.write(self.line_width_operator())?;
         if self.style.font.is_some() {
@@ -194,12 +269,29 @@ impl Document {
         Ok(())
     }
 
-    /// Writes a line to the current page.
+    /// Writes a line to the open template or the current page.
     pub(crate) fn write(&mut self, line: impl AsRef<[u8]>) -> Result<()> {
-        let page = self.pages.last_mut().ok_or(Error::NoPage)?;
-        page.content.extend_from_slice(line.as_ref());
-        page.content.push(b'\n');
+        let content = match self.open_templates.last_mut() {
+            Some(template) => &mut template.content,
+            None => &mut self.pages.last_mut().ok_or(Error::NoPage)?.content,
+        };
+        content.extend_from_slice(line.as_ref());
+        content.push(b'\n');
         Ok(())
+    }
+
+    /// Fails when there is nothing to draw on.
+    pub(crate) fn need_page(&self) -> Result<()> {
+        if self.is_open() {
+            Ok(())
+        } else {
+            Err(Error::NoPage)
+        }
+    }
+
+    /// If there is a page or a template to draw on.
+    pub(crate) fn is_open(&self) -> bool {
+        !self.pages.is_empty() || self.in_template()
     }
 
     /// Horizontal position or length in points.
@@ -213,26 +305,10 @@ impl Document {
     }
 
     fn write_when_open(&mut self, line: &str) -> Result<()> {
-        if self.pages.is_empty() {
+        if !self.is_open() {
             return Ok(());
         }
         self.write(line)
-    }
-
-    pub(crate) fn add_link(&mut self, x: f64, y: f64, width: f64, height: f64, address: &str) {
-        let (left, top) = (x * self.scale, (self.height - y) * self.scale);
-        let link = Link {
-            rectangle: [
-                left,
-                top,
-                left + width * self.scale,
-                top - height * self.scale,
-            ],
-            address: address.to_owned(),
-        };
-        if let Some(page) = self.pages.last_mut() {
-            page.links.push(link);
-        }
     }
 
     /// Color of text.
@@ -286,7 +362,7 @@ impl Document {
     /// Moves the start of lines. On an open page, x moves too when it is further left.
     pub fn set_left_margin(&mut self, margin: f64) {
         self.margins.left = margin;
-        if !self.pages.is_empty() && self.x < margin {
+        if self.is_open() && self.x < margin {
             self.x = margin;
         }
     }
@@ -298,6 +374,13 @@ impl Document {
 
     pub fn set_right_margin(&mut self, margin: f64) {
         self.margins.right = margin;
+    }
+
+    /// Sets three margins and never moves x.
+    pub fn set_margins(&mut self, left: f64, top: f64, right: f64) {
+        self.margins.left = left;
+        self.margins.top = top;
+        self.margins.right = right;
     }
 
     /// `margin` is the space below the limit at which a cell starts a new page.
@@ -371,6 +454,19 @@ impl Document {
         self.size
     }
 
+    /// Writes the number of pages in place of `alias` in the text of all pages. The place is
+    /// measured with the alias, so short text around it stays where it is.
+    ///
+    /// An alias with a bracket or a backslash is not found. Templates keep the alias.
+    pub fn set_page_count_alias(&mut self, alias: &str) {
+        self.page_count_alias = (!alias.is_empty()).then(|| alias.to_owned());
+    }
+
+    /// Pages, templates and palettes are compressed by default. Images and fonts always are.
+    pub fn set_compression(&mut self, on: bool) {
+        self.compression = on;
+    }
+
     /// Encrypts the file with 40-bit RC4 and allows only `allowed`. An empty `user` password opens
     /// the file without a question. `None` as `owner` takes a random password.
     ///
@@ -384,6 +480,14 @@ impl Document {
         self.protection = Some(Protection::new(allowed, user, owner)?);
         Ok(())
     }
+}
+
+fn stroke_operator(color: Option<Color>) -> String {
+    color.map_or_else(|| "0 G".to_owned(), Color::stroke)
+}
+
+fn fill_operator(color: Option<Color>) -> String {
+    color.map_or_else(|| "0 g".to_owned(), Color::fill)
 }
 
 pub(crate) fn finite<const N: usize>(values: [f64; N]) -> Result<()> {

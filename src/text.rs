@@ -1,7 +1,10 @@
 use crate::core_font::CoreFont;
 use crate::document::{ActiveFont, finite};
 use crate::number::{dec2, fixed};
-use crate::{Align, Border, Cell, Document, Error, Font, FontStyle, Next, Paint, Result, Sides};
+use crate::rules::Place;
+use crate::{
+    Align, Border, Cell, Document, Error, Font, FontStyle, Next, Paint, Result, Rules, Sides,
+};
 use std::collections::BTreeSet;
 
 /// A font of the document. Its position gives the name: `F1`, `F2` and so on.
@@ -27,39 +30,47 @@ impl FontKind {
     }
 
     /// Width in 1/1000 of the size.
-    pub(crate) fn width(&self, character: char) -> f64 {
+    pub(crate) fn width(&self, character: char, rules: Rules) -> f64 {
         f64::from(match self {
             Self::Core(font) => u8::try_from(character).map_or(0, |byte| font.width(byte)),
-            Self::Unicode(font, _) => font.width(character),
+            Self::Unicode(font, _) => font.width(character, rules),
         })
+    }
+
+    /// Embeds the characters from space to 9, which replace the alias for the number of pages.
+    pub(crate) fn use_digits(&mut self) {
+        if let Self::Unicode(_, used) = self {
+            used.extend(0x20..=0x39);
+        }
     }
 
     pub(crate) fn is_unicode(&self) -> bool {
         matches!(self, Self::Unicode(..))
     }
 
-    fn measure(&self, text: &[char]) -> f64 {
-        // The recorded library takes a text of one zero for empty.
-        if matches!(self, Self::Core(_)) && text == ['0'] {
+    fn measure(&self, text: &[char], rules: Rules) -> f64 {
+        if matches!(self, Self::Core(_)) && rules.measures_nothing(text) {
             return 0.0;
         }
-        text.iter().map(|character| self.width(*character)).sum()
+        text.iter()
+            .map(|character| self.width(*character, rules))
+            .fold(0.0, |sum, width| sum + width)
     }
 
     /// Contents of a PDF string.
-    fn encode(&mut self, text: &[char], controls: Controls) -> Vec<u8> {
+    fn encode(&mut self, text: &[char], rules: Rules, place: Place) -> Vec<u8> {
         let mut encoded = Vec::with_capacity(text.len() * 2);
         for character in text {
             match self {
                 Self::Core(_) => {
                     let byte = u8::try_from(*character).unwrap_or(b'?');
-                    escape(byte, controls, &mut encoded);
+                    escape(byte, rules, place, &mut encoded);
                 }
                 Self::Unicode(_, used) => {
                     for unit in character.encode_utf16(&mut [0; 2]) {
                         used.insert(*unit);
                         for byte in unit.to_be_bytes() {
-                            escape(byte, Controls::Escape, &mut encoded);
+                            escape(byte, rules, Place::Other, &mut encoded);
                         }
                     }
                 }
@@ -69,22 +80,11 @@ impl FontKind {
     }
 }
 
-/// What happens with tab, line feed and carriage return in a standard font.
-#[derive(Clone, Copy)]
-enum Controls {
-    Escape,
-    Keep,
-}
-
-fn escape(byte: u8, controls: Controls, encoded: &mut Vec<u8>) {
-    let letter = match (byte, controls) {
-        (b'(' | b')' | b'\\', _) => byte,
-        (b'\r', Controls::Escape) => b'r',
-        (b'\n', Controls::Escape) => b'n',
-        (b'\t', Controls::Escape) => b't',
-        _ => return encoded.push(byte),
-    };
-    encoded.extend([b'\\', letter]);
+fn escape(byte: u8, rules: Rules, place: Place, encoded: &mut Vec<u8>) {
+    match rules.escape(byte, place) {
+        Some(letter) => encoded.extend([b'\\', letter]),
+        None => encoded.push(byte),
+    }
 }
 
 impl Document {
@@ -100,6 +100,11 @@ impl Document {
                 kind,
             });
         }
+    }
+
+    /// Adds a standard font before its first use, which only decides its number in the file.
+    pub fn add_standard_font(&mut self, family: &str, style: FontStyle) -> Result<()> {
+        self.activate(family.to_lowercase(), style).map(drop)
     }
 
     fn find_font(&self, family: &str, style: FontStyle) -> Option<usize> {
@@ -133,7 +138,7 @@ impl Document {
         if size != 0.0 {
             self.style.font_size = size;
         }
-        if self.pages.is_empty() {
+        if !self.is_open() {
             return Ok(());
         }
         self.write_font()
@@ -179,7 +184,7 @@ impl Document {
             return Ok(());
         }
         self.style.font_size = size;
-        if self.pages.is_empty() || self.style.font.is_none() {
+        if !self.is_open() || self.style.font.is_none() {
             return Ok(());
         }
         self.write_font()
@@ -216,10 +221,10 @@ impl Document {
         Ok(&font.kind)
     }
 
-    fn encode(&mut self, text: &[char], controls: Controls) -> Result<Vec<u8>> {
+    fn encode(&mut self, text: &[char], place: Place) -> Result<Vec<u8>> {
         let active = self.style.font.as_ref().ok_or(Error::NoFont)?;
         let font = self.fonts.get_mut(active.index).ok_or(Error::NoFont)?;
-        Ok(font.kind.encode(text, controls))
+        Ok(font.kind.encode(text, self.rules, place))
     }
 
     /// Font size in the unit of the document.
@@ -229,14 +234,14 @@ impl Document {
 
     /// Width of a text in the active font.
     ///
-    /// The text `0` alone measures 0 in a standard font, as in PHP.
+    /// With the rules of tFPDF 1.24, the text `0` alone measures 0 in a standard font.
     pub fn string_width(&self, text: impl AsRef<[u8]>) -> Result<f64> {
         let characters = self.font()?.characters(text.as_ref())?;
         self.measure(&characters)
     }
 
     pub(crate) fn measure(&self, text: &[char]) -> Result<f64> {
-        Ok(self.font()?.measure(text) * self.font_height() / 1000.0)
+        Ok(self.font()?.measure(text, self.rules) * self.font_height() / 1000.0)
     }
 
     /// Writes a text with its baseline at `y`. The position stays, and no page break happens.
@@ -245,14 +250,14 @@ impl Document {
     pub fn text(&mut self, x: f64, y: f64, text: impl AsRef<[u8]>) -> Result<()> {
         finite([x, y])?;
         let characters = self.font()?.characters(text.as_ref())?;
-        let mut line = self.show_string(x, y, &characters, Controls::Escape)?;
+        let mut line = self.show_string(x, y, &characters, Place::Other)?;
         self.finish_text(x, y, &characters, &mut line)?;
         self.write(self.in_text_color(line))
     }
 
-    fn show_string(&mut self, x: f64, y: f64, text: &[char], how: Controls) -> Result<Vec<u8>> {
+    fn show_string(&mut self, x: f64, y: f64, text: &[char], place: Place) -> Result<Vec<u8>> {
         let mut line = format!("BT {} {} Td (", self.across(x), self.up(y)).into_bytes();
-        line.append(&mut self.encode(text, how)?);
+        line.append(&mut self.encode(text, place)?);
         line.extend(b") Tj ET");
         Ok(line)
     }
@@ -266,11 +271,11 @@ impl Document {
         for (index, word) in text.split(|character| *character == ' ').enumerate() {
             if index > 0 {
                 line.extend(format!("{shift}(").into_bytes());
-                line.append(&mut self.encode(&[' '], Controls::Escape)?);
+                line.append(&mut self.encode(&[' '], Place::Other)?);
                 line.extend(b") ");
             }
             line.push(b'(');
-            line.append(&mut self.encode(word, Controls::Escape)?);
+            line.append(&mut self.encode(word, Place::Other)?);
             line.extend(b") ");
         }
         line.extend(b"] TJ ET");
@@ -279,7 +284,7 @@ impl Document {
 
     /// Adds the underline.
     fn finish_text(&self, x: f64, y: f64, text: &[char], line: &mut Vec<u8>) -> Result<()> {
-        if !self.style.underline {
+        if !self.style.underline || text.is_empty() {
             return Ok(());
         }
         let (position, thickness) = match self.font()? {
@@ -336,9 +341,7 @@ impl Document {
         text: &[char],
         cell: Cell<'_>,
     ) -> Result<()> {
-        if self.pages.is_empty() {
-            return Err(Error::NoPage);
-        }
+        self.need_page()?;
         self.make_room(h)?;
         let w = if w == 0.0 {
             self.width - self.margins.right - self.x
@@ -406,12 +409,12 @@ impl Document {
         let mut line = if self.word_spacing > 0.0 && self.font()?.is_unicode() {
             self.show_justified(x, baseline, text)?
         } else {
-            self.show_string(x, baseline, text, Controls::Keep)?
+            self.show_string(x, baseline, text, Place::CoreCell)?
         };
         self.finish_text(x, baseline, text, &mut line)?;
-        if let Some(address) = cell.link {
+        if let Some(link) = cell.link {
             let size = self.font_height();
-            self.add_link(x, middle - 0.5 * size, text_width, size, address);
+            self.link(x, middle - 0.5 * size, text_width, size, link)?;
         }
         Ok(self.in_text_color(line))
     }

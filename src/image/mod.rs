@@ -1,10 +1,11 @@
+mod gif;
 mod jpeg;
 mod png;
 
 use crate::{Error, Result};
 use std::sync::Arc;
 
-/// A PNG or JPEG image. A clone is cheap, so read an image once and share it between documents.
+/// A PNG, JPEG or GIF image. A clone is cheap, so read an image once and share it between documents.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Image(Arc<ImageData>);
 
@@ -49,14 +50,16 @@ pub(crate) enum Encoding {
 }
 
 impl Image {
-    /// Reads a PNG or JPEG file. PNG files that are interlaced or have 16 bits are refused.
+    /// Reads a PNG, JPEG or GIF file, of a GIF only the first frame. PNG files that are interlaced or have 16 bits are refused.
     pub fn from_bytes(file: &[u8]) -> Result<Self> {
         let data = if file.starts_with(png::SIGNATURE) {
             png::read(file)?
         } else if file.starts_with(&[0xFF, 0xD8]) {
             jpeg::read(file)?
+        } else if file.starts_with(b"GIF8") {
+            gif::read(file)?
         } else {
-            return Err(Error::InvalidImage("neither PNG nor JPEG"));
+            return Err(Error::InvalidImage("neither PNG, JPEG nor GIF"));
         };
         Ok(Self(Arc::new(data)))
     }

@@ -1,0 +1,106 @@
+{
+    "name": "header-no-changes",
+    "header": [
+        [
+            "Rect",
+            5,
+            5,
+            20,
+            3
+        ]
+    ],
+    "calls": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "SetLineWidth",
+            0.4
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "one"
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "two"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 50.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 50.00125,
+                "y": 10.001249999999999,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n1.13 w\nBT /F1 12.00 Tf ET\n14.17 827.72 56.69 -8.50 re S\nBT 31.19 798.60 Td (one) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n1.13 w\nBT /F1 12.00 Tf ET\n14.17 827.72 56.69 -8.50 re S\nBT 31.19 798.60 Td (two) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

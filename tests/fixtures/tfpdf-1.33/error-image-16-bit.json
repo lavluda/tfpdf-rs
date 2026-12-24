@@ -1,0 +1,19 @@
+{
+    "name": "error-image-16-bit",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/gray-16-bit.png",
+            20,
+            30,
+            40
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: 16-bit depth not supported: files/gray-16-bit.png"
+    }
+}

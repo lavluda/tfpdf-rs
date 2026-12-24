@@ -1,0 +1,13 @@
+{
+    "name": "error-size",
+    "document": [
+        "P",
+        "mm",
+        "B5"
+    ],
+    "calls": [],
+    "expected": {
+        "fails_at_call": -1,
+        "error": "tFPDF error: Unknown page size: b5"
+    }
+}

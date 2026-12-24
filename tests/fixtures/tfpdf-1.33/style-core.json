@@ -1,0 +1,1360 @@
+{
+    "name": "style-core",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica ",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times ",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier ",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol ",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "B",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica B",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "B",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times B",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "B",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier B",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "B",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol B",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "I",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica I",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "I",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times I",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "I",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier I",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "I",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol I",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "U",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica U",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "U",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times U",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "U",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier U",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "U",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol U",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "BI",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica BI",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "BI",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times BI",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "BI",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier BI",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "BI",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol BI",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "IB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica IB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "IB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times IB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "IB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier IB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "IB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol IB",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "BU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica BU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "BU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times BU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "BU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier BU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "BU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol BU",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "UB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica UB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "UB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times UB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "UB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier UB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "UB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol UB",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "IU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica IU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "IU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times IU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "IU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier IU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "IU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol IU",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "BIU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica BIU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "BIU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times BIU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "BIU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier BIU",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "BIU",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol BIU",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "UIB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica UIB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "UIB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times UIB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "UIB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier UIB",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "UIB",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol UIB",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "biu",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica biu",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "biu",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times biu",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "biu",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier biu",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "biu",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol biu",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "b",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Helvetica b",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Times",
+            "b",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Times b",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "b",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Courier b",
+            0,
+            0
+        ],
+        [
+            "SetFont",
+            "Symbol",
+            "b",
+            11
+        ],
+        [
+            "Cell",
+            45,
+            6,
+            "Symbol b",
+            0,
+            1
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 16.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 22.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 28.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 34.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 40.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 46.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 52.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 58.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 64.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 70.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 76.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 55.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 100.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 145.00125,
+                "y": 82.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 88.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT /F1 11.00 Tf ET\nBT 31.19 801.74 Td (Helvetica ) Tj ET\nBT /F2 11.00 Tf ET\nBT 158.74 801.74 Td (Times ) Tj ET\nBT /F3 11.00 Tf ET\nBT 286.30 801.74 Td (Courier ) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 801.74 Td (Symbol ) Tj ET\nBT /F5 11.00 Tf ET\nBT 31.19 784.73 Td (Helvetica B) Tj ET\nBT /F6 11.00 Tf ET\nBT 158.74 784.73 Td (Times B) Tj ET\nBT /F7 11.00 Tf ET\nBT 286.30 784.73 Td (Courier B) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 784.73 Td (Symbol B) Tj ET\nBT /F8 11.00 Tf ET\nBT 31.19 767.72 Td (Helvetica I) Tj ET\nBT /F9 11.00 Tf ET\nBT 158.74 767.72 Td (Times I) Tj ET\nBT /F10 11.00 Tf ET\nBT 286.30 767.72 Td (Courier I) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 767.72 Td (Symbol I) Tj ET\nBT /F1 11.00 Tf ET\nBT 31.19 750.71 Td (Helvetica U) Tj ET 31.19 749.61 56.23 -0.55 re f\nBT /F2 11.00 Tf ET\nBT 158.74 750.71 Td (Times U) Tj ET 158.74 749.61 38.19 -0.55 re f\nBT /F3 11.00 Tf ET\nBT 286.30 750.71 Td (Courier U) Tj ET 286.30 749.61 59.40 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 750.71 Td (Symbol U) Tj ET 413.86 749.61 48.85 -0.55 re f\nBT /F11 11.00 Tf ET\nBT 31.19 733.70 Td (Helvetica BI) Tj ET\nBT /F12 11.00 Tf ET\nBT 158.74 733.70 Td (Times BI) Tj ET\nBT /F13 11.00 Tf ET\nBT 286.30 733.70 Td (Courier BI) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 733.70 Td (Symbol BI) Tj ET\nBT /F11 11.00 Tf ET\nBT 31.19 716.70 Td (Helvetica IB) Tj ET\nBT /F12 11.00 Tf ET\nBT 158.74 716.70 Td (Times IB) Tj ET\nBT /F13 11.00 Tf ET\nBT 286.30 716.70 Td (Courier IB) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 716.70 Td (Symbol IB) Tj ET\nBT /F5 11.00 Tf ET\nBT 31.19 699.69 Td (Helvetica BU) Tj ET 31.19 698.59 67.24 -0.55 re f\nBT /F6 11.00 Tf ET\nBT 158.74 699.69 Td (Times BU) Tj ET 158.74 698.59 46.75 -0.55 re f\nBT /F7 11.00 Tf ET\nBT 286.30 699.69 Td (Courier BU) Tj ET 286.30 698.59 66.00 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 699.69 Td (Symbol BU) Tj ET 413.86 698.59 56.19 -0.55 re f\nBT /F5 11.00 Tf ET\nBT 31.19 682.68 Td (Helvetica UB) Tj ET 31.19 681.58 67.24 -0.55 re f\nBT /F6 11.00 Tf ET\nBT 158.74 682.68 Td (Times UB) Tj ET 158.74 681.58 46.75 -0.55 re f\nBT /F7 11.00 Tf ET\nBT 286.30 682.68 Td (Courier UB) Tj ET 286.30 681.58 66.00 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 682.68 Td (Symbol UB) Tj ET 413.86 681.58 56.19 -0.55 re f\nBT /F8 11.00 Tf ET\nBT 31.19 665.67 Td (Helvetica IU) Tj ET 31.19 664.57 59.29 -0.55 re f\nBT /F9 11.00 Tf ET\nBT 158.74 665.67 Td (Times IU) Tj ET 158.74 664.57 40.63 -0.55 re f\nBT /F10 11.00 Tf ET\nBT 286.30 665.67 Td (Courier IU) Tj ET 286.30 664.57 66.00 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 665.67 Td (Symbol IU) Tj ET 413.86 664.57 52.51 -0.55 re f\nBT /F11 11.00 Tf ET\nBT 31.19 648.67 Td (Helvetica BIU) Tj ET 31.19 647.57 70.30 -0.55 re f\nBT /F12 11.00 Tf ET\nBT 158.74 648.67 Td (Times BIU) Tj ET 158.74 647.57 49.81 -0.55 re f\nBT /F13 11.00 Tf ET\nBT 286.30 648.67 Td (Courier BIU) Tj ET 286.30 647.57 72.60 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 648.67 Td (Symbol BIU) Tj ET 413.86 647.57 59.85 -0.55 re f\nBT /F11 11.00 Tf ET\nBT 31.19 631.66 Td (Helvetica UIB) Tj ET 31.19 630.56 70.30 -0.55 re f\nBT /F12 11.00 Tf ET\nBT 158.74 631.66 Td (Times UIB) Tj ET 158.74 630.56 49.81 -0.55 re f\nBT /F13 11.00 Tf ET\nBT 286.30 631.66 Td (Courier UIB) Tj ET 286.30 630.56 72.60 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 631.66 Td (Symbol UIB) Tj ET 413.86 630.56 59.85 -0.55 re f\nBT /F11 11.00 Tf ET\nBT 31.19 614.65 Td (Helvetica biu) Tj ET 31.19 613.55 67.86 -0.55 re f\nBT /F12 11.00 Tf ET\nBT 158.74 614.65 Td (Times biu) Tj ET 158.74 613.55 44.92 -0.55 re f\nBT /F13 11.00 Tf ET\nBT 286.30 614.65 Td (Courier biu) Tj ET 286.30 613.55 72.60 -0.55 re f\nBT /F4 11.00 Tf ET\nBT 413.86 614.65 Td (Symbol biu) Tj ET 413.86 613.55 57.25 -0.55 re f\nBT /F5 11.00 Tf ET\nBT 31.19 597.64 Td (Helvetica b) Tj ET\nBT /F6 11.00 Tf ET\nBT 158.74 597.64 Td (Times b) Tj ET\nBT /F7 11.00 Tf ET\nBT 286.30 597.64 Td (Courier b) Tj ET\nBT /F4 11.00 Tf ET\nBT 413.86 597.64 Td (Symbol b) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F2": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Roman",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F3": {
+                "subtype": "/Type1",
+                "base_font": "/Courier",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F4": {
+                "subtype": "/Type1",
+                "base_font": "/Symbol",
+                "encoding": null
+            },
+            "F5": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-Bold",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F6": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Bold",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F7": {
+                "subtype": "/Type1",
+                "base_font": "/Courier-Bold",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F8": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-Oblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F9": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Italic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F10": {
+                "subtype": "/Type1",
+                "base_font": "/Courier-Oblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F11": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica-BoldOblique",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F12": {
+                "subtype": "/Type1",
+                "base_font": "/Times-BoldItalic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F13": {
+                "subtype": "/Type1",
+                "base_font": "/Courier-BoldOblique",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

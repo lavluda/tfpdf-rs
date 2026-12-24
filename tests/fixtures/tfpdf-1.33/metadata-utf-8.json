@@ -1,0 +1,79 @@
+{
+    "name": "metadata-utf-8",
+    "calls": [
+        [
+            "SetTitle",
+            "\u017c\u00f3\u0142\u0107 SetTitle",
+            true
+        ],
+        [
+            "SetAuthor",
+            "\u017c\u00f3\u0142\u0107 SetAuthor",
+            true
+        ],
+        [
+            "SetSubject",
+            "\u017c\u00f3\u0142\u0107 SetSubject",
+            true
+        ],
+        [
+            "SetKeywords",
+            "\u017c\u00f3\u0142\u0107 SetKeywords",
+            true
+        ],
+        [
+            "SetCreator",
+            "\u017c\u00f3\u0142\u0107 SetCreator",
+            true
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\n"
+            }
+        ],
+        "metadata": {
+            "Producer": "tFPDF 1.33",
+            "Title": "\u00fe\u00ff\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000S\u0000e\u0000t\u0000T\u0000i\u0000t\u0000l\u0000e",
+            "Author": "\u00fe\u00ff\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000S\u0000e\u0000t\u0000A\u0000u\u0000t\u0000h\u0000o\u0000r",
+            "Subject": "\u00fe\u00ff\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000S\u0000e\u0000t\u0000S\u0000u\u0000b\u0000j\u0000e\u0000c\u0000t",
+            "Keywords": "\u00fe\u00ff\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000S\u0000e\u0000t\u0000K\u0000e\u0000y\u0000w\u0000o\u0000r\u0000d\u0000s",
+            "Creator": "\u00fe\u00ff\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000S\u0000e\u0000t\u0000C\u0000r\u0000e\u0000a\u0000t\u0000o\u0000r"
+        }
+    }
+}

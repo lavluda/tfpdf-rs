@@ -1,0 +1,19 @@
+{
+    "name": "error-image-wrong-name",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/png-named.jpg",
+            20,
+            30,
+            40
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Not a JPEG file: files/png-named.jpg"
+    }
+}

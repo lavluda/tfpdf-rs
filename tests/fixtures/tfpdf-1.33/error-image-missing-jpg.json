@@ -1,0 +1,16 @@
+{
+    "name": "error-image-missing-jpg",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/missing.jpg"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Missing or incorrect image file: files/missing.jpg"
+    }
+}

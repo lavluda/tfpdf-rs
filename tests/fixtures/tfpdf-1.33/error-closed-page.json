@@ -1,0 +1,18 @@
+{
+    "name": "error-closed-page",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Close"
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "tFPDF error: The document is closed"
+    }
+}

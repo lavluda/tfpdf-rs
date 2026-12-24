@@ -16,10 +16,14 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
-struct Reader(Document);
+/// `new_format` adds what only the recordings of tFPDF 1.33 hold.
+struct Reader {
+    pdf: Document,
+    new_format: bool,
+}
 
 /// `expected` decides only which optional groups the recorded values have.
-pub fn document(file: &[u8], password: &str, expected: &Value) -> Value {
+pub fn document(file: &[u8], password: &str, expected: &Value, new_format: bool) -> Value {
     let mut found = json!({});
     if expected.get("encryption").is_some() {
         found["encryption"] = encryption(file);
@@ -38,12 +42,19 @@ pub fn document(file: &[u8], password: &str, expected: &Value) -> Value {
         Document::load_mem(file).unwrap()
     };
     assert!(!pdf.is_encrypted());
-    let reader = Reader(pdf);
-    let pages: Vec<Value> = reader.0.page_iter().map(|id| reader.page(id)).collect();
-    found["pdf_version"] = json!(reader.0.version);
+    let reader = Reader { pdf, new_format };
+    let pages: Vec<Value> = reader.pdf.page_iter().map(|id| reader.page(id)).collect();
+    found["pdf_version"] = json!(reader.pdf.version);
     found["page_count"] = json!(pages.len());
     found["pages"] = Value::Array(pages);
     found["metadata"] = reader.metadata();
+    let catalog = reader.pdf.catalog().unwrap();
+    if let Some(action) = reader.entry(catalog, b"OpenAction") {
+        found["open_action"] = reader.destination(action);
+    }
+    if catalog.has(b"PageLayout") {
+        found["page_layout"] = reader.name(catalog, b"PageLayout");
+    }
     let resources = reader.resources();
     for (group, value) in [
         ("fonts", reader.fonts(resources)),
@@ -79,6 +90,14 @@ fn encryption(file: &[u8]) -> Value {
     })
 }
 
+/// Content with the usual filter, or without one.
+fn unpack(stream: &Stream) -> Vec<u8> {
+    match stream.dict.get(b"Filter") {
+        Ok(Object::Name(filter)) if filter == b"FlateDecode" => inflate(&stream.content),
+        _ => stream.content.clone(),
+    }
+}
+
 fn inflate(data: &[u8]) -> Vec<u8> {
     let mut plain = Vec::new();
     flate2::read::ZlibDecoder::new(data)
@@ -98,7 +117,7 @@ fn number(object: &Object) -> Value {
 
 impl Reader {
     fn follow<'a>(&'a self, object: &'a Object) -> &'a Object {
-        self.0.dereference(object).unwrap().1
+        self.pdf.dereference(object).unwrap().1
     }
 
     fn entry<'a>(&'a self, dictionary: &'a Dictionary, key: &[u8]) -> Option<&'a Object> {
@@ -125,7 +144,7 @@ impl Reader {
     }
 
     fn page(&self, id: lopdf::ObjectId) -> Value {
-        let page = self.0.get_dictionary(id).unwrap();
+        let page = self.pdf.get_dictionary(id).unwrap();
         let content = self.entry(page, b"Contents").unwrap().as_stream().unwrap();
         let links = self.entry(page, b"Annots").map_or(Vec::new(), |links| {
             links
@@ -135,15 +154,30 @@ impl Reader {
                 .map(|link| self.link(link))
                 .collect()
         });
-        json!({
+        let mut found = json!({
             "media_box": self.numbers(page.get(b"MediaBox").unwrap()),
             "links": links,
-            "content": latin1(&inflate(&content.content)),
-        })
+            "content": latin1(&unpack(content)),
+        });
+        if self.new_format {
+            if let Some(rotation) = self.entry(page, b"Rotate") {
+                found["rotate"] = number(rotation);
+            }
+            if let Some(group) = self.entry(page, b"Group") {
+                found["group"] = self.plain(group);
+            }
+            if content.dict.has(b"Filter") {
+                found["compressed"] = json!(true);
+            }
+        }
+        found
     }
 
     fn link(&self, link: &Object) -> Value {
         let link = self.follow(link).as_dict().unwrap();
+        if self.new_format {
+            return self.new_link(link);
+        }
         let action = self.dictionary(link, b"A");
         json!({
             "rect": self.numbers(link.get(b"Rect").unwrap()),
@@ -151,8 +185,36 @@ impl Reader {
         })
     }
 
+    fn new_link(&self, link: &Dictionary) -> Value {
+        let mut found = json!({ "rect": self.numbers(link.get(b"Rect").unwrap()) });
+        if let Some(target) = self.entry(link, b"Dest") {
+            let destination = self.destination(target);
+            found["page"] = destination["page"].clone();
+            found["destination"] = destination["destination"].clone();
+        } else {
+            let address = self.dictionary(link, b"A").get(b"URI").unwrap();
+            found["uri"] = json!(latin1(address.as_str().unwrap()));
+        }
+        let mut link = link.clone();
+        // A destination leads to the page and from there back to the link.
+        for key in ["Type", "Subtype", "Rect", "A", "Dest"] {
+            link.remove(key.as_bytes());
+        }
+        let entries = self.plain_entries(&link);
+        found["entries"] = entries;
+        found
+    }
+
+    fn destination(&self, target: &Object) -> Value {
+        let parts = target.as_array().unwrap();
+        let id = parts[0].as_reference().unwrap();
+        let page = self.pdf.page_iter().position(|page| page == id).unwrap() + 1;
+        let rest: Vec<Value> = parts[1..].iter().map(|part| self.plain(part)).collect();
+        json!({ "page": page, "destination": rest })
+    }
+
     fn metadata(&self) -> Value {
-        let information = self.dictionary(&self.0.trailer, b"Info");
+        let information = self.dictionary(&self.pdf.trailer, b"Info");
         let mut found = Map::new();
         for (key, value) in information.iter() {
             let value = latin1(value.as_str().unwrap());
@@ -166,7 +228,7 @@ impl Reader {
     }
 
     fn resources(&self) -> &Dictionary {
-        let pages = self.dictionary(self.0.catalog().unwrap(), b"Pages");
+        let pages = self.dictionary(self.pdf.catalog().unwrap(), b"Pages");
         self.dictionary(pages, b"Resources")
     }
 
@@ -209,6 +271,9 @@ impl Reader {
             "mask": mask,
             "data_base64": BASE64_STANDARD.encode(data),
         });
+        if self.new_format && entries.has(b"Decode") {
+            found["decode"] = json!(self.numbers(entries.get(b"Decode").unwrap()));
+        }
         match self.entry(entries, b"ColorSpace").unwrap() {
             Object::Array(space) => {
                 let name = |index: usize| format!("/{}", latin1(space[index].as_name().unwrap()));
@@ -216,7 +281,7 @@ impl Reader {
                 found["color_space"] = json!(name(0));
                 found["palette_base"] = json!(name(1));
                 found["palette_last_index"] = number(&space[2]);
-                found["palette_hex"] = json!(hex(&inflate(&palette.content)));
+                found["palette_hex"] = json!(hex(&unpack(palette)));
             }
             space => found["color_space"] = json!(format!("/{}", latin1(space.as_name().unwrap()))),
         }
@@ -229,13 +294,23 @@ impl Reader {
     fn template(&self, stream: &Stream) -> Value {
         let entries = &stream.dict;
         let numbers = |key: &[u8]| entries.get(key).ok().map(|object| self.numbers(object));
-        json!({
+        let pages = self.dictionary(self.pdf.catalog().unwrap(), b"Pages");
+        let resources = entries.get(b"Resources").unwrap();
+        let shared = resources == pages.get(b"Resources").unwrap();
+        let mut found = json!({
             "bbox": numbers(b"BBox"),
             "matrix": numbers(b"Matrix"),
-            "group": self.plain(entries.get(b"Group").unwrap()),
-            "resources": self.plain(entries.get(b"Resources").unwrap()),
-            "content": latin1(&inflate(&stream.content)),
-        })
+            "group": entries.get(b"Group").map_or(Value::Null, |group| self.plain(group)),
+            "resources": if shared { json!("shared") } else { self.plain(resources) },
+            "content": latin1(&unpack(stream)),
+        });
+        let filter = self
+            .entry(entries, b"Filter")
+            .map(|filter| self.plain(filter));
+        if let Some(filter) = filter.filter(|_| self.new_format) {
+            found["filter"] = filter;
+        }
+        found
     }
 
     /// An object with all references followed.
@@ -258,6 +333,10 @@ impl Reader {
     }
 
     fn plain_entries(&self, entries: &Dictionary) -> Value {
+        if self.new_format && entries.is_empty() {
+            // PHP writes an empty map as a list.
+            return json!([]);
+        }
         let entries = entries.iter();
         let plain = entries.map(|(key, value)| (latin1(key), self.plain(value)));
         Value::Object(plain.collect())

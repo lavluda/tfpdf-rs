@@ -1,0 +1,85 @@
+{
+    "name": "metadata-latin-1",
+    "note": "Without the flag the bytes are ISO 8859-1.",
+    "calls": [
+        [
+            "SetTitle",
+            {
+                "bytes_hex": "636166e9205365745469746c65"
+            }
+        ],
+        [
+            "SetAuthor",
+            {
+                "bytes_hex": "636166e920536574417574686f72"
+            }
+        ],
+        [
+            "SetSubject",
+            {
+                "bytes_hex": "636166e9205365745375626a656374"
+            }
+        ],
+        [
+            "SetKeywords",
+            {
+                "bytes_hex": "636166e9205365744b6579776f726473"
+            }
+        ],
+        [
+            "SetCreator",
+            {
+                "bytes_hex": "636166e92053657443726561746f72"
+            }
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\n"
+            }
+        ],
+        "metadata": {
+            "Producer": "tFPDF 1.33",
+            "Title": "\u00fe\u00ff\u0000c\u0000a\u0000f\u0000\u00e9\u0000 \u0000S\u0000e\u0000t\u0000T\u0000i\u0000t\u0000l\u0000e",
+            "Author": "\u00fe\u00ff\u0000c\u0000a\u0000f\u0000\u00e9\u0000 \u0000S\u0000e\u0000t\u0000A\u0000u\u0000t\u0000h\u0000o\u0000r",
+            "Subject": "\u00fe\u00ff\u0000c\u0000a\u0000f\u0000\u00e9\u0000 \u0000S\u0000e\u0000t\u0000S\u0000u\u0000b\u0000j\u0000e\u0000c\u0000t",
+            "Keywords": "\u00fe\u00ff\u0000c\u0000a\u0000f\u0000\u00e9\u0000 \u0000S\u0000e\u0000t\u0000K\u0000e\u0000y\u0000w\u0000o\u0000r\u0000d\u0000s",
+            "Creator": "\u00fe\u00ff\u0000c\u0000a\u0000f\u0000\u00e9\u0000 \u0000S\u0000e\u0000t\u0000C\u0000r\u0000e\u0000a\u0000t\u0000o\u0000r"
+        }
+    }
+}

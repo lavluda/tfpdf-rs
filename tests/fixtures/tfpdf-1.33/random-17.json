@@ -1,0 +1,987 @@
+{
+    "name": "random-17",
+    "document": [
+        "L",
+        "pt",
+        "Letter"
+    ],
+    "calls": [
+        [
+            "AliasNbPages"
+        ],
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "AddFont",
+            "Mono",
+            "I",
+            "DejaVuSansMono-Oblique.ttf",
+            true
+        ],
+        [
+            "AddFont",
+            "Mono",
+            "IB",
+            "DejaVuSansMono-BoldOblique.ttf",
+            true
+        ],
+        [
+            "AddLink"
+        ],
+        [
+            "AddLink"
+        ],
+        [
+            "AddPage",
+            "",
+            "A5",
+            0
+        ],
+        [
+            "SetLink",
+            1
+        ],
+        [
+            "SetLink",
+            2,
+            221.4907
+        ],
+        [
+            "SetFont",
+            "Mono",
+            "BI",
+            11.5
+        ],
+        [
+            "SetLineWidth",
+            1.423
+        ],
+        [
+            "SetLineWidth",
+            0.2608
+        ],
+        [
+            "SetFillColor",
+            91,
+            240,
+            54
+        ],
+        [
+            "Image",
+            "files/cmyk.jpg",
+            null,
+            28.0828,
+            -72,
+            141.018,
+            "",
+            ""
+        ],
+        [
+            "MultiCell",
+            181.2472,
+            15.9676,
+            "0 a \u2014 \u00dcbergr\u00f6\u00dfe 0 jumps 12.5% \\ \u2014 \\ jumps \u0431\u0443\u043b\u043e\u043a a jumps \u00dcbergr\u00f6\u00dfe \u00dcbergr\u00f6\u00dfe \u2014 I I a (x) \u017c\u00f3\u0142\u0107 \u00dcbergr\u00f6\u00dfe \u00dcbergr\u00f6\u00dfe",
+            "L",
+            "R",
+            true
+        ],
+        [
+            "SetDrawColor",
+            50,
+            68,
+            66
+        ],
+        [
+            "MultiCell",
+            101.6022,
+            24.8995,
+            "\u00dcbergr\u00f6\u00dfe I (x) 0 12.5% responsibility over (x) 0 I \u00dcbergr\u00f6\u00dfe \u00dcbergr\u00f6\u00dfe 0 responsibility over \\ I over (x) I 12.5% a {nb} \u017c\u00f3\u0142\u0107 12.5% a I responsibility 0 \u017c\u00f3\u0142\u0107 \\ \u00dcbergr\u00f6\u00dfe responsibility jumps \\ \u00dcbergr\u00f6\u00dfe \\",
+            "R",
+            "J",
+            false
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "",
+            8.75
+        ],
+        [
+            "SetLink",
+            2,
+            -1
+        ],
+        [
+            "Write",
+            15.9194,
+            "over 0 jumps \\ \u00dcbergr\u00f6\u00dfe \\ fox \u00dcbergr\u00f6\u00dfe \\ a \u0431\u0443\u043b\u043e\u043a responsibility a \\ responsibility 0 responsibility \\ {nb} 0 a \u2014 {nb} jumps",
+            1
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "U",
+            14.25
+        ],
+        [
+            "SetLineWidth",
+            1.44
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            169.9654,
+            0,
+            0,
+            "",
+            2
+        ],
+        [
+            "SetFont",
+            "Mono",
+            "BI",
+            12.75
+        ],
+        [
+            "Write",
+            19.2841,
+            "12.5% \\",
+            1
+        ],
+        [
+            "Text",
+            141.3836,
+            228.2712,
+            "\u017c\u00f3\u0142\u0107 over I"
+        ],
+        [
+            "Write",
+            25.4353,
+            "fox jumps responsibility jumps 0 over I jumps I \u2014 (x) (x) over 12.5% fox over \u2014 {nb} 0 over fox I \\ \u2014 \u017c\u00f3\u0142\u0107 fox",
+            "https://example.org/random"
+        ],
+        [
+            "MultiCell",
+            157.7877,
+            20.1345,
+            "responsibility over \u2014 \u017c\u00f3\u0142\u0107 a \u2014",
+            "L",
+            "C",
+            true
+        ],
+        [
+            "AddPage",
+            "P",
+            "",
+            90
+        ],
+        [
+            "SetLineWidth",
+            2.8998
+        ],
+        [
+            "Text",
+            117.0794,
+            451.7093,
+            "I"
+        ],
+        [
+            "SetFillColor",
+            95,
+            148,
+            176
+        ],
+        [
+            "MultiCell",
+            95.8139,
+            15.0463,
+            "responsibility 0 over fox \u00dcbergr\u00f6\u00dfe \u00dcbergr\u00f6\u00dfe 0 (x) 12.5% \u2014 responsibility a fox \\ a a a 0 a {nb} \u2014 responsibility 0 \u017c\u00f3\u0142\u0107 fox I \\",
+            "L",
+            "R",
+            true
+        ],
+        [
+            "SetFillColor",
+            153,
+            50,
+            85
+        ],
+        [
+            "SetXY",
+            66.9033,
+            39.4809
+        ],
+        [
+            "MultiCell",
+            195.4687,
+            25.1235,
+            "\\ (x) I a \u0431\u0443\u043b\u043e\u043a (x) a \\ a I I 12.5% over",
+            "R",
+            "C",
+            false
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            192.2031,
+            76.7991,
+            74.4746,
+            0,
+            "",
+            "https://example.org/random"
+        ],
+        [
+            "Write",
+            15.3156,
+            "12.5% (x) fox jumps \u2014 \\ \\ 12.5% \\ \u0431\u0443\u043b\u043e\u043a 0 over \u0431\u0443\u043b\u043e\u043a \u00dcbergr\u00f6\u00dfe {nb} \u0431\u0443\u043b\u043e\u043a",
+            2
+        ],
+        [
+            "Text",
+            129.977,
+            46.3918,
+            "(x) jumps a (x)"
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            null,
+            142.6649,
+            150.4318,
+            "",
+            ""
+        ]
+    ],
+    "header": [
+        [
+            "SetFont",
+            "Times",
+            "I",
+            8
+        ],
+        [
+            "SetLineWidth",
+            0.5669291338582678
+        ],
+        [
+            "Cell",
+            0,
+            14.173228346456694,
+            "Header {page} of {nb}",
+            "B",
+            1,
+            "R"
+        ]
+    ],
+    "footer": [
+        [
+            "SetY",
+            -34.01574803149607
+        ],
+        [
+            "SetFont",
+            "Courier",
+            "",
+            8
+        ],
+        [
+            "Cell",
+            0,
+            17.007874015748033,
+            "{page}",
+            0,
+            0,
+            "C"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "page": 0
+            },
+            {
+                "returns": 1,
+                "page": 0
+            },
+            {
+                "returns": 2,
+                "page": 0
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 122.36122834645671,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 122.36122834645671,
+                "page": 1
+            },
+            {
+                "x": 28.35,
+                "y": 266.61872834645663,
+                "page": 2
+            },
+            {
+                "x": 28.35,
+                "y": 266.61872834645663,
+                "page": 2
+            },
+            {
+                "x": 28.35,
+                "y": 266.61872834645663,
+                "page": 2
+            },
+            {
+                "x": 54.9675,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 54.9675,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 54.9675,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 54.9675,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 54.9675,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 108.696,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 108.696,
+                "y": 282.53812834645663,
+                "page": 2
+            },
+            {
+                "x": 427.47600000000006,
+                "y": 307.9734283464566,
+                "page": 2
+            },
+            {
+                "x": 28.35,
+                "y": 348.2424283464566,
+                "page": 2
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 42.5232283464567,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 238.1251283464567,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 238.1251283464567,
+                "page": 3
+            },
+            {
+                "x": 66.9033,
+                "y": 39.4809,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 89.7279,
+                "page": 3
+            },
+            {
+                "x": 28.35,
+                "y": 89.7279,
+                "page": 3
+            },
+            {
+                "x": 66.7275,
+                "y": 105.04350000000001,
+                "page": 3
+            },
+            {
+                "x": 66.7275,
+                "y": 105.04350000000001,
+                "page": 3
+            },
+            {
+                "x": 66.7275,
+                "y": 255.4753,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    420.94
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F4 8.00 Tf ET\n0.57 w\n28.35 378.42 m 566.93 378.42 l S BT 509.48 383.10 Td (Header 1 of 3) Tj ET\n0.57 w\nBT /F3 11.50 Tf ET\n1.42 w\n0.26 w\n0.357 0.941 0.212 rg\nq 16.00 0 0 141.02 28.35 251.84 cm /I1 Do Q\n28.35 378.42 181.25 -15.97 re f 28.35 378.42 m 28.35 362.45 l S q 0 g BT 47.53 366.98 Td (\u00000\u0000 \u0000a\u0000  \u0014\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u00000\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s) Tj ET Q\n28.35 362.45 181.25 -15.97 re f 28.35 362.45 m 28.35 346.48 l S q 0 g BT 33.69 351.02 Td (\u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000\\\\\u0000  \u0014\u0000 \u0000\\\\\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u00041\u0004C\u0004;\u0004>\u0004:\u0000 \u0000a) Tj ET Q\n28.35 346.48 181.25 -15.97 re f 28.35 346.48 m 28.35 330.51 l S q 0 g BT 33.69 335.05 Td (\u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) Tj ET Q\n28.35 330.51 181.25 -15.97 re f 28.35 330.51 m 28.35 314.55 l S q 0 g BT 95.99 319.08 Td ( \u0014\u0000 \u0000I\u0000 \u0000I\u0000 \u0000a\u0000 \u0000\\(\u0000x\u0000\\)\u0000 \u0001|\u0000\u00f3\u0001B\u0001\u0007) Tj ET Q\n28.35 314.55 181.25 -15.97 re f 28.35 314.55 m 28.35 298.58 l S q 0 g BT 75.23 303.11 Td (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) Tj ET Q\n0.196 0.267 0.259 RG\n19.779 Tw\n129.95 298.58 m 129.95 273.68 l S q 0 g BT 0 Tw 31.19 282.68 Td [(\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) -1719(\u0000 ) (\u0000I) ] TJ ET Q\n9.890 Tw\n129.95 273.68 m 129.95 248.78 l S q 0 g BT 0 Tw 31.19 257.78 Td [(\u0000\\(\u0000x\u0000\\)) -859(\u0000 ) (\u00000) -859(\u0000 ) (\u00001\u00002\u0000.\u00005\u0000%) ] TJ ET Q\n0 Tw\n129.95 248.78 m 129.95 223.88 l S q 0 g BT 31.19 232.88 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t) Tj ET Q\n4.285 Tw\n129.95 223.88 m 129.95 198.98 l S q 0 g BT 0 Tw 31.19 207.98 Td [(\u0000y) -372(\u0000 ) (\u0000o\u0000v\u0000e\u0000r) -372(\u0000 ) (\u0000\\(\u0000x\u0000\\)) -372(\u0000 ) (\u00000) ] TJ ET Q\n19.779 Tw\n129.95 198.98 m 129.95 174.08 l S q 0 g BT 0 Tw 31.19 183.08 Td [(\u0000I) -1719(\u0000 ) (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) ] TJ ET Q\n19.779 Tw\n129.95 174.08 m 129.95 149.18 l S q 0 g BT 0 Tw 31.19 158.18 Td [(\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) -1719(\u0000 ) (\u00000) ] TJ ET Q\n0 Tw\n129.95 149.18 m 129.95 124.28 l S q 0 g BT 31.19 133.28 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t) Tj ET Q\n8.901 Tw\n129.95 124.28 m 129.95 99.38 l S q 0 g BT 0 Tw 31.19 108.38 Td [(\u0000y) -773(\u0000 ) (\u0000o\u0000v\u0000e\u0000r) -773(\u0000 ) (\u0000\\\\) -773(\u0000 ) (\u0000I) ] TJ ET Q\n13.351 Tw\n129.95 99.38 m 129.95 74.48 l S q 0 g BT 0 Tw 31.19 83.48 Td [(\u0000o\u0000v\u0000e\u0000r) -1160(\u0000 ) (\u0000\\(\u0000x\u0000\\)) -1160(\u0000 ) (\u0000I) ] TJ ET Q\n6.428 Tw\n0 Tw\nBT /F5 8.00 Tf ET\nq 0 g BT 295.24 23.11 Td (1) Tj ET Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    420.94
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            31.19,
+                            150.74,
+                            547.73,
+                            141.99
+                        ],
+                        "page": 1,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            420.94,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            31.19,
+                            134.82,
+                            57.8,
+                            126.07
+                        ],
+                        "page": 1,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            420.94,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            54.97,
+                            250.97,
+                            63.97,
+                            244.97
+                        ],
+                        "page": 2,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            154.32,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            57.8,
+                            135.13,
+                            111.53,
+                            122.38
+                        ],
+                        "page": 1,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            420.94,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            111.53,
+                            132.06,
+                            549.03,
+                            119.31
+                        ],
+                        "uri": "https://example.org/random",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            31.19,
+                            106.62,
+                            430.31,
+                            93.87
+                        ],
+                        "uri": "https://example.org/random",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                ],
+                "content": "2 J\n0.26 w\nBT /F3 11.50 Tf ET\n0.196 0.267 0.259 RG\n0.357 0.941 0.212 rg\nBT /F4 8.00 Tf ET\n0.57 w\n28.35 378.42 m 566.93 378.42 l S q 0 g BT 509.48 383.10 Td (Header 2 of 3) Tj ET Q\n0.26 w\nBT /F3 11.50 Tf ET\n6.428 Tw\n129.95 378.42 m 129.95 353.52 l S q 0 g BT 0 Tw 31.19 362.52 Td [(\u00001\u00002\u0000.\u00005\u0000%) -558(\u0000 ) (\u0000a) -558(\u0000 ) (\u00003) ] TJ ET Q\n6.428 Tw\n129.95 353.52 m 129.95 328.62 l S q 0 g BT 0 Tw 31.19 337.62 Td [(\u0001|\u0000\u00f3\u0001B\u0001\u0007) -558(\u0000 ) (\u00001\u00002\u0000.\u00005\u0000%) -558(\u0000 ) (\u0000a) ] TJ ET Q\n0.000 Tw\n129.95 328.62 m 129.95 303.72 l S q 0 g BT 31.19 312.72 Td (\u0000I) Tj ET Q\n129.95 303.72 m 129.95 278.82 l S q 0 g BT 31.19 287.82 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t) Tj ET Q\n8.901 Tw\n129.95 278.82 m 129.95 253.92 l S q 0 g BT 0 Tw 31.19 262.92 Td [(\u0000y) -773(\u0000 ) (\u00000) -773(\u0000 ) (\u0001|\u0000\u00f3\u0001B\u0001\u0007) -773(\u0000 ) (\u0000\\\\) ] TJ ET Q\n0.000 Tw\n129.95 253.92 m 129.95 229.02 l S q 0 g BT 31.19 238.02 Td (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) Tj ET Q\n129.95 229.02 m 129.95 204.12 l S q 0 g BT 31.19 213.12 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t) Tj ET Q\n16.813 Tw\n129.95 204.12 m 129.95 179.22 l S q 0 g BT 0 Tw 31.19 188.22 Td [(\u0000y) -1461(\u0000 ) (\u0000j\u0000u\u0000m\u0000p\u0000s) -1461(\u0000 ) (\u0000\\\\) ] TJ ET Q\n0 Tw\n129.95 179.22 m 129.95 154.32 l S q 0 g BT 31.19 163.32 Td (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u0000\\\\) Tj ET Q\nBT /F1 8.75 Tf ET\nq 0 g BT 31.19 143.74 Td (\u0000o\u0000v\u0000e\u0000r\u0000 \u00000\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u0000\\\\\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u0000\\\\\u0000 \u0000f\u0000o\u0000x\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u0000\\\\\u0000 \u0000a\u0000 \u00041\u0004C\u0004;\u0004>\u0004:\u0000 \u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t\u0000y\u0000 \u0000a\u0000 \u0000\\\\\u0000 \u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t\u0000y\u0000 \u00000\u0000 \u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t\u0000y\u0000 \u0000\\\\\u0000 \u00003\u0000 \u00000\u0000 \u0000a\u0000  \u0014\u0000 \u00003) Tj ET Q\nq 0 g BT 31.19 127.82 Td (\u0000j\u0000u\u0000m\u0000p\u0000s) Tj ET Q\nBT /F1 14.25 Tf ET\n1.44 w\nq 9.00 0 0 6.00 54.97 244.97 cm /I2 Do Q\nBT /F3 12.75 Tf ET\nq 0 g BT 57.80 124.93 Td (\u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000\\\\) Tj ET Q\nq 0 g BT 141.38 192.67 Td (\u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000o\u0000v\u0000e\u0000r\u0000 \u0000I) Tj ET Q\nq 0 g BT 111.53 121.86 Td (\u0000f\u0000o\u0000x\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t\u0000y\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u00000\u0000 \u0000o\u0000v\u0000e\u0000r\u0000 \u0000I\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u0000I\u0000  \u0014\u0000 \u0000\\(\u0000x\u0000\\)\u0000 \u0000\\(\u0000x\u0000\\)) Tj ET Q\nq 0 g BT 31.19 96.42 Td (\u0000o\u0000v\u0000e\u0000r\u0000 \u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000f\u0000o\u0000x\u0000 \u0000o\u0000v\u0000e\u0000r\u0000  \u0014\u0000 \u00003\u0000 \u00000\u0000 \u0000o\u0000v\u0000e\u0000r\u0000 \u0000f\u0000o\u0000x\u0000 \u0000I\u0000 \u0000\\\\\u0000  \u0014\u0000 \u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000f\u0000o\u0000x) Tj ET Q\n427.48 112.97 157.79 -20.13 re f 427.48 112.97 m 427.48 92.83 l S q 0 g BT 433.45 99.07 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l\u0000i\u0000t\u0000y\u0000 \u0000o\u0000v\u0000e\u0000r) Tj ET Q\n427.48 92.83 157.79 -20.13 re f 427.48 92.83 m 427.48 72.70 l S q 0 g BT 467.99 78.94 Td ( \u0014\u0000 \u0001|\u0000\u00f3\u0001B\u0001\u0007\u0000 \u0000a\u0000  \u0014) Tj ET Q\nBT /F5 8.00 Tf ET\nq 0 g BT 295.24 23.11 Td (2) Tj ET Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    612.0,
+                    792.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            192.2,
+                            715.2,
+                            266.68,
+                            665.55
+                        ],
+                        "uri": "https://example.org/random",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            31.19,
+                            700.99,
+                            545.44,
+                            688.24
+                        ],
+                        "page": 2,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            154.32,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            31.19,
+                            685.67,
+                            69.56,
+                            672.92
+                        ],
+                        "page": 2,
+                        "destination": [
+                            "/XYZ",
+                            0,
+                            154.32,
+                            null
+                        ],
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                ],
+                "content": "2 J\n1.44 w\nBT /F3 12.75 Tf ET\n0.196 0.267 0.259 RG\n0.357 0.941 0.212 rg\nBT /F4 8.00 Tf ET\n0.57 w\n28.35 749.48 m 583.65 749.48 l S q 0 g BT 526.20 754.16 Td (Header 3 of 3) Tj ET Q\n1.44 w\nBT /F3 12.75 Tf ET\n2.90 w\nq 0 g BT 117.08 340.29 Td (\u0000I) Tj ET Q\n0.373 0.580 0.690 rg\n28.35 749.48 95.81 -15.05 re f 28.35 749.48 m 28.35 734.43 l S q 0 g BT 36.90 738.13 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l) Tj ET Q\n28.35 734.43 95.81 -15.05 re f 28.35 734.43 m 28.35 719.38 l S q 0 g BT 44.57 723.08 Td (\u0000i\u0000t\u0000y\u0000 \u00000\u0000 \u0000o\u0000v\u0000e\u0000r) Tj ET Q\n28.35 719.38 95.81 -15.05 re f 28.35 719.38 m 28.35 704.34 l S q 0 g BT 98.30 708.04 Td (\u0000f\u0000o\u0000x) Tj ET Q\n28.35 704.34 95.81 -15.05 re f 28.35 704.34 m 28.35 689.29 l S q 0 g BT 52.25 692.99 Td (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e) Tj ET Q\n28.35 689.29 95.81 -15.05 re f 28.35 689.29 m 28.35 674.25 l S q 0 g BT 36.90 677.94 Td (\u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u00000) Tj ET Q\n28.35 674.25 95.81 -15.05 re f 28.35 674.25 m 28.35 659.20 l S q 0 g BT 36.90 662.90 Td (\u0000\\(\u0000x\u0000\\)\u0000 \u00001\u00002\u0000.\u00005\u0000%\u0000  \u0014) Tj ET Q\n28.35 659.20 95.81 -15.05 re f 28.35 659.20 m 28.35 644.15 l S q 0 g BT 36.90 647.85 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l) Tj ET Q\n28.35 644.15 95.81 -15.05 re f 28.35 644.15 m 28.35 629.11 l S q 0 g BT 36.90 632.80 Td (\u0000i\u0000t\u0000y\u0000 \u0000a\u0000 \u0000f\u0000o\u0000x\u0000 \u0000\\\\) Tj ET Q\n28.35 629.11 95.81 -15.05 re f 28.35 629.11 m 28.35 614.06 l S q 0 g BT 52.25 617.76 Td (\u0000a\u0000 \u0000a\u0000 \u0000a\u0000 \u00000\u0000 \u0000a) Tj ET Q\n28.35 614.06 95.81 -15.05 re f 28.35 614.06 m 28.35 599.01 l S q 0 g BT 75.28 602.71 Td (\u00003\u0000  \u0014) Tj ET Q\n28.35 599.01 95.81 -15.05 re f 28.35 599.01 m 28.35 583.97 l S q 0 g BT 36.90 587.67 Td (\u0000r\u0000e\u0000s\u0000p\u0000o\u0000n\u0000s\u0000i\u0000b\u0000i\u0000l) Tj ET Q\n28.35 583.97 95.81 -15.05 re f 28.35 583.97 m 28.35 568.92 l S q 0 g BT 44.57 572.62 Td (\u0000i\u0000t\u0000y\u0000 \u00000\u0000 \u0001|\u0000\u00f3\u0001B\u0001\u0007) Tj ET Q\n28.35 568.92 95.81 -15.05 re f 28.35 568.92 m 28.35 553.87 l S q 0 g BT 67.60 557.57 Td (\u0000f\u0000o\u0000x\u0000 \u0000I\u0000 \u0000\\\\) Tj ET Q\n0.600 0.196 0.333 rg\n262.37 752.52 m 262.37 727.40 l S q 0 g BT 76.37 736.13 Td (\u0000\\\\\u0000 \u0000\\(\u0000x\u0000\\)\u0000 \u0000I\u0000 \u0000a\u0000 \u00041\u0004C\u0004;\u0004>\u0004:\u0000 \u0000\\(\u0000x\u0000\\)\u0000 \u0000a\u0000 \u0000\\\\) Tj ET Q\n262.37 727.40 m 262.37 702.27 l S q 0 g BT 103.23 711.01 Td (\u0000a\u0000 \u0000I\u0000 \u0000I\u0000 \u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000o\u0000v\u0000e\u0000r) Tj ET Q\nq 74.47 0 0 49.65 192.20 665.55 cm /I2 Do Q\nq 0 g BT 31.19 690.79 Td (\u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000\\(\u0000x\u0000\\)\u0000 \u0000f\u0000o\u0000x\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000  \u0014\u0000 \u0000\\\\\u0000 \u0000\\\\\u0000 \u00001\u00002\u0000.\u00005\u0000%\u0000 \u0000\\\\\u0000 \u00041\u0004C\u0004;\u0004>\u0004:\u0000 \u00000\u0000 \u0000o\u0000v\u0000e\u0000r\u0000 \u00041\u0004C\u0004;\u0004>\u0004:\u0000 \u0000\u00dc\u0000b\u0000e\u0000r\u0000g\u0000r\u0000\u00f6\u0000\u00df\u0000e\u0000 \u00003) Tj ET Q\nq 0 g BT 31.19 675.47 Td (\u00041\u0004C\u0004;\u0004>\u0004:) Tj ET Q\nq 0 g BT 129.98 745.61 Td (\u0000\\(\u0000x\u0000\\)\u0000 \u0000j\u0000u\u0000m\u0000p\u0000s\u0000 \u0000a\u0000 \u0000\\(\u0000x\u0000\\)) Tj ET Q\nq 142.66 0 0 150.43 66.73 536.52 cm /I2 Do Q\nBT /F5 8.00 Tf ET\nq 0 g BT 303.60 23.11 Td (3) Tj ET Q\n",
+                "rotate": 90
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSans",
+                "encoding": "/Identity-H",
+                "default_width": 600,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSans",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 4,
+                    "FontBBox": [
+                        -1021,
+                        -463,
+                        1793,
+                        1232
+                    ],
+                    "ItalicAngle": 0,
+                    "StemV": 87,
+                    "MissingWidth": 600
+                },
+                "widths_of_embedded_characters": {
+                    "32": 318,
+                    "33": 401,
+                    "34": 460,
+                    "35": 838,
+                    "36": 636,
+                    "37": 950,
+                    "38": 780,
+                    "39": 275,
+                    "40": 390,
+                    "41": 390,
+                    "42": 500,
+                    "43": 838,
+                    "44": 318,
+                    "45": 361,
+                    "46": 318,
+                    "47": 337,
+                    "48": 636,
+                    "49": 636,
+                    "50": 636,
+                    "51": 636,
+                    "52": 636,
+                    "53": 636,
+                    "54": 636,
+                    "55": 636,
+                    "56": 636,
+                    "57": 636,
+                    "92": 337,
+                    "97": 613,
+                    "98": 635,
+                    "101": 615,
+                    "102": 352,
+                    "103": 635,
+                    "105": 278,
+                    "106": 278,
+                    "108": 278,
+                    "109": 974,
+                    "110": 634,
+                    "111": 612,
+                    "112": 635,
+                    "114": 411,
+                    "115": 521,
+                    "116": 392,
+                    "117": 634,
+                    "118": 592,
+                    "120": 592,
+                    "121": 592,
+                    "123": 636,
+                    "125": 636,
+                    "220": 732,
+                    "223": 630,
+                    "246": 612,
+                    "1073": 617,
+                    "1082": 604,
+                    "1083": 639,
+                    "1086": 612,
+                    "1091": 592,
+                    "8212": 1000
+                },
+                "font_program_starts_with": "00010000"
+            },
+            "F2": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSansMono-Oblique",
+                "encoding": "/Identity-H",
+                "default_width": 602,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSansMono-Oblique",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 69,
+                    "FontBBox": [
+                        -403,
+                        -375,
+                        746,
+                        998
+                    ],
+                    "ItalicAngle": -11,
+                    "StemV": 87,
+                    "MissingWidth": 602
+                },
+                "widths_of_embedded_characters": {
+                    "32": 602,
+                    "33": 602,
+                    "34": 602,
+                    "35": 602,
+                    "36": 602,
+                    "37": 602,
+                    "38": 602,
+                    "39": 602,
+                    "40": 602,
+                    "41": 602,
+                    "42": 602,
+                    "43": 602,
+                    "44": 602,
+                    "45": 602,
+                    "46": 602,
+                    "47": 602,
+                    "48": 602,
+                    "49": 602,
+                    "50": 602,
+                    "51": 602,
+                    "52": 602,
+                    "53": 602,
+                    "54": 602,
+                    "55": 602,
+                    "56": 602,
+                    "57": 602
+                },
+                "font_program_starts_with": "00010000"
+            },
+            "F3": {
+                "subtype": "/Type0",
+                "base_font": "/MPDFAA+DejaVuSansMono-BoldOblique",
+                "encoding": "/Identity-H",
+                "default_width": 602,
+                "descriptor": {
+                    "FontName": "/MPDFAA+DejaVuSansMono-BoldOblique",
+                    "Ascent": 928,
+                    "Descent": -236,
+                    "CapHeight": 928,
+                    "Flags": 262213,
+                    "FontBBox": [
+                        -425,
+                        -394,
+                        808,
+                        1008
+                    ],
+                    "ItalicAngle": -11,
+                    "StemV": 165,
+                    "MissingWidth": 602
+                },
+                "widths_of_embedded_characters": {
+                    "32": 602,
+                    "33": 602,
+                    "34": 602,
+                    "35": 602,
+                    "36": 602,
+                    "37": 602,
+                    "38": 602,
+                    "39": 602,
+                    "40": 602,
+                    "41": 602,
+                    "42": 602,
+                    "43": 602,
+                    "44": 602,
+                    "45": 602,
+                    "46": 602,
+                    "47": 602,
+                    "48": 602,
+                    "49": 602,
+                    "50": 602,
+                    "51": 602,
+                    "52": 602,
+                    "53": 602,
+                    "54": 602,
+                    "55": 602,
+                    "56": 602,
+                    "57": 602,
+                    "73": 602,
+                    "92": 602,
+                    "97": 602,
+                    "98": 602,
+                    "101": 602,
+                    "102": 602,
+                    "103": 602,
+                    "105": 602,
+                    "106": 602,
+                    "108": 602,
+                    "109": 602,
+                    "110": 602,
+                    "111": 602,
+                    "112": 602,
+                    "114": 602,
+                    "115": 602,
+                    "116": 602,
+                    "117": 602,
+                    "118": 602,
+                    "120": 602,
+                    "121": 602,
+                    "123": 602,
+                    "125": 602,
+                    "220": 602,
+                    "223": 602,
+                    "243": 602,
+                    "246": 602,
+                    "263": 602,
+                    "322": 602,
+                    "380": 602,
+                    "1073": 602,
+                    "1082": 602,
+                    "1083": 602,
+                    "1086": 602,
+                    "1091": 602,
+                    "8212": 602
+                },
+                "font_program_starts_with": "00010000"
+            },
+            "F4": {
+                "subtype": "/Type1",
+                "base_font": "/Times-Italic",
+                "encoding": "/WinAnsiEncoding"
+            },
+            "F5": {
+                "subtype": "/Type1",
+                "base_font": "/Courier",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "images": {
+            "I1": {
+                "width": 16,
+                "height": 16,
+                "bits": 8,
+                "filter": "/DCTDecode",
+                "decode_parms": null,
+                "color_space": "/DeviceCMYK",
+                "mask": null,
+                "data_base64": "/9j/2wBDAAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAj/wAAUCAAQABAEAREAAhEAAxEABBEA/8QAHwAAAAAMAAAAAAAAAAAAAAAAAAECAwQFBgcICQoL/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAA4EAQACAAMABAAAPwB05mSYb4tC0LQtChKEoShLQtC0LR//2Q==",
+                "decode": [
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0
+                ]
+            },
+            "I2": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY="
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

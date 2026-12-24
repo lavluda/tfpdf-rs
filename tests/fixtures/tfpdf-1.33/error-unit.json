@@ -1,0 +1,12 @@
+{
+    "name": "error-unit",
+    "document": [
+        "P",
+        "km"
+    ],
+    "calls": [],
+    "expected": {
+        "fails_at_call": -1,
+        "error": "tFPDF error: Incorrect unit: km"
+    }
+}

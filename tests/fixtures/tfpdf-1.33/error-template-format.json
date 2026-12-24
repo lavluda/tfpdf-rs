@@ -1,0 +1,22 @@
+{
+    "name": "error-template-format",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "beginTemplate",
+            10,
+            10
+        ],
+        [
+            "setPageFormat",
+            "A4",
+            "P"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "The page format cannot be changed when writing to a template."
+    }
+}

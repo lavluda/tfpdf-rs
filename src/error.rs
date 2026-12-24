@@ -9,8 +9,18 @@ pub enum Error {
     NoPage,
     #[error("text needs a font, call set_font first")]
     NoFont,
-    #[error("a footer cannot start a page")]
-    PageInFooter,
+    #[error("a header or footer cannot start a page")]
+    PageInHook,
+    #[error("a template cannot hold pages, links or another page size")]
+    InTemplate,
+    #[error("begin_template and end_template must come in pairs")]
+    TemplatePair,
+    #[error("the link belongs to another document")]
+    UnknownLink,
+    #[error("an internal link has no place or opens a page that does not exist")]
+    LinkWithoutTarget,
+    #[error("the rotation of a page must be a multiple of 90, not {0}")]
+    InvalidRotation(i32),
     #[error("the font {family:?} has no style {style:?}")]
     UnknownFont {
         family: String,

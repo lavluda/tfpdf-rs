@@ -1,0 +1,18 @@
+{
+    "name": "error-import-box",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            1,
+            "PageBox"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Box name is invalid: \"PageBox\""
+    }
+}

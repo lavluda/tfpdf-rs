@@ -1,0 +1,139 @@
+{
+    "name": "header-below-limit",
+    "header": [
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "SetY",
+            285
+        ],
+        [
+            "Cell",
+            40,
+            20,
+            "no break here",
+            1,
+            1
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            null,
+            30,
+            20
+        ],
+        [
+            "SetY",
+            30
+        ]
+    ],
+    "footer": [
+        [
+            "SetY",
+            -5
+        ],
+        [
+            "Image",
+            "files/rgb.png",
+            null,
+            null,
+            30,
+            20
+        ],
+        [
+            "Cell",
+            40,
+            20,
+            "nor here"
+        ]
+    ],
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Text",
+            10,
+            50,
+            "font of the header"
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 30,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 30,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 30,
+                "page": 2
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 2,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n28.35 34.02 113.39 -56.69 re S BT 31.19 2.07 Td (no break here) Tj ET\nq 85.04 0 0 56.69 28.35 -79.37 cm /I1 Do Q\nBT 28.35 700.16 Td (font of the header) Tj ET\nq 85.04 0 0 56.69 28.35 -42.52 cm /I1 Do Q\nBT 31.19 -74.47 Td (nor here) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n28.35 34.02 113.39 -56.69 re S BT 31.19 2.07 Td (no break here) Tj ET\nq 85.04 0 0 56.69 28.35 -79.37 cm /I1 Do Q\nq 85.04 0 0 56.69 28.35 -42.52 cm /I1 Do Q\nBT 31.19 -74.47 Td (nor here) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "images": {
+            "I1": {
+                "width": 12,
+                "height": 8,
+                "bits": 8,
+                "filter": "/FlateDecode",
+                "decode_parms": {
+                    "Predictor": 15,
+                    "Colors": 3,
+                    "BitsPerComponent": 8,
+                    "Columns": 12
+                },
+                "color_space": "/DeviceRGB",
+                "mask": null,
+                "data_base64": "AAAAyBQAvigAtDwAqlAAoGQAlngAjIwAgqAAeLQAbsgAZNwAWgEAGcgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAABLyBRLvihLtDxLqlBLoGRLlnhLjIxLgqBLeLRLbshLZNxLWgEAZMgUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYCABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAABkAAACWyBSWviiWtDyWqlCWoGSWlniWjIyWgqCWeLSWbsiWZNyWWgEAr8gUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPYUAPY="
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

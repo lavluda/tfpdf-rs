@@ -1,0 +1,14 @@
+{
+    "name": "error-page-size",
+    "calls": [
+        [
+            "AddPage",
+            "",
+            "B5"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Unknown page size: b5"
+    }
+}

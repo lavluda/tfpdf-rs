@@ -1,11 +1,12 @@
 use crate::{Document, PageBreak, Result};
 
-type Footer = Box<dyn FnMut(&mut Document) -> Result<()> + Send>;
+type PageHook = Box<dyn FnMut(&mut Document) -> Result<()> + Send>;
 type BreakHook = Box<dyn FnMut(&mut Document) -> Result<PageBreak> + Send>;
 
 #[derive(Default)]
 pub(crate) struct Hooks {
-    footer: Slot<Footer>,
+    header: Slot<PageHook>,
+    footer: Slot<PageHook>,
     page_break: Slot<BreakHook>,
 }
 
@@ -38,12 +39,19 @@ impl<T> Slot<T> {
 }
 
 impl Hooks {
-    pub(crate) fn in_footer(&self) -> bool {
-        matches!(self.footer, Slot::Running)
+    /// If a header or footer is being drawn.
+    pub(crate) fn in_page_hook(&self) -> bool {
+        matches!(self.header, Slot::Running) || matches!(self.footer, Slot::Running)
     }
 }
 
 impl Document {
+    /// Sets the function that draws at the start of each page. The page goes on where it leaves x
+    /// and y. Font, colors and line width come back after it. No page break happens while it runs.
+    pub fn on_header(&mut self, header: impl FnMut(&mut Self) -> Result<()> + Send + 'static) {
+        self.hooks.header = Slot::Set(Box::new(header));
+    }
+
     /// Sets the function that draws at the end of each page. Font, colors and line width come back
     /// on the next page. No page break happens while it runs.
     pub fn on_footer(&mut self, footer: impl FnMut(&mut Self) -> Result<()> + Send + 'static) {
@@ -75,7 +83,7 @@ impl Document {
         };
         if decision == PageBreak::NewPage {
             let x = self.x;
-            self.start_page(self.orientation(), self.page_size())?;
+            self.start_page(self.orientation(), self.page_size(), self.rotation)?;
             self.x = x;
         }
         Ok(())
@@ -83,7 +91,8 @@ impl Document {
 
     /// Breaks the page when something of this height does not fit.
     pub(crate) fn make_room(&mut self, height: f64) -> Result<()> {
-        if self.y + height <= self.page_break_limit() || self.hooks.in_footer() {
+        let fits = self.y + height <= self.page_break_limit();
+        if fits || self.hooks.in_page_hook() || self.in_template() {
             return Ok(());
         }
         let (page, spacing) = (self.page_number(), self.word_spacing);
@@ -92,6 +101,18 @@ impl Document {
             self.set_word_spacing(spacing)?;
         }
         Ok(())
+    }
+
+    pub(crate) fn run_header(&mut self) -> Result<()> {
+        let Some(mut header) = self.hooks.header.start() else {
+            return Ok(());
+        };
+        let style = self.style.clone();
+        let result = header(self);
+        self.hooks.header.finish(header);
+        result?;
+        self.end_word_spacing()?;
+        self.restore_style(style)
     }
 
     pub(crate) fn run_footer(&mut self) -> Result<()> {

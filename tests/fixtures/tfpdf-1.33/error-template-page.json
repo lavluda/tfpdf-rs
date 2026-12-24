@@ -1,0 +1,17 @@
+{
+    "name": "error-template-page",
+    "calls": [
+        [
+            "beginTemplate",
+            10,
+            10
+        ],
+        [
+            "AddPage"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "Pages cannot be added when writing to a template."
+    }
+}

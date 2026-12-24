@@ -1,0 +1,19 @@
+{
+    "name": "error-image-gif",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "files/not-a-gif.gif",
+            20,
+            30,
+            40
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Missing or incorrect image file: files/not-a-gif.gif"
+    }
+}

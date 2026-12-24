@@ -1,0 +1,15 @@
+{
+    "name": "error-rotation",
+    "calls": [
+        [
+            "AddPage",
+            "",
+            "",
+            45
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Incorrect rotation value: 45"
+    }
+}

@@ -1,0 +1,658 @@
+{
+    "name": "import-links",
+    "note": "With the fourth argument, links to web addresses are copied. Other annotations are not.",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-links.pdf"
+        ],
+        [
+            "importPage",
+            1,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            2,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            3,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            4,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "UseImportedPage"
+        ],
+        [
+            "importPage",
+            5,
+            "CropBox",
+            true,
+            true
+        ],
+        [
+            "UseImportedPage"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "returns": 5,
+                "page": 0
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 1
+                },
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 3
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 5
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 2
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 7
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 3
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "returns": {
+                    "page_id_of_call": 9
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 4
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 5
+            }
+        ],
+        "pdf_version": "1.4",
+        "page_count": 5,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            60.0,
+                            120.0,
+                            160.0,
+                            90.0
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            100.0,
+                            300.0,
+                            200.0,
+                            250.0
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                100.0,
+                                300.0,
+                                200.0,
+                                300.0,
+                                100.0,
+                                250.0,
+                                200.0,
+                                250.0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            10.0,
+                            50.0,
+                            50.0,
+                            10.0
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL0 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    540.0,
+                    360.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            60.0,
+                            320.0,
+                            90.0,
+                            220.0
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            220.0,
+                            280.0,
+                            270.0,
+                            180.0
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                270.0,
+                                280.0,
+                                270.0,
+                                180.0,
+                                220.0,
+                                280.0,
+                                220.0,
+                                180.0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            -20.0,
+                            370.0,
+                            20.0,
+                            330.0
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL1 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    400.0,
+                    600.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            240.0,
+                            510.0,
+                            340.0,
+                            480.0
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            200.0,
+                            350.0,
+                            300.0,
+                            300.0
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                300.0,
+                                300.0,
+                                200.0,
+                                300.0,
+                                300.0,
+                                350.0,
+                                200.0,
+                                350.0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            350.0,
+                            590.0,
+                            390.0,
+                            550.0
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL2 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    540.0,
+                    360.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            450.0,
+                            140.0,
+                            480.0,
+                            40.0
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            270.0,
+                            180.0,
+                            320.0,
+                            80.0
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                270.0,
+                                80.0,
+                                270.0,
+                                180.0,
+                                320.0,
+                                80.0,
+                                320.0,
+                                180.0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            520.0,
+                            30.0,
+                            560.0,
+                            -10.0
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL3 Do Q\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    360.0,
+                    540.0
+                ],
+                "links": [
+                    {
+                        "rect": [
+                            40.0,
+                            90.0,
+                            140.0,
+                            60.0
+                        ],
+                        "uri": "https://example.org/a?b=(c)",
+                        "entries": {
+                            "Border": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "C": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "H": "/I",
+                            "F": 4
+                        }
+                    },
+                    {
+                        "rect": [
+                            80.0,
+                            270.0,
+                            180.0,
+                            220.0
+                        ],
+                        "uri": "https://example.org/quad",
+                        "entries": {
+                            "BS": {
+                                "W": 1,
+                                "S": "/U",
+                                "D": [
+                                    3,
+                                    2
+                                ]
+                            },
+                            "QuadPoints": [
+                                80.0,
+                                270.0,
+                                180.0,
+                                270.0,
+                                80.0,
+                                220.0,
+                                180.0,
+                                220.0
+                            ]
+                        }
+                    },
+                    {
+                        "rect": [
+                            -10.0,
+                            20.0,
+                            30.0,
+                            -20.0
+                        ],
+                        "uri": "https://example.org/hex",
+                        "entries": []
+                    }
+                ],
+                "content": "2 J\n0.57 w\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 0.0000 cm /TPL4 Do Q\n"
+            }
+        ],
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": null,
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL1": {
+                "bbox": [
+                    20,
+                    30,
+                    380,
+                    570
+                ],
+                "matrix": [
+                    0,
+                    -1,
+                    1,
+                    0,
+                    -30,
+                    380
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL2": {
+                "bbox": [
+                    0,
+                    0,
+                    400,
+                    600
+                ],
+                "matrix": [
+                    -1,
+                    0,
+                    0,
+                    -1,
+                    400,
+                    600
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL3": {
+                "bbox": [
+                    20,
+                    30,
+                    380,
+                    570
+                ],
+                "matrix": [
+                    0,
+                    1,
+                    -1,
+                    0,
+                    570,
+                    -20
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            },
+            "TPL4": {
+                "bbox": [
+                    20,
+                    30,
+                    380,
+                    570
+                ],
+                "matrix": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    -20,
+                    -30
+                ],
+                "group": {
+                    "Type": "/Group",
+                    "S": "/Transparency"
+                },
+                "resources": {
+                    "Font": {
+                        "F1": {
+                            "Type": "/Font",
+                            "Subtype": "/Type1",
+                            "BaseFont": "/Helvetica",
+                            "Encoding": "/WinAnsiEncoding"
+                        }
+                    }
+                },
+                "content": "BT /F1 18 Tf 60 100 Td (Links) Tj ET",
+                "filter": "/FlateDecode"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

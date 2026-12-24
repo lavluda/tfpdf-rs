@@ -1,0 +1,23 @@
+{
+    "name": "error-import-no-page",
+    "calls": [
+        [
+            "setSourceFile",
+            "files/source-boxes.pdf"
+        ],
+        [
+            "importPage",
+            1
+        ],
+        [
+            "useTemplate",
+            {
+                "result_of": 1
+            }
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "tFPDF error: No page has been added yet"
+    }
+}

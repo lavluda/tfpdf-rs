@@ -1,0 +1,25 @@
+{
+    "name": "error-template-link",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "beginTemplate",
+            10,
+            10
+        ],
+        [
+            "Link",
+            1,
+            1,
+            1,
+            1,
+            "https://example.org/"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 2,
+        "error": "Links cannot be set when writing to a template."
+    }
+}

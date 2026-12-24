@@ -1,4 +1,4 @@
-use crate::{Error, Result};
+use crate::{Error, Result, Rules};
 use std::fmt;
 use std::sync::Arc;
 use ttf_parser::{Face, GlyphId};
@@ -79,14 +79,13 @@ impl Font {
         found.filter(|(glyph, _)| *glyph != 0)
     }
 
-    pub(crate) fn width(&self, character: char) -> u16 {
+    pub(crate) fn width(&self, character: char, rules: Rules) -> u16 {
         match u32::from(character) {
             code if code < CODES => u16::try_from(code)
                 .ok()
                 .and_then(|code| self.glyph(code))
                 .map_or(0, |(_, width)| width),
-            // Recorded for characters without a glyph. The font code cannot show the others either.
-            code if code < 2 * CODES => 0,
+            code if code < 2 * CODES => rules.supplementary_width(self.0.metrics.default_width),
             _ => self.0.metrics.default_width,
         }
     }

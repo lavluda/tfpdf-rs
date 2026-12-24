@@ -1,0 +1,14 @@
+{
+    "name": "error-layout",
+    "calls": [
+        [
+            "SetDisplayMode",
+            "real",
+            "three"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 0,
+        "error": "tFPDF error: Incorrect layout display mode: three"
+    }
+}

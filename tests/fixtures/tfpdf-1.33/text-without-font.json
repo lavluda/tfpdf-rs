@@ -1,0 +1,79 @@
+{
+    "name": "text-without-font",
+    "note": "Only an empty cell works without a font.",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            "",
+            1,
+            1
+        ],
+        [
+            "Cell",
+            40,
+            8,
+            null,
+            1,
+            1
+        ],
+        [
+            "GetPageWidth"
+        ],
+        [
+            "GetPageHeight"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 26.00125,
+                "page": 1
+            },
+            {
+                "returns": 210.0015555555555,
+                "x": 10.001249999999999,
+                "y": 26.00125,
+                "page": 1
+            },
+            {
+                "returns": 297.0000833333333,
+                "x": 10.001249999999999,
+                "y": 26.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\n28.35 813.54 113.39 -22.68 re S \n28.35 790.86 113.39 -22.68 re S \n"
+            }
+        ],
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

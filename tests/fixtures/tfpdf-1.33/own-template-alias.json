@@ -1,0 +1,129 @@
+{
+    "name": "own-template-alias",
+    "note": "The alias for the number of pages stays as it is inside a template.",
+    "calls": [
+        [
+            "AliasNbPages"
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "beginTemplate",
+            40,
+            20
+        ],
+        [
+            "Text",
+            1,
+            5,
+            "{nb}"
+        ],
+        [
+            "endTemplate"
+        ],
+        [
+            "useTemplate",
+            0
+        ],
+        [
+            "Text",
+            1,
+            5,
+            "{nb}"
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 0,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 0,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": {
+                    "width": 40,
+                    "height": 20,
+                    "orientation": "L"
+                },
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nq 0 J 1 w 0 j 0 G 0 g 1.0000 0 0 1.0000 0.0000 785.1971 cm /TPL0 Do Q\nBT 2.83 827.72 Td (1) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "templates": {
+            "TPL0": {
+                "bbox": [
+                    0,
+                    0,
+                    113.39,
+                    56.69
+                ],
+                "matrix": null,
+                "group": null,
+                "resources": "shared",
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\nBT 2.83 42.52 Td ({nb}) Tj ET\n"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

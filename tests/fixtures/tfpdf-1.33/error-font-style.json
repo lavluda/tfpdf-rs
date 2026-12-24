@@ -1,0 +1,22 @@
+{
+    "name": "error-font-style",
+    "calls": [
+        [
+            "AddFont",
+            "DejaVu",
+            "",
+            "DejaVuSans.ttf",
+            true
+        ],
+        [
+            "SetFont",
+            "DejaVu",
+            "B",
+            12
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Undefined font: dejavu B"
+    }
+}

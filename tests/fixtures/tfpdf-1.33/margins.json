@@ -1,0 +1,228 @@
+{
+    "name": "margins",
+    "calls": [
+        [
+            "SetMargins",
+            20,
+            30
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "SetFont",
+            "Helvetica",
+            "",
+            12
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "right is left",
+            1,
+            1
+        ],
+        [
+            "SetMargins",
+            40,
+            50,
+            60
+        ],
+        [
+            "GetX"
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "x did not move",
+            1,
+            1
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "new margins",
+            1,
+            1
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "top",
+            1,
+            1
+        ],
+        [
+            "SetMargins",
+            0,
+            0
+        ],
+        [
+            "AddPage"
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "none",
+            1,
+            1
+        ],
+        [
+            "SetLeftMargin",
+            15
+        ],
+        [
+            "SetRightMargin",
+            25
+        ],
+        [
+            "SetTopMargin",
+            35
+        ],
+        [
+            "Write",
+            8,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. "
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "page": 0
+            },
+            {
+                "x": 20,
+                "y": 30,
+                "page": 1
+            },
+            {
+                "x": 20,
+                "y": 30,
+                "page": 1
+            },
+            {
+                "x": 20,
+                "y": 38,
+                "page": 1
+            },
+            {
+                "x": 20,
+                "y": 38,
+                "page": 1
+            },
+            {
+                "returns": 20,
+                "x": 20,
+                "y": 38,
+                "page": 1
+            },
+            {
+                "x": 40,
+                "y": 46,
+                "page": 1
+            },
+            {
+                "x": 40,
+                "y": 54,
+                "page": 1
+            },
+            {
+                "x": 40,
+                "y": 50,
+                "page": 2
+            },
+            {
+                "x": 40,
+                "y": 58,
+                "page": 2
+            },
+            {
+                "x": 40,
+                "y": 58,
+                "page": 2
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "page": 3
+            },
+            {
+                "x": 0,
+                "y": 8,
+                "page": 3
+            },
+            {
+                "x": 15,
+                "y": 8,
+                "page": 3
+            },
+            {
+                "x": 15,
+                "y": 8,
+                "page": 3
+            },
+            {
+                "x": 15,
+                "y": 8,
+                "page": 3
+            },
+            {
+                "x": 42.99926666666665,
+                "y": 24,
+                "page": 3
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 3,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n56.69 756.85 481.89 -22.68 re S BT 59.53 741.91 Td (right is left) Tj ET\n56.69 734.17 368.51 -22.68 re S BT 59.53 719.23 Td (x did not move) Tj ET\n113.39 711.50 311.82 -22.68 re S BT 116.22 696.56 Td (new margins) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n113.39 700.16 311.82 -22.68 re S BT 116.22 685.22 Td (top) Tj ET\n"
+            },
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 12.00 Tf ET\n0.00 841.89 595.28 -22.68 re S BT 2.83 826.95 Td (none) Tj ET\nBT 45.35 804.27 Td (The quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near the) Tj ET\nBT 45.35 781.60 Td (river\\\\bank. The quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near) Tj ET\nBT 45.35 758.92 Td (the river\\\\bank. ) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "subtype": "/Type1",
+                "base_font": "/Helvetica",
+                "encoding": "/WinAnsiEncoding"
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

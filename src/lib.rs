@@ -1,5 +1,6 @@
 #![doc = include_str!("../README.md")]
 
+mod annotation;
 mod copy;
 mod core_font;
 mod core_widths;
@@ -12,21 +13,29 @@ mod font;
 mod guard;
 mod hooks;
 mod image;
+mod link;
 mod number;
 mod output;
 mod picture;
 mod protection;
+mod rules;
 mod source;
+mod template;
 mod text;
 mod types;
+mod view;
+mod xobject;
 
 pub use document::Document;
 pub use error::{Error, Result};
 pub use font::Font;
 pub use image::Image;
-pub use picture::Template;
-pub use source::SourcePdf;
+pub use link::{Link, LinkId};
+pub use rules::Rules;
+pub use source::{Import, PageBox, SourcePdf};
+pub use template::Template;
 pub use types::{
-    Align, Border, Cell, Color, CreationDate, FontStyle, Next, Orientation, PageBreak, PageSize,
-    Paint, Permission, Sides, Unit,
+    Align, Border, Cell, Color, CreationDate, FontStyle, InfoText, Next, Orientation, PageBreak,
+    PageSize, Paint, Permission, Setup, Sides, Unit,
 };
+pub use view::{Layout, Zoom};

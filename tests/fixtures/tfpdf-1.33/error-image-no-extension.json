@@ -1,0 +1,16 @@
+{
+    "name": "error-image-no-extension",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "Image",
+            "name"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Image file has no extension and no type was specified: name"
+    }
+}
