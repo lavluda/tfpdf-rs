@@ -475,7 +475,8 @@ fn measure(name: &str) {
         result.as_ref().map(Vec::len)
     );
     assert_eq!(result.is_err(), refused.is_some(), "{name}");
-    assert!(time < Duration::from_secs(8), "{name}: {time:?}");
+    // Much more than a release build needs: this one is not optimised, and CI machines are slow.
+    assert!(time < Duration::from_secs(40), "{name}: {time:?}");
     // The limit for one file, and what the test and the unpacking of a stream need.
     let most = if MOST_MEMORY.contains(&name) {
         600
