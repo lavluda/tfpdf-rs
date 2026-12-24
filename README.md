@@ -1,5 +1,12 @@
 # tfpdf-rs
 
+[![CI](https://github.com/lavluda/tfpdf-rs/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lavluda/tfpdf-rs/actions/workflows/test.yml)
+[![Version](https://img.shields.io/github/v/tag/lavluda/tfpdf-rs?label=version&sort=semver)](https://github.com/lavluda/tfpdf-rs/tags)
+[![Rust version](https://img.shields.io/badge/rust-1.85%2B-orange)](https://github.com/lavluda/tfpdf-rs/blob/main/Cargo.toml)
+[![License](https://img.shields.io/github/license/lavluda/tfpdf-rs)](https://github.com/lavluda/tfpdf-rs/blob/main/LICENSE)
+[![Dependencies](https://deps.rs/repo/github/lavluda/tfpdf-rs/status.svg)](https://deps.rs/repo/github/lavluda/tfpdf-rs)
+[![Open issues](https://img.shields.io/github/issues/lavluda/tfpdf-rs)](https://github.com/lavluda/tfpdf-rs/issues)
+
 Create PDF reports in Rust: text with automatic line and page breaks, tables of cells, images,
 Unicode fonts, and pages of existing PDF files as the background.
 
