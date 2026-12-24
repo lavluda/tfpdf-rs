@@ -1,57 +1,55 @@
 # tfpdf-rs
 
-Write PDF files in Rust with the same page content that a PHP program gets from tFPDF with page
-import (FPDI) and password protection.
+Create PDF reports in Rust: text with automatic line and page breaks, tables of cells, images,
+Unicode fonts, and pages of existing PDF files as the background.
 
-Use it when a Rust program must give the same reports as a PHP program: the same positions, line
-breaks, justified text and drawing operators, byte for byte.
+You place everything yourself, in millimetres. There is no HTML and no layout engine, so the same
+input always gives the same page.
 
 ```toml
 [dependencies]
 tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.1.0" }
 ```
 
-```rust
+```rust,no_run
 use tfpdf::{
     Align, Border, Cell, Color, CreationDate, Document, Font, FontStyle, Next, PageBreak, SourcePdf,
 };
 
-# fn main() -> Result<(), Box<dyn std::error::Error>> {
-# let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/files");
-# std::env::set_current_dir(folder)?;
-let dejavu = Font::from_bytes(std::fs::read("DejaVuSans.ttf")?)?;
-let design = SourcePdf::from_bytes(&std::fs::read("template-1.4.pdf")?)?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let dejavu = Font::from_bytes(std::fs::read("DejaVuSans.ttf")?)?;
+    let design = SourcePdf::from_bytes(&std::fs::read("template-1.4.pdf")?)?;
 
-let mut pdf = Document::new(CreationDate::new(2024, 5, 31, 12, 0, 0)?);
-pdf.add_font("DejaVu", FontStyle::Regular, &dejavu);
-pdf.set_font("DejaVu", FontStyle::Regular, 11.0)?;
+    let mut pdf = Document::new(CreationDate::new(2024, 5, 31, 12, 0, 0)?);
+    pdf.add_font("DejaVu", FontStyle::Regular, &dejavu);
+    pdf.set_font("DejaVu", FontStyle::Regular, 11.0)?;
 
-pdf.on_footer(|pdf| {
-    pdf.set_xy(0.0, -15.0);
-    let number = format!("{:02}", pdf.page_number());
-    pdf.cell(0.0, 5.0, number, Cell { align: Align::Center, ..Cell::default() })
-});
+    pdf.on_footer(|pdf| {
+        pdf.set_xy(0.0, -15.0);
+        let number = format!("{:02}", pdf.page_number());
+        pdf.cell(0.0, 5.0, number, Cell { align: Align::Center, ..Cell::default() })
+    });
 
-// Two columns: the first break goes to the second column, the next one to a new page.
-let mut column = 0;
-pdf.on_page_break(move |pdf| {
-    column = 1 - column;
-    pdf.set_xy(if column == 0 { 10.0 } else { 110.0 }, 40.0);
-    Ok(if column == 0 { PageBreak::NewPage } else { PageBreak::Stay })
-});
+    // Two columns: the first break goes to the second column, the next one to a new page.
+    let mut column = 0;
+    pdf.on_page_break(move |pdf| {
+        column = 1 - column;
+        pdf.set_xy(if column == 0 { 10.0 } else { 110.0 }, 40.0);
+        Ok(if column == 0 { PageBreak::NewPage } else { PageBreak::Stay })
+    });
 
-pdf.add_page(None, None)?;
-let template = pdf.import_page(&design, 1)?;
-pdf.use_template(&template, 0.0, 0.0, 0.0, 0.0)?;
+    pdf.add_page(None, None)?;
+    let template = pdf.import_page(&design, 1)?;
+    pdf.use_template(&template, 0.0, 0.0, 0.0, 0.0)?;
 
-pdf.set_text_color(Color::rgb(90, 0, 0));
-pdf.cell(0.0, 10.0, "Zażółć gęślą jaźń", Cell { next: Next::Line, ..Cell::default() })?;
-pdf.multi_cell(90.0, 6.0, "A long text. ".repeat(200), Border::None, Align::Justify, false)?;
+    pdf.set_text_color(Color::rgb(90, 0, 0));
+    pdf.cell(0.0, 10.0, "Zażółć gęślą jaźń", Cell { next: Next::Line, ..Cell::default() })?;
+    pdf.multi_cell(90.0, 6.0, "A long text. ".repeat(200), Border::None, Align::Justify, false)?;
 
-let file: Vec<u8> = pdf.finish()?;
-assert!(file.starts_with(b"%PDF-1.4"));
-# Ok(())
-# }
+    let file: Vec<u8> = pdf.finish()?;
+    std::fs::write("report.pdf", file)?;
+    Ok(())
+}
 ```
 
 `on_footer` takes a function that draws at the end of each page. `on_page_break` takes a function
@@ -70,10 +68,9 @@ page follows.
 - Web links, document information, RC4 protection with 40 bits
 
 The names follow Rust. `write_text` is `Write`, and `finish` is `Output`. `set_y` moves x to the
-left margin as in PHP, and `set_y_only` does not.
+left margin, and `set_y_only` does not.
 
-RC4 with 40 bits is easy to break. It is here because the PHP program writes it, not to keep a
-secret.
+RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a secret.
 
 ## Not supported
 
@@ -84,7 +81,10 @@ secret.
 - Right-to-left text, ligatures and other text shaping
 - Form fields, comments and links of a source page
 
-## Compared with PHP
+## Compatible with tFPDF
+
+The pages are the same, byte for byte, as those of the PHP library tFPDF with FPDI. A program that
+moves from PHP to Rust keeps its reports unchanged.
 
 `tests/fixtures/cases` holds 141 recorded cases, with random ones, and `SPEC.md` describes the
 behaviour. All 141 give the same page content byte for byte, the same positions after each call, and
