@@ -43,7 +43,10 @@ fn add_unicode_font(
         let Some((glyph, width)) = font.glyph(code) else {
             continue;
         };
-        let slot = code_to_glyph.chunks_exact_mut(2).nth(usize::from(code));
+        let slot = code_to_glyph
+            .as_chunks_mut::<2>()
+            .0
+            .get_mut(usize::from(code));
         if let Some(slot) = slot {
             slot.copy_from_slice(&subset.remap(glyph).to_be_bytes());
         }

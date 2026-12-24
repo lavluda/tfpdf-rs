@@ -62,10 +62,10 @@ impl Layout {
 impl Document {
     /// Sets how a viewer shows the file at the start.
     pub fn set_display_mode(&mut self, zoom: Zoom, layout: Layout) -> Result<()> {
-        if let Zoom::Percent(percent) = zoom {
-            if !percent.is_finite() || percent < 0.0 {
-                return Err(Error::InvalidNumber);
-            }
+        if let Zoom::Percent(percent) = zoom
+            && (!percent.is_finite() || percent < 0.0)
+        {
+            return Err(Error::InvalidNumber);
         }
         self.view = (zoom, layout);
         Ok(())

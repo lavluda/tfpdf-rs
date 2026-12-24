@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         # The first one is `rust-version` in Cargo.toml.
-        rust: ["1.85", "stable"]
+        rust: ["1.88", "stable"]
     env:
       RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
     steps:

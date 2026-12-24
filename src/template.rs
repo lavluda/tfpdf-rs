@@ -295,11 +295,10 @@ fn moved(link: &SourceLink, page: &SourcePage, [sx, sy, left, bottom]: [f64; 4])
     };
     let [x1, y1, x2, y2] = link.rectangle;
     let ((x1, y1), (x2, y2)) = (place(x1, y1), place(x2, y2));
-    let points = link.quads.chunks_exact(2);
-    let quads = points.flat_map(|point| match point {
-        [x, y] => <[f64; 2]>::from(place(*x, *y)),
-        _ => [0.0; 2],
-    });
+    let (points, _) = link.quads.as_chunks::<2>();
+    let quads = points
+        .iter()
+        .flat_map(|&[x, y]| <[f64; 2]>::from(place(x, y)));
     Area {
         rectangle: [x1.min(x2), y1.max(y2), x1.max(x2), y1.min(y2)],
         opens: Opens::Copied {

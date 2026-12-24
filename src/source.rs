@@ -264,10 +264,10 @@ impl SourcePdf {
     fn content(&self, page: &Dictionary, rules: Rules) -> Result<Content> {
         let mut parts = Vec::new();
         let mut contents = self.entry(page, b"Contents");
-        if let Some(Object::Array(streams)) = contents {
-            if let [stream] = streams.as_slice() {
-                contents = Some(self.pdf().dereference(stream)?.1);
-            }
+        if let Some(Object::Array(streams)) = contents
+            && let [stream] = streams.as_slice()
+        {
+            contents = Some(self.pdf().dereference(stream)?.1);
         }
         match contents {
             None => {}

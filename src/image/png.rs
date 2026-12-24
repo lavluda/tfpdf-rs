@@ -190,7 +190,7 @@ impl Header {
 }
 
 fn palette(colors: Vec<u8>) -> Result<ColorSpace> {
-    if colors.is_empty() || colors.len() > 256 * 3 || colors.len() % 3 != 0 {
+    if colors.is_empty() || colors.len() > 256 * 3 || !colors.len().is_multiple_of(3) {
         return Err(Error::InvalidImage("the PNG palette is missing or damaged"));
     }
     Ok(ColorSpace::Indexed(colors))
