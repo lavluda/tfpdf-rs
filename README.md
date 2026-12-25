@@ -7,16 +7,26 @@
 [![Dependencies](https://deps.rs/repo/github/lavluda/tfpdf-rs/status.svg)](https://deps.rs/repo/github/lavluda/tfpdf-rs)
 [![Open issues](https://img.shields.io/github/issues/lavluda/tfpdf-rs)](https://github.com/lavluda/tfpdf-rs/issues)
 
-Create PDF reports in Rust: text with automatic line and page breaks, tables of cells, images,
+**Create PDF reports in Rust.**
+
+[Install](#install) · [Quick start](#quick-start) · [Supported](#supported) · [Not supported](#not-supported) · [Compatible with tFPDF](#compatible-with-tfpdf) · [License](#license)
+
+Text with automatic line and page breaks, tables of cells, images,
 Unicode fonts, and pages of existing PDF files as the background.
 
 You place everything yourself, in millimetres. There is no HTML and no layout engine, so the same
 input always gives the same page.
 
+## Install
+
 ```toml
 [dependencies]
 tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.2.1" }
 ```
+
+Requires Rust 1.88 or later.
+
+## Quick start
 
 ```rust,no_run
 use tfpdf::{
@@ -132,8 +142,13 @@ This is an independent implementation of the recorded behaviour, not a translati
 official tFPDF, FPDF or FPDI project.
 The rules for cells and line breaks come from [FPDF](http://www.fpdf.org) by Olivier Plathey.
 
-## Licence
+## Contributing
 
-MIT. The fonts `DejaVuSans.ttf`, `DejaVuSansMono-Oblique.ttf` and `DejaVuSansMono-BoldOblique.ttf` in
+Bug reports and pull requests are welcome. For a large change, please
+[open an issue](https://github.com/lavluda/tfpdf-rs/issues) first. Run `cargo test` before you send a pull request.
+
+## License
+
+[MIT](https://github.com/lavluda/tfpdf-rs/blob/main/LICENSE). The fonts `DejaVuSans.ttf`, `DejaVuSansMono-Oblique.ttf` and `DejaVuSansMono-BoldOblique.ttf` in
 `tests/fixtures/files` are only for the tests and have their own free licence, see
 `tests/fixtures/files/DejaVuSans.LICENSE.txt`.
