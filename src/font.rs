@@ -1,7 +1,9 @@
 use crate::{Error, Result, Rules};
+use std::collections::HashSet;
 use std::fmt;
+use std::num::NonZeroU16;
 use std::sync::Arc;
-use ttf_parser::{Face, GlyphId};
+use ttf_parser::{Face, GlyphId, Tag, cmap, loca};
 
 // Values of `fsType` in the OS/2 table.
 const RESTRICTED: u16 = 2;
@@ -10,6 +12,9 @@ const BITMAP_ONLY: u16 = 0x200;
 
 /// Codes of one UTF-16 unit.
 const CODES: u32 = 0x1_0000;
+
+/// Steps to look up one code. Real fonts have a few subtables, which take 16 steps each.
+const MAX_STEPS: usize = 16 * 1024;
 
 /// A TrueType font for Unicode text. A clone is cheap, so read a font once and share it.
 #[derive(Clone)]
@@ -92,18 +97,101 @@ impl Font {
 }
 
 fn check_face(face: &Face<'_>) -> Result<()> {
+    // With two tables of one name, the checks below could see another one than the subsetter.
+    let mut tags = HashSet::new();
+    let mut records = face.raw_face().table_records.into_iter();
+    if !records.all(|record| tags.insert(record.tag)) {
+        return Err(Error::InvalidFont("two tables have the same name"));
+    }
     if face.tables().glyf.is_none() {
         return Err(Error::InvalidFont("no TrueType outlines"));
     }
     // Not `Face::permissions`: it takes a reserved bit of an old font for a restriction.
-    let os2 = face.raw_face().table(ttf_parser::Tag::from_bytes(b"OS/2"));
-    let licence = os2
-        .and_then(|table| table.get(8..10)?.try_into().ok())
+    let licence = table(face, b"OS/2")
+        .get(8..10)
+        .and_then(|bytes| bytes.try_into().ok())
         .map_or(0, u16::from_be_bytes);
     if licence == RESTRICTED || licence & (NO_SUBSET | BITMAP_ONLY) != 0 {
         return Err(Error::InvalidFont("the licence bits forbid embedding"));
     }
+    if lookup_steps(face) > MAX_STEPS {
+        return Err(Error::InvalidFont("the character map is too large"));
+    }
+    if has_shared_outlines(face) {
+        return Err(Error::InvalidFont("the glyphs overlap"));
+    }
+    if !has_valid_names(face) {
+        return Err(Error::InvalidFont("the names are damaged"));
+    }
     Ok(())
+}
+
+/// Searches from the start, because a damaged directory can be out of order.
+fn table<'a>(face: &Face<'a>, name: &[u8; 4]) -> &'a [u8] {
+    let raw = face.raw_face();
+    let mut records = raw.table_records.into_iter();
+    let record = records.find(|record| record.tag == Tag::from_bytes(name));
+    let range = record.and_then(|record| {
+        let start = usize::try_from(record.offset).ok()?;
+        let length = usize::try_from(record.length).ok()?;
+        Some(start..start.checked_add(length)?)
+    });
+    range
+        .and_then(|range| raw.data.get(range))
+        .unwrap_or_default()
+}
+
+/// A code can need every subtable, and format 13 is searched from its first group of 12 bytes.
+fn lookup_steps(face: &Face<'_>) -> usize {
+    let groups = table(face, b"cmap").len() / 12;
+    let maps = face.tables().cmap.into_iter();
+    maps.flat_map(|map| map.subtables)
+        .map(|subtable| match subtable.format {
+            cmap::Format::ManyToOneRangeMappings(_) => groups,
+            _ => 16,
+        })
+        .fold(0, usize::saturating_add)
+}
+
+/// If the glyphs are much longer than the table that holds them. Each used glyph is copied, so a
+/// small file could need many gigabytes.
+fn has_shared_outlines(face: &Face<'_>) -> bool {
+    let outlines = table(face, b"glyf").len();
+    let format = face.tables().head.index_to_location_format;
+    // The subsetter takes every entry, also when the font claims to have fewer glyphs.
+    let Some(places) = loca::Table::parse(NonZeroU16::MAX, format, table(face, b"loca")) else {
+        return false;
+    };
+    let total = (0..places.len())
+        .filter_map(|glyph| places.glyph_range(GlyphId(glyph)))
+        .filter(|range| range.end <= outlines)
+        .fold(0, |total: usize, range| total.saturating_add(range.len()));
+    total > outlines.saturating_mul(4)
+}
+
+/// The subsetter counts in 16 bits and does not check, so the names that it copies must fit.
+fn has_valid_names(face: &Face<'_>) -> bool {
+    let table = table(face, b"name");
+    let count = table.get(2..4).and_then(|bytes| bytes.try_into().ok());
+    let count = usize::from(count.map_or(0, u16::from_be_bytes));
+    let records = table.get(6..).unwrap_or_default().as_chunks::<12>().0;
+    let copied = records
+        .iter()
+        .take(count)
+        .filter_map(|record| match *record {
+            [0, 0 | 3, _, _, _, _, 0, 0..=9 | 11..=14, l1, l2, o1, o2] => {
+                Some((u16::from_be_bytes([l1, l2]), u16::from_be_bytes([o1, o2])))
+            }
+            _ => None,
+        });
+    let copied: Vec<(u16, u16)> = copied.collect();
+    let texts: HashSet<&(u16, u16)> = copied.iter().collect();
+    let length: usize = texts.iter().map(|(length, _)| usize::from(*length)).sum();
+    6 + 12 * copied.len() <= usize::from(u16::MAX)
+        && length <= usize::from(u16::MAX)
+        && texts
+            .iter()
+            .all(|(length, start)| start.checked_add(*length).is_some())
 }
 
 fn glyph(face: &Face<'_>, code: u32) -> (u16, u16) {

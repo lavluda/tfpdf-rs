@@ -202,7 +202,7 @@ impl Document {
         let producer = Object::string_literal(self.rules.producer());
         let mut information = dictionary! { "Producer" => producer };
         for (key, value) in &self.metadata.0 {
-            information.set(*key, Object::string_literal(value.clone()));
+            information.set(*key, string(value.clone()));
         }
         let created = Object::string_literal(self.created.pdf());
         information.set("CreationDate", created);

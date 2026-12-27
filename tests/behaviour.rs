@@ -379,3 +379,18 @@ fn a_source_page_with_other_options_is_another_template() {
         linked
     );
 }
+
+/// Escaping such a text took time with the square of its length.
+#[test]
+fn a_long_title_with_backslashes_is_fast() {
+    let title = "\\".repeat(200_000);
+    let mut pdf = document();
+    pdf.set_title(title.as_str());
+    let start = std::time::Instant::now();
+    let file = pdf.finish().unwrap();
+    assert!(start.elapsed() < std::time::Duration::from_secs(5));
+    let file = lopdf::Document::load_mem(&file).unwrap();
+    let id = file.trailer.get(b"Info").unwrap().as_reference().unwrap();
+    let found = file.get_dictionary(id).unwrap().get(b"Title").unwrap();
+    assert!(found.as_str().unwrap() == title.as_bytes());
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+**Security.** For programs that read fonts, or take the title and other information, from people they do
+not trust:
+
+- A font of 1 MB with thousands of character maps could keep `Font::from_bytes` busy without an end, and
+  one whose glyphs overlap could take gigabytes in `finish`. A damaged table of names could
+  end a program that checks for integer overflow. All of these are now `Error::InvalidFont`.
+- A long title, author, subject, keywords or creator with many backslashes or brackets is written in
+  hexadecimal digits, like the texts of a source PDF since 0.2.1. It could take minutes before.
+
 ## 0.2.1
 
 **Security.** All earlier versions are affected when a program reads PDF or PNG files from people it

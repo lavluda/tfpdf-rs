@@ -138,6 +138,90 @@ fn use_font(file: &[u8]) {
     let _ = pdf.finish();
 }
 
+/// The font with other contents in some of its tables.
+fn font_with(changed: &[(&[u8; 4], Vec<u8>)]) -> Vec<u8> {
+    let file = read("DejaVuSans.ttf");
+    let number = |at: usize| u32::from_be_bytes(file[at..at + 4].try_into().unwrap());
+    let count = usize::from(u16::from_be_bytes([file[4], file[5]]));
+    let mut directory = file[..12].to_vec();
+    let mut contents = Vec::new();
+    for entry in (0..count).map(|index| 12 + 16 * index) {
+        let name = &file[entry..entry + 4];
+        let start = usize::try_from(number(entry + 8)).unwrap();
+        let length = usize::try_from(number(entry + 12)).unwrap();
+        let change = changed.iter().find(|(known, _)| *known == name);
+        let table = change.map_or(&file[start..start + length], |(_, table)| table);
+        let start = 12 + 16 * count + contents.len();
+        directory.extend(&file[entry..entry + 8]);
+        directory.extend(u32::try_from(start).unwrap().to_be_bytes());
+        directory.extend(u32::try_from(table.len()).unwrap().to_be_bytes());
+        contents.extend(table);
+        contents.resize(contents.len().next_multiple_of(4), 0);
+    }
+    [directory, contents].concat()
+}
+
+#[test]
+fn hostile_fonts() {
+    // Many entries for one subtable.
+    let map = |count: u16, subtable: &[u8]| {
+        let entry = [&[0, 0, 0, 3], &(4 + 8 * u32::from(count)).to_be_bytes()[..]].concat();
+        let start = [&[0, 0], &count.to_be_bytes()[..]].concat();
+        [start, entry.repeat(count.into()), subtable.to_vec()].concat()
+    };
+    // Format 4 with no characters, and format 13 with groups that are above U+FFFF.
+    let empty = [
+        0, 4, 0, 24, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 1, 0, 0,
+    ];
+    let mut groups = vec![0, 13, 0, 0];
+    for value in [16 + 12 * 40_000_u32, 0, 40_000] {
+        groups.extend(value.to_be_bytes());
+    }
+    groups.extend([0, 16, 0, 0, 0, 16, 0, 1, 0, 0, 0, 1].repeat(40_000));
+    // Every second glyph is as long as the whole table.
+    let shared = |outlines: u32| [[0; 4], outlines.to_be_bytes()].concat().repeat(500);
+
+    let refused = |changed: &[(&[u8; 4], Vec<u8>)]| {
+        let error = Font::from_bytes(font_with(changed)).unwrap_err();
+        assert!(matches!(error, tfpdf::Error::InvalidFont(_)), "{error}");
+        error.to_string()
+    };
+    assert!(Font::from_bytes(font_with(&[])).is_ok());
+    assert!(Font::from_bytes(font_with(&[(b"cmap", map(10, &empty))])).is_ok());
+    assert!(refused(&[(b"cmap", map(4000, &empty))]).contains("character map"));
+    assert!(refused(&[(b"cmap", map(1, &groups))]).contains("character map"));
+    let glyphs = [(b"loca", shared(1000)), (b"glyf", vec![0; 1000])];
+    assert!(refused(&glyphs).contains("overlap"));
+    // Names that end after 64 KB, together or each, and too many of them.
+    let names = |records: &[[u16; 2]]| {
+        let count = u16::try_from(records.len()).unwrap();
+        let mut table = [0, count, 6_u16.wrapping_add(count.wrapping_mul(12))].to_vec();
+        for [length, start] in records {
+            table.extend([3, 1, 0x409, 6, *length, *start]);
+        }
+        let mut table: Vec<u8> = table.into_iter().flat_map(u16::to_be_bytes).collect();
+        table.resize(table.len() + 0x1_0000, 0);
+        table
+    };
+    use_font(&font_with(&[(b"name", names(&[[40_000, 0]]))]));
+    assert!(Font::from_bytes(font_with(&[(b"name", names(&[[40_000, 0]; 9]))])).is_ok());
+    for records in [
+        vec![[40_000, 30_000]],
+        vec![[40_000, 0], [40_000, 2]],
+        vec![[2, 0]; 6000],
+    ] {
+        assert!(refused(&[(b"name", names(&records))]).contains("names"));
+    }
+    // The directory names a table twice, or is out of order.
+    let mut file = font_with(&[]);
+    file.copy_within(12..16, 28);
+    assert!(Font::from_bytes(file).is_err());
+    let mut file = font_with(&[(b"name", names(&[[40_000, 30_000]]))]);
+    let count = usize::from(u16::from_be_bytes([file[4], file[5]]));
+    file[12..12 + 16 * count].rotate_left(16 * (count - 2));
+    assert!(Font::from_bytes(file).is_err());
+}
+
 /// A file with one page, whose entries and other objects the test chooses.
 fn hostile(page: &str, objects: &[&str]) -> Vec<u8> {
     let page = format!("<</Type/Page/Parent 2 0 R {page}>>");
