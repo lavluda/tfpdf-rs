@@ -1,4 +1,4 @@
-# tfpdf-rs
+# tfpdf
 
 [![CI](https://github.com/lavluda/tfpdf-rs/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/lavluda/tfpdf-rs/actions/workflows/test.yml)
 [![Version](https://img.shields.io/github/v/tag/lavluda/tfpdf-rs?label=version&sort=semver)](https://github.com/lavluda/tfpdf-rs/tags)
@@ -21,7 +21,7 @@ input always gives the same page.
 
 ```toml
 [dependencies]
-tfpdf-rs = "0.2"
+tfpdf = "0.2"
 ```
 
 Requires Rust 1.88 or later.

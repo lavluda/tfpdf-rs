@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+The crate is now named `tfpdf`. It was `tfpdf-rs` on crates.io. The code did not change.
+
 ## 0.2.2
 
 **Security.** For programs that read fonts, or take the title and other information, from people they do

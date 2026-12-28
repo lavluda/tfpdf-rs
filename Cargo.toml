@@ -1,9 +1,9 @@
 [package]
-name = "tfpdf-rs"
-version = "0.2.2"
+name = "tfpdf"
+version = "0.2.3"
 edition = "2024"
 rust-version = "1.88"
-description = "Create PDF reports: text, cells, images, Unicode fonts and pages of existing PDF files"
+description = "Unofficial Rust port of tFPDF. Create PDF reports: text, cells, images, Unicode fonts and pages of existing PDF files"
 license = "MIT"
 repository = "https://github.com/lavluda/tfpdf-rs"
 keywords = ["pdf", "fpdf", "tfpdf", "fpdi", "php"]
