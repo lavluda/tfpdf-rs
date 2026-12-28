@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6
+
+- `http_headers` gives the headers that `Output('I')` and `Output('D')` of tFPDF send, to show or download the
+  document in a browser. A file name with a quote or a line break is encoded, which PHP does not do.
+
 ## 0.2.5
 
 - `FontDefinition` reads the font definition files (`.php`) of FPDF, and `Document::add_font_definition` adds the

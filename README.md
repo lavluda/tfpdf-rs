@@ -88,6 +88,7 @@ page follows.
   from files with cross-reference streams
 - Templates that the program draws once and repeats
 - Web links and links inside the document
+- The HTTP headers to show or download the document in a browser, with any file name
 - Document information, the view at the start, RC4 protection with 40 bits
 
 `set_y` moves x to the left margin, and `set_y_only` does not.
@@ -111,7 +112,6 @@ RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a s
 ## Not supported
 
 - Font definition files in JSON, which FPDF 1.9 writes. tFPDF does not read them either
-- HTTP headers and file names: `finish` returns the bytes, and the program sends or stores them
 - Fonts with PostScript outlines, font collections, and fonts whose licence bits forbid embedding
 - Encrypted PDF files as a source
 - Characters above U+FFFF, such as emoji: they take a place in the text but show no glyph
@@ -127,7 +127,8 @@ same, byte for byte. `Rules` chooses the version:
 - `Rules::Tfpdf124` follows tFPDF 1.24 with FPDI 1.
 
 `write_text` is `Write`, and `finish` is `Output`. `AddFont` is `add_font` for a Unicode font and
-`add_font_definition` for a definition file. The other names are the PHP names in the form of
+`add_font_definition` for a definition file. `finish` returns the bytes, and `http_headers` gives the headers
+that `Output` sends with them. The other names are the PHP names in the form of
 Rust.
 
 `tests/fixtures` holds 370 recorded cases, 141 of the old version and 229 of the new one, and
