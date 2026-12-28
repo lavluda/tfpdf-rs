@@ -1,0 +1,18 @@
+{
+    "name": "error-definition-missing",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "AddFont",
+            "Own",
+            "",
+            "missing.php"
+        ]
+    ],
+    "expected": {
+        "fails_at_call": 1,
+        "error": "tFPDF error: Could not include font definition file"
+    }
+}

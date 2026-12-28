@@ -4,6 +4,7 @@ mod annotation;
 mod copy;
 mod core_font;
 mod core_widths;
+mod definition;
 mod deflate;
 mod document;
 mod embed;
@@ -27,6 +28,7 @@ mod types;
 mod view;
 mod xobject;
 
+pub use definition::FontDefinition;
 pub use document::Document;
 pub use error::{Error, Result};
 pub use font::Font;

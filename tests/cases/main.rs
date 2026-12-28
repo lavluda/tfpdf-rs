@@ -275,5 +275,5 @@ fn cases_of_the_old_version_match() {
 
 #[test]
 fn cases_of_version_1_33_match() {
-    check_all("tfpdf-1.33", Rules::Tfpdf133, 224, &KNOWN_DIFFERENCES);
+    check_all("tfpdf-1.33", Rules::Tfpdf133, 229, &KNOWN_DIFFERENCES);
 }

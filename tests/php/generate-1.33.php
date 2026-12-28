@@ -29,6 +29,9 @@ foreach (['DejaVuSans.ttf', 'DejaVuSansMono-Oblique.ttf', 'DejaVuSansMono-BoldOb
     }
     copy(FIXTURES."/files/$font", WORK."/unifont/$font");
 }
+foreach (glob(FIXTURES.'/files/definitions/*') as $file) {
+    copy($file, WORK.'/'.basename($file));
+}
 define('FPDF_FONTPATH', WORK.'/');
 
 require TFPDF_DIR.'/font/unifont/ttfonts.php';

@@ -73,7 +73,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 that runs when a cell does not fit: it moves the position or adds a page, and says if the usual new
 page follows.
 
-`Font`, `Image` and `SourcePdf` are cheap to clone. Read a file once and share it between documents.
+`Font`, `FontDefinition`, `Image` and `SourcePdf` are cheap to clone. Read a file once and share it between documents.
 
 ## Supported
 
@@ -82,6 +82,7 @@ page follows.
 - Text, cells, text blocks with justified lines, underline, lines, rectangles, colors
 - The number of pages in the text, before it is known
 - Unicode text with embedded parts of TrueType fonts, and the 14 standard fonts
+- Type1 and TrueType fonts from the font definition files (`.php`) of FPDF, with their encodings
 - PNG with transparency (at most 8 bits, not interlaced), JPEG, and the first frame of a GIF
 - Pages of other PDF files as templates, with a choice of the box and with their web links, also
   from files with cross-reference streams
@@ -109,7 +110,7 @@ RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a s
 
 ## Not supported
 
-- Type1 fonts and other font definition files
+- Font definition files in JSON, which FPDF 1.9 writes. tFPDF does not read them either
 - HTTP headers and file names: `finish` returns the bytes, and the program sends or stores them
 - Fonts with PostScript outlines, font collections, and fonts whose licence bits forbid embedding
 - Encrypted PDF files as a source
@@ -125,13 +126,14 @@ same, byte for byte. `Rules` chooses the version:
 - `Rules::Tfpdf133`, the default, follows tFPDF 1.33 and 1.34 with FPDI 2.6. The two versions give the same pages.
 - `Rules::Tfpdf124` follows tFPDF 1.24 with FPDI 1.
 
-`write_text` is `Write`, and `finish` is `Output`. The other names are the PHP names in the form of
+`write_text` is `Write`, and `finish` is `Output`. `AddFont` is `add_font` for a Unicode font and
+`add_font_definition` for a definition file. The other names are the PHP names in the form of
 Rust.
 
-`tests/fixtures` holds 365 recorded cases, 141 of the old version and 224 of the new one, and
+`tests/fixtures` holds 370 recorded cases, 141 of the old version and 229 of the new one, and
 `SPEC.md` describes the behaviour. A case compares the page content, the positions after each call,
 the page sizes, fonts, images, templates, links and document information. Object numbers, the glyph
-order inside a font and the compression differ. All 141 old cases are the same, and 208 of the new
+order inside a font and the compression differ. All 141 old cases are the same, and 213 of the new
 ones.
 
 The other 16 differ on purpose. `KNOWN_DIFFERENCES` in `tests/cases/main.rs` names each with its
@@ -151,4 +153,5 @@ Bug reports and pull requests are welcome. For a large change, please
 
 [MIT](https://github.com/lavluda/tfpdf-rs/blob/main/LICENSE). The fonts `DejaVuSans.ttf`, `DejaVuSansMono-Oblique.ttf` and `DejaVuSansMono-BoldOblique.ttf` in
 `tests/fixtures/files` are only for the tests and have their own free licence, see
-`tests/fixtures/files/DejaVuSans.LICENSE.txt`.
+`tests/fixtures/files/DejaVuSans.LICENSE.txt`. The test fonts Ceviche One and CMTT8 in
+`tests/fixtures/files/definitions` are under the SIL Open Font License 1.1.

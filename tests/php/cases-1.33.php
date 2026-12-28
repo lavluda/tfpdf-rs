@@ -11,7 +11,7 @@ const UNICODE = [DEJAVU, ['SetFont', 'DejaVu', '', 12]];
 function cases(): array
 {
     $all = [
-        ...text_cases(), ...style_cases(), ...hook_cases(), ...link_cases(), ...alias_cases(), ...page_cases(), ...image_cases(),
+        ...text_cases(), ...style_cases(), ...definition_cases(), ...hook_cases(), ...link_cases(), ...alias_cases(), ...page_cases(), ...image_cases(),
         ...document_cases(), ...template_cases(), ...import_cases(), ...error_cases(), ...random_cases(),
     ];
     ksort($all);
@@ -62,6 +62,26 @@ function text_cases(): array
             ['AddPage'], ['Text', 10, 10, 'kept'],
         ]],
     ];
+}
+
+/** Fonts from the font definition files in tests/fixtures/files/definitions/. */
+function definition_cases(): array
+{
+    $all = [];
+    // A subset of a TrueType font (compressed), a Type1 font (not compressed) with its own encoding, and a font that is not embedded.
+    foreach (['truetype' => 'CevicheOne-Regular.php', 'type1' => 'cmtt8.php', 'not-embedded' => 'not-embedded.php'] as $name => $file) {
+        $all["definition-$name"] = ['calls' => [
+            ['AddPage'], ['AddFont', 'Own', '', $file], ['SetFont', 'own', '', 14], ['GetStringWidth', 'Width 0123'], ['GetStringWidth', '0'], ['GetStringWidth', bytes("\xa3\xe9\xff\x01")],
+            ['Cell', 60, 8, 'a (b) \\ c', 1, 1, 'C'], ['Text', 20, 60, bytes("caf\xe9 \x80\r")], ['SetFont', '', 'U', 14], ['Cell', 0, 8, 'underlined', 0, 1], ['SetFont', 'Own', '', 11], ['MultiCell', 50, 6, LOREM.LOREM], ['Write', 6, LOREM],
+        ]];
+    }
+    $all['definition-mixed'] = ['calls' => [
+        ['AddPage'], ['AddFont', 'Own', 'B', 'CevicheOne-Regular.php'], ['AddFont', 'Own', 'B', 'cmtt8.php'], ['AddFont', 'Other', '', 'cmtt8.php'], CORE, ['Write', 6, 'core '], ['SetFont', 'Own', 'BU', 20], ['Write', 6, 'underlined text '],
+        ...UNICODE, ['Write', 6, 'żółć '], ['SetFont', 'Other', 'U', 9], ['Cell', 0, 6, 'monospaced', 1, 1, 'R'], ['Text', 10, 80, ''],
+    ]];
+    $all['error-definition-missing'] = ['calls' => [['AddPage'], ['AddFont', 'Own', '', 'missing.php']]];
+
+    return $all;
 }
 
 function style_cases(): array

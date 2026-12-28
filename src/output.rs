@@ -178,7 +178,7 @@ impl Document {
         let resources = output.pdf.new_object_id();
         let mut fonts = Dictionary::new();
         for (index, font) in self.fonts.iter().enumerate() {
-            let font = add_font(&mut output.pdf, &font.kind)?;
+            let font = add_font(output, &font.kind)?;
             fonts.set(format!("F{}", index + 1), font);
         }
         let mut objects = Dictionary::new();

@@ -3,7 +3,8 @@ use crate::document::{ActiveFont, finite};
 use crate::number::{dec2, fixed};
 use crate::rules::Place;
 use crate::{
-    Align, Border, Cell, Document, Error, Font, FontStyle, Next, Paint, Result, Rules, Sides,
+    Align, Border, Cell, Document, Error, Font, FontDefinition, FontStyle, Next, Paint, Result,
+    Rules, Sides,
 };
 use std::collections::BTreeSet;
 
@@ -16,25 +17,28 @@ pub(crate) struct DocumentFont {
 
 pub(crate) enum FontKind {
     Core(CoreFont),
+    Defined(FontDefinition),
     /// The font and the codes that the text uses.
     Unicode(Font, BTreeSet<u16>),
 }
 
 impl FontKind {
-    /// Characters of a text. A standard font takes each byte as one character.
+    /// Characters of a text. Only a Unicode font takes more than one byte for a character.
     pub(crate) fn characters(&self, text: &[u8]) -> Result<Vec<char>> {
         Ok(match self {
-            Self::Core(_) => text.iter().copied().map(char::from).collect(),
+            Self::Core(_) | Self::Defined(_) => text.iter().copied().map(char::from).collect(),
             Self::Unicode(..) => std::str::from_utf8(text)?.chars().collect(),
         })
     }
 
     /// Width in 1/1000 of the size.
     pub(crate) fn width(&self, character: char, rules: Rules) -> f64 {
-        f64::from(match self {
-            Self::Core(font) => u8::try_from(character).map_or(0, |byte| font.width(byte)),
-            Self::Unicode(font, _) => font.width(character, rules),
-        })
+        let byte = u8::try_from(character);
+        match self {
+            Self::Core(font) => byte.map_or(0.0, |byte| f64::from(font.width(byte))),
+            Self::Defined(font) => byte.map_or(0.0, |byte| font.width(byte)),
+            Self::Unicode(font, _) => f64::from(font.width(character, rules)),
+        }
     }
 
     /// Embeds the characters from space to 9, which replace the alias for the number of pages.
@@ -49,7 +53,7 @@ impl FontKind {
     }
 
     fn measure(&self, text: &[char], rules: Rules) -> f64 {
-        if matches!(self, Self::Core(_)) && rules.measures_nothing(text) {
+        if !self.is_unicode() && rules.measures_nothing(text) {
             return 0.0;
         }
         text.iter()
@@ -62,7 +66,7 @@ impl FontKind {
         let mut encoded = Vec::with_capacity(text.len() * 2);
         for character in text {
             match self {
-                Self::Core(_) => {
+                Self::Core(_) | Self::Defined(_) => {
                     let byte = u8::try_from(*character).unwrap_or(b'?');
                     escape(byte, rules, place, &mut encoded);
                 }
@@ -91,9 +95,19 @@ impl Document {
     /// Adds a Unicode font. The name ignores case. A second call for the same family and style
     /// does nothing.
     pub fn add_font(&mut self, family: &str, style: FontStyle, font: &Font) {
+        let kind = FontKind::Unicode(font.clone(), BTreeSet::new());
+        self.add_font_kind(family, style, kind);
+    }
+
+    /// Adds a font from a font definition file of FPDF. Its text is bytes in the encoding of the
+    /// font, not UTF-8. Names work as in [`add_font`](Self::add_font).
+    pub fn add_font_definition(&mut self, family: &str, style: FontStyle, font: &FontDefinition) {
+        self.add_font_kind(family, style, FontKind::Defined(font.clone()));
+    }
+
+    fn add_font_kind(&mut self, family: &str, style: FontStyle, kind: FontKind) {
         let family = family.to_lowercase();
         if self.find_font(&family, style).is_none() {
-            let kind = FontKind::Unicode(font.clone(), BTreeSet::new());
             self.fonts.push(DocumentFont {
                 family,
                 style,
@@ -246,7 +260,8 @@ impl Document {
 
     /// Writes a text with its baseline at `y`. The position stays, and no page break happens.
     ///
-    /// A standard font takes the bytes as WinAnsi. A Unicode font needs UTF-8.
+    /// A standard font takes the bytes as WinAnsi, and a font definition in its own encoding. A Unicode
+    /// font needs UTF-8.
     pub fn text(&mut self, x: f64, y: f64, text: impl AsRef<[u8]>) -> Result<()> {
         finite([x, y])?;
         let characters = self.font()?.characters(text.as_ref())?;
@@ -288,16 +303,23 @@ impl Document {
             return Ok(());
         }
         let (position, thickness) = match self.font()? {
-            FontKind::Core(_) => (-100, 50),
+            FontKind::Core(_) => (-100.0, 50.0),
+            FontKind::Defined(font) => {
+                let font = font.data();
+                (font.underline_position, font.underline_thickness)
+            }
             FontKind::Unicode(font, _) => {
                 let metrics = font.metrics();
-                (metrics.underline_position, metrics.underline_thickness)
+                (
+                    f64::from(metrics.underline_position),
+                    f64::from(metrics.underline_thickness),
+                )
             }
         };
         let spaces = text.iter().filter(|character| **character == ' ');
         let width = spaces.fold(self.measure(text)?, |width, _| width + self.word_spacing);
-        let y = y - f64::from(position) / 1000.0 * self.font_height();
-        let height = dec2(f64::from(-thickness) / 1000.0 * self.style.font_size);
+        let y = y - position / 1000.0 * self.font_height();
+        let height = dec2(-thickness / 1000.0 * self.style.font_size);
         let (x, y, width) = (self.across(x), self.up(y), self.across(width));
         line.extend(format!(" {x} {y} {width} {height} re f").into_bytes());
         Ok(())

@@ -16,6 +16,10 @@ function inflate(array $stream): string
 function describe_font(PdfReader $pdf, array $font): array
 {
     $out = ['subtype' => $font['Subtype'], 'base_font' => $font['BaseFont'], 'encoding' => $font['Encoding'] ?? null];
+    if (isset($font['FontDescriptor'])) {
+        // From a font definition file.
+        return ['base_font' => $font['BaseFont'], 'entries' => resolved($pdf, $font)];
+    }
     if ($font['Subtype'] !== '/Type0') {
         return $out;
     }

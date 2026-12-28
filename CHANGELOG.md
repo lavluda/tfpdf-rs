@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+- `FontDefinition` reads the font definition files (`.php`) of FPDF, and `Document::add_font_definition` adds the
+  font: Type1 and TrueType, embedded or not, with their own encodings. It was the last kind of font of
+  tFPDF that was missing. Five new recorded cases compare it with PHP.
+
 ## 0.2.4
 
 - Checked against tFPDF 1.34 and FPDI 2.6.12: all 224 recorded cases give the same result as 1.33, except for

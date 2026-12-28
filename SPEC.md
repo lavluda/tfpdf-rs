@@ -333,8 +333,11 @@ The recorder calls SetCompression(false) after the constructor. The library defa
 `tfpdf-1.33-facts.json` holds the date format and the Output variants.
 Regenerate with `TFPDF_DIR=<setasign/tfpdf> FPDI_DIR=<setasign/fpdi> php tests/php/generate-1.33.php`.
 
-**Out of scope:** font definition files (`.php` with `.z`, for Type1 or 8-bit TrueType fonts), and the parser
-parameters for the commercial FPDI parser. No case covers them. AddFont without the Unicode flag is recorded only for standard fonts.
+The `definition-*` cases use the font definition files in `files/definitions/`. `CevicheOne-Regular` comes from the FPDF
+tutorial. `cmtt8` was made with `makefont` of FPDF 1.8.6 and the encoding ISO 8859-2, and names the `.pfb` file.
+`not-embedded` is `CevicheOne-Regular` without a font file, an encoding and a Unicode map.
+
+**Out of scope:** the parser parameters for the commercial FPDI parser. No case covers them.
 
 ### Page start, header and footer
 

@@ -1,7 +1,8 @@
-use crate::output::{compressed, integer};
+use crate::definition::pdf_number;
+use crate::output::{Output, compressed, integer};
 use crate::text::FontKind;
-use crate::{Error, Font, Result};
-use lopdf::{Dictionary, Object, ObjectId, dictionary};
+use crate::{Error, Font, FontDefinition, Result};
+use lopdf::{Dictionary, Object, ObjectId, Stream, dictionary};
 use std::collections::BTreeSet;
 use std::fmt::Write;
 use subsetter::GlyphRemapper;
@@ -12,7 +13,7 @@ const FIXED_PITCH: i64 = 1;
 const ITALIC: i64 = 64;
 const FORCE_BOLD: i64 = 1 << 18;
 
-pub(crate) fn add_font(pdf: &mut lopdf::Document, font: &FontKind) -> Result<ObjectId> {
+pub(crate) fn add_font(output: &mut Output, font: &FontKind) -> Result<ObjectId> {
     match font {
         FontKind::Core(font) => {
             let (name, is_win_ansi) = font.base_font();
@@ -22,10 +23,68 @@ pub(crate) fn add_font(pdf: &mut lopdf::Document, font: &FontKind) -> Result<Obj
             if is_win_ansi {
                 entries.set("Encoding", "WinAnsiEncoding");
             }
-            Ok(pdf.add_object(entries))
+            Ok(output.pdf.add_object(entries))
         }
-        FontKind::Unicode(font, used) => add_unicode_font(pdf, font, used),
+        FontKind::Defined(font) => add_defined_font(output, font),
+        FontKind::Unicode(font, used) => add_unicode_font(&mut output.pdf, font, used),
     }
+}
+
+fn add_defined_font(output: &mut Output, font: &FontDefinition) -> Result<ObjectId> {
+    let font = font.data();
+    let name = font.name.as_str();
+    let mut descriptor = dictionary! { "Type" => "FontDescriptor", "FontName" => name };
+    for (key, value) in &font.descriptor {
+        descriptor.set(key.as_str(), value.clone());
+    }
+    if let Some(program) = &font.program {
+        let mut entries = dictionary! { "Length1" => program.length1 };
+        if let Some(length2) = program.length2 {
+            entries.set("Length2", length2);
+            entries.set("Length3", 0);
+        }
+        if program.is_compressed {
+            entries.set("Filter", "FlateDecode");
+        }
+        let file = Stream::new(entries, program.bytes.clone());
+        let key = if font.is_type1 {
+            "FontFile"
+        } else {
+            "FontFile2"
+        };
+        descriptor.set(key, output.pdf.add_object(file));
+    }
+    let widths = font.widths.iter().skip(usize::from(SPACE));
+    let widths: Vec<Object> = widths.map(|width| pdf_number(*width)).collect();
+    let mut entries = dictionary! {
+        "Type" => "Font",
+        "Subtype" => if font.is_type1 { "Type1" } else { "TrueType" },
+        "BaseFont" => name,
+        "FirstChar" => i64::from(SPACE),
+        "LastChar" => 255,
+        "Widths" => output.pdf.add_object(widths),
+        "FontDescriptor" => output.pdf.add_object(descriptor),
+    };
+    if font.has_encoding {
+        let encoding: Object = match &font.differences {
+            Some(differences) => dictionary! {
+                "Type" => "Encoding",
+                "BaseEncoding" => "WinAnsiEncoding",
+                "Differences" => differences.clone(),
+            }
+            .into(),
+            None => "WinAnsiEncoding".into(),
+        };
+        entries.set("Encoding", encoding);
+    }
+    if let Some(unicode) = &font.unicode {
+        let map = byte_cmap(unicode);
+        entries.set(
+            "ToUnicode",
+            output.add_stream(Dictionary::new(), map.as_bytes())?,
+        );
+    }
+    Ok(output.pdf.add_object(entries))
 }
 
 /// The codes in the text are UTF-16 units. A separate stream maps them to the glyphs of the subset.
@@ -143,5 +202,40 @@ fn identity_cmap() -> String {
         ));
     }
     cmap.push_str("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n");
+    cmap
+}
+
+/// Maps the bytes of a text to Unicode.
+fn byte_cmap(codes: &[(i64, Option<i64>, i64)]) -> String {
+    let mut cmap = String::from(
+        "/CIDInit /ProcSet findresource begin\n\
+         12 dict begin\n\
+         begincmap\n\
+         /CIDSystemInfo\n\
+         <</Registry (Adobe)\n\
+         /Ordering (UCS)\n\
+         /Supplement 0\n\
+         >> def\n\
+         /CMapName /Adobe-Identity-UCS def\n\
+         /CMapType 2 def\n\
+         1 begincodespacerange\n<00> <FF>\nendcodespacerange\n",
+    );
+    let ranges = codes.iter().filter_map(|(code, count, target)| {
+        let last = code + (*count)? - 1;
+        Some(format!("<{code:02X}> <{last:02X}> <{target:04X}>\n"))
+    });
+    let single = codes.iter().filter(|(_, count, _)| count.is_none());
+    let single = single.map(|(code, _, target)| format!("<{code:02X}> <{target:04X}>\n"));
+    for (kind, lines) in [
+        ("bfrange", ranges.collect::<Vec<_>>()),
+        ("bfchar", single.collect()),
+    ] {
+        for block in lines.chunks(100) {
+            let count = block.len();
+            let lines = block.concat();
+            cmap.push_str(&format!("{count} begin{kind}\n{lines}end{kind}\n"));
+        }
+    }
+    cmap.push_str("endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend");
     cmap
 }

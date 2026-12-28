@@ -5,9 +5,9 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, Mutex};
 use tfpdf::{
-    Align, Border, Cell, Color, CreationDate, Document, Font, FontStyle, Image, Import, InfoText,
-    Layout, Link, LinkId, Next, Orientation, PageBox, PageBreak, PageSize, Paint, Permission,
-    Rules, Setup, Sides, SourcePdf, Template, Unit, Zoom,
+    Align, Border, Cell, Color, CreationDate, Document, Font, FontDefinition, FontStyle, Image,
+    Import, InfoText, Layout, Link, LinkId, Next, Orientation, PageBox, PageBreak, PageSize, Paint,
+    Permission, Rules, Setup, Sides, SourcePdf, Template, Unit, Zoom,
 };
 
 static FONTS: LazyLock<HashMap<&str, Font>> = LazyLock::new(|| {
@@ -19,6 +19,13 @@ static FONTS: LazyLock<HashMap<&str, Font>> = LazyLock::new(|| {
     let font = |name| Font::from_bytes(read(&format!("files/{name}"))).unwrap();
     names.map(|name| (name, font(name))).into()
 });
+
+/// Font definition files, with the font files that they name.
+const DEFINITIONS: [(&str, Option<&str>); 3] = [
+    ("CevicheOne-Regular.php", Some("CevicheOne-Regular.z")),
+    ("cmtt8.php", Some("cmtt8.pfb")),
+    ("not-embedded.php", None),
+];
 
 pub struct Output {
     pub file: Vec<u8>,
@@ -519,6 +526,12 @@ impl Player {
     fn add_font(pdf: &mut Document, a: &Arguments) -> Outcome<()> {
         if a.flag(3) {
             pdf.add_font(a.text(0), style(a.text(1)), &FONTS[a.text(2)]);
+        } else if let Some((_, font_file)) = DEFINITIONS.iter().find(|(file, _)| *file == a.text(2))
+        {
+            let definition = read(&format!("files/definitions/{}", a.text(2)));
+            let font_file = font_file.map(|file| read(&format!("files/definitions/{file}")));
+            let font = FontDefinition::from_bytes(&definition, font_file.as_deref())?;
+            pdf.add_font_definition(a.text(0), style(a.text(1)), &font);
         } else {
             pdf.add_standard_font(a.text(0), style(a.text(1)))?;
         }

@@ -1,0 +1,426 @@
+{
+    "name": "definition-not-embedded",
+    "calls": [
+        [
+            "AddPage"
+        ],
+        [
+            "AddFont",
+            "Own",
+            "",
+            "not-embedded.php"
+        ],
+        [
+            "SetFont",
+            "own",
+            "",
+            14
+        ],
+        [
+            "GetStringWidth",
+            "Width 0123"
+        ],
+        [
+            "GetStringWidth",
+            "0"
+        ],
+        [
+            "GetStringWidth",
+            {
+                "bytes_hex": "a3e9ff01"
+            }
+        ],
+        [
+            "Cell",
+            60,
+            8,
+            "a (b) \\ c",
+            1,
+            1,
+            "C"
+        ],
+        [
+            "Text",
+            20,
+            60,
+            {
+                "bytes_hex": "636166e920800d"
+            }
+        ],
+        [
+            "SetFont",
+            "",
+            "U",
+            14
+        ],
+        [
+            "Cell",
+            0,
+            8,
+            "underlined",
+            0,
+            1
+        ],
+        [
+            "SetFont",
+            "Own",
+            "",
+            11
+        ],
+        [
+            "MultiCell",
+            50,
+            6,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. "
+        ],
+        [
+            "Write",
+            6,
+            "The quick brown fox jumps over the lazy dog, then it rests (for a while) near the river\\bank. "
+        ]
+    ],
+    "expected": {
+        "after_each_call": [
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 19.735799999999994,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 2.528711111111111,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "returns": 8.08496111111111,
+                "x": 10.001249999999999,
+                "y": 10.001249999999999,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 18.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 26.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 26.00125,
+                "page": 1
+            },
+            {
+                "x": 10.001249999999999,
+                "y": 62.00125,
+                "page": 1
+            },
+            {
+                "x": 136.24736388888886,
+                "y": 62.00125,
+                "page": 1
+            }
+        ],
+        "pdf_version": "1.3",
+        "page_count": 1,
+        "pages": [
+            {
+                "media_box": [
+                    0,
+                    0,
+                    595.28,
+                    841.89
+                ],
+                "links": [],
+                "content": "2 J\n0.57 w\nBT /F1 14.00 Tf ET\n28.35 813.54 170.08 -22.68 re S BT 94.54 798.00 Td (a \\(b\\) \\\\ c) Tj ET\nBT 56.69 671.81 Td (caf\u00e9 \u0080\\r) Tj ET\nBT 31.19 775.32 Td (underlined) Tj ET 31.19 774.27 55.22 -0.70 re f\nBT /F1 11.00 Tf ET\n2.438 Tw\nBT 31.19 756.38 Td (The quick brown fox jumps over) Tj ET\n2.010 Tw\nBT 31.19 739.37 Td (the lazy dog, then it rests \\(for a) Tj ET\n3.199 Tw\nBT 31.19 722.37 Td (while\\) near the river\\\\bank. The) Tj ET\n2.693 Tw\nBT 31.19 705.36 Td (quick brown fox jumps over the) Tj ET\n0.395 Tw\nBT 31.19 688.35 Td (lazy dog, then it rests \\(for a while\\)) Tj ET\n0 Tw\nBT 31.19 671.34 Td (near the river\\\\bank. ) Tj ET\nBT 31.19 654.33 Td (The quick brown fox jumps over the lazy dog, then it rests \\(for a while\\) near the river\\\\bank. ) Tj ET\n"
+            }
+        ],
+        "fonts": {
+            "F1": {
+                "base_font": "/CevicheOne-Regular",
+                "entries": {
+                    "Type": "/Font",
+                    "BaseFont": "/CevicheOne-Regular",
+                    "Subtype": "/TrueType",
+                    "FirstChar": 32,
+                    "LastChar": 255,
+                    "Widths": [
+                        130,
+                        254,
+                        334,
+                        496,
+                        469,
+                        765,
+                        761,
+                        148,
+                        268,
+                        269,
+                        435,
+                        442,
+                        235,
+                        339,
+                        233,
+                        301,
+                        512,
+                        252,
+                        501,
+                        471,
+                        537,
+                        471,
+                        501,
+                        424,
+                        506,
+                        502,
+                        292,
+                        299,
+                        463,
+                        483,
+                        459,
+                        453,
+                        672,
+                        511,
+                        573,
+                        480,
+                        541,
+                        507,
+                        490,
+                        515,
+                        517,
+                        250,
+                        270,
+                        570,
+                        368,
+                        620,
+                        548,
+                        507,
+                        540,
+                        532,
+                        552,
+                        490,
+                        434,
+                        527,
+                        514,
+                        670,
+                        541,
+                        497,
+                        499,
+                        288,
+                        472,
+                        288,
+                        448,
+                        350,
+                        449,
+                        446,
+                        454,
+                        394,
+                        462,
+                        404,
+                        332,
+                        458,
+                        446,
+                        234,
+                        232,
+                        457,
+                        231,
+                        659,
+                        450,
+                        412,
+                        436,
+                        468,
+                        389,
+                        394,
+                        318,
+                        458,
+                        421,
+                        612,
+                        450,
+                        429,
+                        423,
+                        312,
+                        231,
+                        312,
+                        504,
+                        294,
+                        586,
+                        294,
+                        176,
+                        377,
+                        361,
+                        761,
+                        422,
+                        425,
+                        448,
+                        1050,
+                        490,
+                        377,
+                        787,
+                        294,
+                        499,
+                        294,
+                        294,
+                        171,
+                        148,
+                        357,
+                        334,
+                        266,
+                        444,
+                        554,
+                        416,
+                        608,
+                        394,
+                        378,
+                        674,
+                        294,
+                        423,
+                        497,
+                        130,
+                        253,
+                        424,
+                        510,
+                        665,
+                        551,
+                        252,
+                        413,
+                        505,
+                        675,
+                        361,
+                        668,
+                        548,
+                        440,
+                        676,
+                        413,
+                        278,
+                        438,
+                        328,
+                        318,
+                        449,
+                        463,
+                        535,
+                        234,
+                        535,
+                        176,
+                        322,
+                        669,
+                        761,
+                        710,
+                        904,
+                        452,
+                        511,
+                        511,
+                        514,
+                        511,
+                        511,
+                        511,
+                        787,
+                        480,
+                        507,
+                        507,
+                        507,
+                        507,
+                        250,
+                        250,
+                        271,
+                        272,
+                        542,
+                        548,
+                        507,
+                        507,
+                        507,
+                        507,
+                        507,
+                        496,
+                        507,
+                        527,
+                        527,
+                        526,
+                        527,
+                        497,
+                        522,
+                        457,
+                        446,
+                        446,
+                        446,
+                        446,
+                        446,
+                        446,
+                        635,
+                        394,
+                        404,
+                        404,
+                        412,
+                        401,
+                        235,
+                        235,
+                        256,
+                        249,
+                        475,
+                        450,
+                        412,
+                        412,
+                        412,
+                        413,
+                        412,
+                        444,
+                        412,
+                        458,
+                        458,
+                        458,
+                        458,
+                        429,
+                        452,
+                        429
+                    ],
+                    "FontDescriptor": {
+                        "Type": "/FontDescriptor",
+                        "FontName": "/CevicheOne-Regular",
+                        "Ascent": 806,
+                        "Descent": -237,
+                        "CapHeight": 425,
+                        "Flags": 32,
+                        "FontBBox": [
+                            -42,
+                            -237,
+                            1427,
+                            806
+                        ],
+                        "ItalicAngle": 0,
+                        "StemV": 70,
+                        "MissingWidth": 294
+                    }
+                }
+            }
+        },
+        "metadata": {
+            "Producer": "tFPDF 1.33"
+        }
+    }
+}

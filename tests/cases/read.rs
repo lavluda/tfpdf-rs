@@ -353,6 +353,11 @@ impl Reader {
     }
 
     fn font(&self, font: &Dictionary) -> Value {
+        if font.has(b"FontDescriptor") {
+            // From a font definition file.
+            let base_font = self.name(font, b"BaseFont");
+            return json!({ "base_font": base_font, "entries": self.plain_entries(font) });
+        }
         let mut found = json!({
             "subtype": self.name(font, b"Subtype"),
             "base_font": self.name(font, b"BaseFont"),
