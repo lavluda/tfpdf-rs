@@ -1,6 +1,6 @@
 [package]
 name = "tfpdf-rs"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2024"
 rust-version = "1.88"
 description = "Create PDF reports: text, cells, images, Unicode fonts and pages of existing PDF files"
@@ -8,7 +8,6 @@ license = "MIT"
 repository = "https://github.com/lavluda/tfpdf-rs"
 keywords = ["pdf", "fpdf", "tfpdf", "fpdi", "php"]
 categories = ["text-processing"]
-publish = false
 
 [lib]
 name = "tfpdf"

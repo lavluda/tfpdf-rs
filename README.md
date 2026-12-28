@@ -21,7 +21,7 @@ input always gives the same page.
 
 ```toml
 [dependencies]
-tfpdf-rs = { git = "https://github.com/lavluda/tfpdf-rs", tag = "v0.2.1" }
+tfpdf-rs = "0.2"
 ```
 
 Requires Rust 1.88 or later.

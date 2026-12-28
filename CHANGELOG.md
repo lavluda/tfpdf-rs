@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2
 
 **Security.** For programs that read fonts, or take the title and other information, from people they do
 not trust:
