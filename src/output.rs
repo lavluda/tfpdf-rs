@@ -5,8 +5,9 @@ use crate::embed::add_font;
 use crate::number::dec2;
 use crate::source::Version;
 use crate::template::StoredTemplate;
+use crate::text::FontKind;
 use crate::xobject::{add_image, add_template};
-use crate::{Document, Error, InfoText, Result, Rules};
+use crate::{Document, Error, FontDefinition, InfoText, Result, Rules};
 use lopdf::{Dictionary, Object, ObjectId, Stream, StringFormat, dictionary};
 
 /// Document information in bytes, in the order of the calls.
@@ -177,9 +178,21 @@ impl Document {
     fn add_resources(&self, output: &mut Output) -> Result<ObjectId> {
         let resources = output.pdf.new_object_id();
         let mut fonts = Dictionary::new();
+        let mut defined: Vec<(&FontDefinition, ObjectId)> = Vec::new();
         for (index, font) in self.fonts.iter().enumerate() {
-            let font = add_font(output, &font.kind)?;
-            fonts.set(format!("F{}", index + 1), font);
+            // One font under several names is embedded once.
+            let known = defined.iter().find(
+                |(known, _)| matches!(&font.kind, FontKind::Defined(font) if font.is_same(known)),
+            );
+            let id = match known {
+                Some((_, id)) => *id,
+                None => add_font(output, &font.kind)?,
+            };
+            if let FontKind::Defined(font) = &font.kind {
+                defined.push((font, id));
+            }
+
+            fonts.set(format!("F{}", index + 1), id);
         }
         let mut objects = Dictionary::new();
         for (index, image) in self.images.iter().enumerate() {

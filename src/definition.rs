@@ -1,6 +1,7 @@
 //! Reads the font definition files that the `makefont` tool of FPDF writes. They are PHP, but only
 //! assignments of plain values, so nothing runs here.
 
+use crate::deflate::inflate;
 use crate::{Error, Result};
 use lopdf::Object;
 use std::collections::HashMap;
@@ -9,6 +10,12 @@ use std::sync::Arc;
 
 /// `$uv` holds arrays inside an array. Nothing holds more levels.
 const MAX_DEPTH: usize = 4;
+
+/// `makefont` writes about 5 KB. The values take much more memory than the text.
+const MAX_DEFINITION: usize = 1 << 20;
+
+/// Far above the largest fonts.
+const MAX_FONT_FILE: usize = 64 << 20;
 
 /// Bytes before each part of a Type1 file (`.pfb`).
 const SEGMENT_HEADER: usize = 6;
@@ -58,6 +65,9 @@ impl FontDefinition {
     ///
     /// The font file goes into the document as it is, so take both from a source that you trust.
     pub fn from_bytes(definition: &[u8], font_file: Option<&[u8]>) -> Result<Self> {
+        if definition.len() > MAX_DEFINITION {
+            return Err(Error::InvalidFont("the definition file is too large"));
+        }
         let mut values = Parser { rest: definition }.assignments()?;
         let is_type1 = match values.remove("type") {
             Some(Value::Text(kind)) if kind == b"Type1" => true,
@@ -99,6 +109,11 @@ impl FontDefinition {
         })))
     }
 
+    /// If both are clones of one font.
+    pub(crate) fn is_same(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
+
     pub(crate) fn data(&self) -> &Definition {
         &self.0
     }
@@ -121,6 +136,17 @@ impl Program {
         } else {
             (whole(original.ok_or(DAMAGED)?)?, None)
         };
+        if bytes.is_empty() || length1 <= 0 || length2.is_some_and(|length| length <= 0) {
+            return Err(Error::InvalidFont("the font file is empty"));
+        }
+        if is_compressed {
+            let mut plain = Vec::new();
+            inflate(bytes, MAX_FONT_FILE, &mut plain)
+                .map_err(|_| Error::InvalidFont("the font file is damaged"))?;
+            if plain.is_empty() {
+                return Err(Error::InvalidFont("the font file is empty"));
+            }
+        }
         let bytes = match length2 {
             Some(length2) if !is_compressed => {
                 let first = part(bytes, 0, length1)?;
@@ -164,7 +190,12 @@ fn descriptor(value: Value) -> Result<Vec<(String, Object)>> {
             }
             _ => return Err(DAMAGED),
         };
-        Ok((key.name()?, value))
+        let key = key.name()?;
+        // The document writes these itself.
+        if key == "Type" || key == "FontName" || key.starts_with("FontFile") {
+            return Err(DAMAGED);
+        }
+        Ok((key, value))
     };
     value.entries()?.into_iter().map(entry).collect()
 }
@@ -290,6 +321,8 @@ struct Parser<'a> {
 
 impl<'a> Parser<'a> {
     fn assignments(mut self) -> Result<HashMap<String, Value>> {
+        // Some editors write a byte order mark.
+        self.take(b"\xEF\xBB\xBF");
         self.skip_space()?;
         if !(self.take(b"<?php") || self.take(b"<?")) {
             return Err(Error::InvalidFont("not a font definition file"));
@@ -305,7 +338,12 @@ impl<'a> Parser<'a> {
             self.need(b"=")?;
             let value = self.value(0)?;
             self.need(b";")?;
-            values.insert(name, value);
+            // In PHP, a variable that is null is not set.
+            if value == Value::Nothing {
+                values.remove(&name);
+            } else {
+                values.insert(name, value);
+            }
         }
     }
 
