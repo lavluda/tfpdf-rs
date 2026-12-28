@@ -122,7 +122,7 @@ RC4 with 40 bits is easy to break. It is here for compatibility, not to keep a s
 A program that moves from the PHP library tFPDF to Rust keeps its reports: the page content is the
 same, byte for byte. `Rules` chooses the version:
 
-- `Rules::Tfpdf133`, the default, follows tFPDF 1.33 with FPDI 2.6.
+- `Rules::Tfpdf133`, the default, follows tFPDF 1.33 and 1.34 with FPDI 2.6. The two versions give the same pages.
 - `Rules::Tfpdf124` follows tFPDF 1.24 with FPDI 1.
 
 `write_text` is `Write`, and `finish` is `Output`. The other names are the PHP names in the form of

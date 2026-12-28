@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Checked against tFPDF 1.34 and FPDI 2.6.12: all 224 recorded cases give the same result as 1.33, except for
+  the version in the producer. The correction of copied text in 1.34 was already in this library.
+
 ## 0.2.3
 
 The crate is now named `tfpdf`. It was `tfpdf-rs` on crates.io. The code did not change.

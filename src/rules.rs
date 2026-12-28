@@ -9,7 +9,7 @@ use crate::number::{dec2, fixed};
 /// document information. See section 12 of `SPEC.md`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Rules {
-    /// tFPDF 1.33 with FPDI 2.6.
+    /// tFPDF 1.33 with FPDI 2.6. Version 1.34 gives the same document, except for its name as the producer.
     #[default]
     Tfpdf133,
     /// tFPDF 1.24 with FPDI 1.

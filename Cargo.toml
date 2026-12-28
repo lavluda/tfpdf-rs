@@ -1,6 +1,6 @@
 [package]
 name = "tfpdf"
-version = "0.2.3"
+version = "0.2.4"
 edition = "2024"
 rust-version = "1.88"
 description = "Unofficial Rust port of tFPDF. Create PDF reports: text, cells, images, Unicode fonts and pages of existing PDF files"
